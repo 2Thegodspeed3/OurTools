@@ -1,0 +1,6 @@
+{
+  "name": "OurTools",
+  "description": "Everything you need. One place. 60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

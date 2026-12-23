@@ -1,0 +1,58 @@
+import type { Metadata } from 'next';
+import { JetBrains_Mono, Noto_Sans_Khmer, Plus_Jakarta_Sans } from 'next/font/google';
+import './globals.css';
+import { AppShell } from '@/components/layout/AppShell';
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
+
+const khmer = Noto_Sans_Khmer({
+  subsets: ['khmer'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-khmer',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: 'OurTools — Everything you need. One place.',
+  description:
+    '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+  openGraph: {
+    title: 'OurTools — Everything you need. One place.',
+    description:
+      '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'OurTools — Everything you need. One place.',
+    description:
+      '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${jakarta.variable} ${jetbrains.variable} ${khmer.variable}`}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}

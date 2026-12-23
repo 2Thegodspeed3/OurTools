@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-canvas: #101116;
+  --color-surface: #191a23;
+  --color-surface-elevated: #222431;
+  --color-accent: #8b5cf6;
+  --color-accent-hover: #7c3aed;
+  --color-secondary: #38bdf8;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --font-sans: var(--font-jakarta), var(--font-khmer), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #101116;
+    color: #f8fafc;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #101116;
+    color: #f8fafc;
+    font-family: var(--font-jakarta), var(--font-khmer), system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html[lang="km"] body {
+    font-family: var(--font-khmer), var(--font-jakarta), system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(139, 92, 246, 0.35);
+    color: #f8fafc;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #101116;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2b2e3e;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d4157;
+  }
+}
+
+/* Tool form baseline classes */
+.ot-card {
+  background-color: #191a23;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.ot-elevated {
+  background-color: #222431;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.ot-input {
+  background-color: #12131a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #f8fafc;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ot-input:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.ot-input::placeholder {
+  color: #64748b;
+}
+
+.ot-btn-primary {
+  background-color: #8b5cf6;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 0.5625rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.ot-btn-primary:hover:not(:disabled) {
+  background-color: #7c3aed;
+}
+
+.ot-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ot-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ot-btn-secondary {
+  background-color: #222431;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.5625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.ot-btn-secondary:hover:not(:disabled) {
+  background-color: #2b2e3e;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.ot-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ot-hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
