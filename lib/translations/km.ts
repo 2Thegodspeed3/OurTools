@@ -105,6 +105,12 @@ export const km: TranslationDict = {
     p3Body: 'ចំណុចប្រទាក់ពីរភាសាពេញលេញ ប្រើពុម្ពអក្សរ Noto Sans Khmer និងឧបករណ៍ខ្មែរពិសេស។',
     p4Title: 'លឿនលើគ្រប់ឧបករណ៍',
     p4Body: 'បណ្ណាល័យធំៗត្រូវបានផ្ទុកតែពេលអ្នកបើកឧបករណ៍ដែលត្រូវការ ដើម្បីរក្សាល្បឿនលឿនលើទូរស័ព្ទ។',
+    creatorTitle: 'អ្នកបង្កើត និងទំនាក់ទំនង',
+    creatorLabel: 'បង្កើតដោយ',
+    creatorName: 'Som Makara',
+    creatorBio:
+      'បង្កើតឡើងដើម្បីផ្តល់ឧបករណ៍អនឡាញលឿន ឥតគិតថ្លៃ និងគោរពឯកជនភាពសម្រាប់ប្រជាជនកម្ពុជា និងអ្នកប្រើប្រាស់ទូទាំងពិភពលោក។ មានមតិកែលម្អ ឬគំនិតឧបករណ៍ថ្មី? សូមទំនាក់ទំនងតាម Facebook។',
+    contactFacebook: 'ទំនាក់ទំនងតាម Facebook',
   },
   privacy: {
     title: 'គោលការណ៍ឯកជនភាព',
@@ -169,5 +175,7 @@ export const km: TranslationDict = {
     categories: 'ប្រភេទ',
     legal: 'ព័ត៌មាន',
     rights: '© 2026 OurTools។ ប្រើប្រាស់ឥតគិតថ្លៃ មិនចាំបាច់គណនី។',
+    createdBy: 'បង្កើតដោយ',
+    contactFacebook: 'ទំនាក់ទំនងតាម Facebook',
   },
 } as unknown as TranslationDict;

@@ -103,6 +103,12 @@ export const en = {
     p3Body: 'Full bilingual interface paired with Noto Sans Khmer typography and dedicated Khmer text utilities.',
     p4Title: 'Fast on every device',
     p4Body: 'Heavy processing libraries are lazy-loaded only when you open a tool that needs them, keeping pages responsive on mobile phones.',
+    creatorTitle: 'Creator & Contact',
+    creatorLabel: 'Created by',
+    creatorName: 'Som Makara',
+    creatorBio:
+      'Built to give students, creators, developers, and businesses in Cambodia and worldwide one fast, free, privacy-first toolbox. Have feedback or a new tool idea? Reach out on Facebook.',
+    contactFacebook: 'Contact on Facebook',
   },
   privacy: {
     title: 'Privacy Policy',
@@ -167,6 +173,8 @@ export const en = {
     categories: 'Categories',
     legal: 'Info',
     rights: '© 2026 OurTools. Free to use, no account required.',
+    createdBy: 'Created by',
+    contactFacebook: 'Contact on Facebook',
   },
 } as const;
 

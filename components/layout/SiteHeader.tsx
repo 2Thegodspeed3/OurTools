@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, Wrench, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '@/components/providers/AppProvider';
 
@@ -31,9 +32,15 @@ export function SiteHeader() {
           href="/"
           className="inline-flex shrink-0 items-center gap-2 text-base font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8B5CF6] text-white">
-            <Wrench className="h-4 w-4" />
-          </span>
+          <Image
+            src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
+            alt="OurTools logo"
+            width={30}
+            height={30}
+            priority
+            referrerPolicy="no-referrer"
+            className="h-[30px] w-[30px] shrink-0 rounded-lg object-cover ring-1 ring-white/10"
+          />
           <span>{t.brand}</span>
         </Link>
 

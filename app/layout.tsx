@@ -28,17 +28,24 @@ export const metadata: Metadata = {
   title: 'OurTools — Everything you need. One place.',
   description:
     '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+  icons: {
+    icon: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
+    shortcut: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
+    apple: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
+  },
   openGraph: {
     title: 'OurTools — Everything you need. One place.',
     description:
       '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
     type: 'website',
+    images: ['/assets/aistudio/ourtools-avatar-256_c706e171.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'OurTools — Everything you need. One place.',
     description:
       '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+    images: ['/assets/aistudio/ourtools-avatar-256_c706e171.png'],
   },
 };
 

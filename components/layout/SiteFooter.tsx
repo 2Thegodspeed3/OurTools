@@ -1,9 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { Wrench } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { CATEGORIES, getCategoryName } from '@/lib/tools-registry';
 import { useApp } from '@/components/providers/AppProvider';
+
+const CREATOR_FACEBOOK_URL = 'https://www.facebook.com/share/1FNTASFSpL/?mibextid=wwXIfr';
 
 export function SiteFooter() {
   const { locale, setLocale, t } = useApp();
@@ -17,9 +20,14 @@ export function SiteFooter() {
               href="/"
               className="inline-flex items-center gap-2 text-base font-bold tracking-tight text-[#F8FAFC]"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8B5CF6] text-white">
-                <Wrench className="h-4 w-4" />
-              </span>
+              <Image
+                src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
+                alt="OurTools logo"
+                width={30}
+                height={30}
+                referrerPolicy="no-referrer"
+                className="h-[30px] w-[30px] shrink-0 rounded-lg object-cover ring-1 ring-white/10"
+              />
               <span>{t.brand}</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">{t.footer.description}</p>
@@ -77,12 +85,35 @@ export function SiteFooter() {
               <li><Link href="/about" className="hover:text-[#F8FAFC] transition-colors">{t.nav.about}</Link></li>
               <li><Link href="/privacy" className="hover:text-[#F8FAFC] transition-colors">{t.nav.privacy}</Link></li>
               <li><Link href="/settings" className="hover:text-[#F8FAFC] transition-colors">{t.nav.settings}</Link></li>
+              <li>
+                <a
+                  href={CREATOR_FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#38BDF8] hover:underline transition-colors"
+                >
+                  <span>{t.footer.contactFacebook}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/[0.06] pt-6 text-xs text-[#64748B]">
-          {t.footer.rights}
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[#64748B]">{t.footer.rights}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{t.footer.createdBy}</span>
+            <a
+              href={CREATOR_FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-[#F8FAFC] hover:text-[#38BDF8] transition-colors"
+            >
+              <span>Som Makara</span>
+              <ExternalLink className="h-3 w-3 text-[#38BDF8]" />
+            </a>
+          </p>
         </div>
       </div>
     </footer>
