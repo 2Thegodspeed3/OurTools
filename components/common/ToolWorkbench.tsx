@@ -34,7 +34,10 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
       : tool.privacyNoteEn ?? (tool.requiresNetwork ? t.tool.networkNotice : t.tool.localOnlyNotice);
 
   useEffect(() => {
-    recordToolVisit(tool.id);
+    const id = window.setTimeout(() => {
+      recordToolVisit(tool.id);
+    }, 250);
+    return () => window.clearTimeout(id);
   }, [tool.id, recordToolVisit]);
 
   return (

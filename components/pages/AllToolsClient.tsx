@@ -169,7 +169,7 @@ export function AllToolsClient() {
           }}
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="ot-card-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((tool) => (
             <ToolCard key={tool.id} tool={tool} />
           ))}

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Download, Loader2, RotateCcw } from 'lucide-react';
-import imageCompression from 'browser-image-compression';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { downloadBlob, formatBytes, stripExtension } from '@/lib/utils/file';
 import { useApp } from '@/components/providers/AppProvider';
@@ -27,6 +26,7 @@ export default function ImageCompressorTool() {
     cleanupResult();
     setResult(null);
     try {
+      const { default: imageCompression } = await import('browser-image-compression');
       const compressed = await imageCompression(file, {
         maxSizeMB: Math.max(0.05, (file.size / (1024 * 1024)) * quality),
         maxWidthOrHeight: maxDimension,

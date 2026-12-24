@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { CopyButton } from '@/components/common/CopyButton';
 import { formatBytes } from '@/lib/utils/file';
@@ -35,6 +34,7 @@ export default function PdfMetadataViewerTool() {
     setError(null);
     setMeta(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const doc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
       const firstPage = doc.getPageCount() > 0 ? doc.getPage(0) : null;
       const size = firstPage ? firstPage.getSize() : null;

@@ -2,146 +2,187 @@
 
 import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
-import { Loader2 } from 'lucide-react';
 
 function LoadingSkeleton() {
   return (
-    <div className="flex min-h-[240px] flex-col items-center justify-center gap-3 text-sm text-[#94A3B8]">
-      <Loader2 className="h-5 w-5 animate-spin text-[#8B5CF6]" />
-      <span>Loading tool…</span>
+    <div
+      className="min-h-[220px] space-y-4 animate-pulse"
+      aria-busy="true"
+      aria-label="Loading tool"
+    >
+      <div className="h-28 w-full rounded-xl bg-white/[0.04]" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="h-10 rounded-lg bg-white/[0.04]" />
+        <div className="h-10 rounded-lg bg-white/[0.04]" />
+      </div>
+      <div className="flex gap-2">
+        <div className="h-9 w-28 rounded-lg bg-white/[0.05]" />
+        <div className="h-9 w-20 rounded-lg bg-white/[0.03]" />
+      </div>
     </div>
   );
 }
 
 const loading = () => <LoadingSkeleton />;
 
-const TOOL_COMPONENTS: Record<string, ComponentType> = {
+type ToolModule = { default: ComponentType };
+type ToolImportFn = () => Promise<ToolModule>;
+
+const TOOL_IMPORTS: Record<string, ToolImportFn> = {
   // PDF & Documents (1-8)
-  'pdf-merger': dynamic(() => import('./pdf/PdfMergerTool'), { ssr: false, loading }),
-  'pdf-splitter': dynamic(() => import('./pdf/PdfSplitterTool'), { ssr: false, loading }),
-  'pdf-compressor': dynamic(() => import('./pdf/PdfCompressorTool'), { ssr: false, loading }),
-  'pdf-to-images': dynamic(() => import('./pdf/PdfToImagesTool'), { ssr: false, loading }),
-  'images-to-pdf': dynamic(() => import('./pdf/ImagesToPdfTool'), { ssr: false, loading }),
-  'pdf-page-rotator': dynamic(() => import('./pdf/PdfPageRotatorTool'), { ssr: false, loading }),
-  'pdf-page-extractor': dynamic(() => import('./pdf/PdfPageExtractorTool'), { ssr: false, loading }),
-  'pdf-metadata-viewer': dynamic(() => import('./pdf/PdfMetadataViewerTool'), { ssr: false, loading }),
+  'pdf-merger': () => import('./pdf/PdfMergerTool'),
+  'pdf-splitter': () => import('./pdf/PdfSplitterTool'),
+  'pdf-compressor': () => import('./pdf/PdfCompressorTool'),
+  'pdf-to-images': () => import('./pdf/PdfToImagesTool'),
+  'images-to-pdf': () => import('./pdf/ImagesToPdfTool'),
+  'pdf-page-rotator': () => import('./pdf/PdfPageRotatorTool'),
+  'pdf-page-extractor': () => import('./pdf/PdfPageExtractorTool'),
+  'pdf-metadata-viewer': () => import('./pdf/PdfMetadataViewerTool'),
 
   // Image Tools (9-16)
-  'image-compressor': dynamic(() => import('./image/ImageCompressorTool'), { ssr: false, loading }),
-  'image-resizer': dynamic(() => import('./image/ImageResizerTool'), { ssr: false, loading }),
-  'image-cropper': dynamic(() => import('./image/ImageCropperTool'), { ssr: false, loading }),
-  'image-format-converter': dynamic(() => import('./image/ImageFormatConverterTool'), { ssr: false, loading }),
-  'image-rotator': dynamic(() => import('./image/ImageRotatorTool'), { ssr: false, loading }),
-  'image-color-picker': dynamic(() => import('./image/ImageColorPickerTool'), { ssr: false, loading }),
-  'image-to-base64': dynamic(() => import('./image/ImageToBase64Tool'), { ssr: false, loading }),
-  'favicon-generator': dynamic(() => import('./image/FaviconGeneratorTool'), { ssr: false, loading }),
+  'image-compressor': () => import('./image/ImageCompressorTool'),
+  'image-resizer': () => import('./image/ImageResizerTool'),
+  'image-cropper': () => import('./image/ImageCropperTool'),
+  'image-format-converter': () => import('./image/ImageFormatConverterTool'),
+  'image-rotator': () => import('./image/ImageRotatorTool'),
+  'image-color-picker': () => import('./image/ImageColorPickerTool'),
+  'image-to-base64': () => import('./image/ImageToBase64Tool'),
+  'favicon-generator': () => import('./image/FaviconGeneratorTool'),
 
   // Text & Writing (17-23)
-  'word-counter': dynamic(() => import('./text/WordCounterTool'), { loading }),
-  'character-counter': dynamic(() => import('./text/CharacterCounterTool'), { loading }),
-  'case-converter': dynamic(() => import('./text/CaseConverterTool'), { loading }),
-  'text-reverser': dynamic(() => import('./text/TextReverserTool'), { loading }),
-  'duplicate-line-remover': dynamic(() => import('./text/DuplicateLineRemoverTool'), { loading }),
-  'text-diff-checker': dynamic(() => import('./text/TextDiffCheckerTool'), { loading }),
-  'lorem-ipsum-generator': dynamic(() => import('./text/LoremIpsumGeneratorTool'), { loading }),
+  'word-counter': () => import('./text/WordCounterTool'),
+  'character-counter': () => import('./text/CharacterCounterTool'),
+  'case-converter': () => import('./text/CaseConverterTool'),
+  'text-reverser': () => import('./text/TextReverserTool'),
+  'duplicate-line-remover': () => import('./text/DuplicateLineRemoverTool'),
+  'text-diff-checker': () => import('./text/TextDiffCheckerTool'),
+  'lorem-ipsum-generator': () => import('./text/LoremIpsumGeneratorTool'),
 
   // Developer Tools (24-32)
-  'json-formatter': dynamic(() => import('./developer/JsonFormatterTool'), { loading }),
-  'json-validator': dynamic(() => import('./developer/JsonValidatorTool'), { loading }),
-  'html-formatter': dynamic(() => import('./developer/HtmlFormatterTool'), { ssr: false, loading }),
-  'css-minifier': dynamic(() => import('./developer/CssMinifierTool'), { loading }),
-  'js-minifier': dynamic(() => import('./developer/JsMinifierTool'), { ssr: false, loading }),
-  'base64-encoder-decoder': dynamic(() => import('./developer/Base64Tool'), { loading }),
-  'url-encoder-decoder': dynamic(() => import('./developer/UrlEncoderTool'), { loading }),
-  'uuid-generator': dynamic(() => import('./developer/UuidGeneratorTool'), { ssr: false, loading }),
-  'regex-tester': dynamic(() => import('./developer/RegexTesterTool'), { loading }),
+  'json-formatter': () => import('./developer/JsonFormatterTool'),
+  'json-validator': () => import('./developer/JsonValidatorTool'),
+  'html-formatter': () => import('./developer/HtmlFormatterTool'),
+  'css-minifier': () => import('./developer/CssMinifierTool'),
+  'js-minifier': () => import('./developer/JsMinifierTool'),
+  'base64-encoder-decoder': () => import('./developer/Base64Tool'),
+  'url-encoder-decoder': () => import('./developer/UrlEncoderTool'),
+  'uuid-generator': () => import('./developer/UuidGeneratorTool'),
+  'regex-tester': () => import('./developer/RegexTesterTool'),
 
   // Calculators (33-40)
-  'percentage-calculator': dynamic(() => import('./calculators/PercentageCalculatorTool'), { loading }),
-  'age-calculator': dynamic(() => import('./calculators/AgeCalculatorTool'), { ssr: false, loading }),
-  'date-difference-calculator': dynamic(() => import('./calculators/DateDifferenceCalculatorTool'), { loading }),
-  'bmi-calculator': dynamic(() => import('./calculators/BmiCalculatorTool'), { loading }),
-  'gpa-calculator': dynamic(() => import('./calculators/GpaCalculatorTool'), { loading }),
-  'currency-calculator': dynamic(() => import('./calculators/CurrencyCalculatorTool'), { loading }),
-  'loan-calculator': dynamic(() => import('./calculators/LoanCalculatorTool'), { loading }),
-  'profit-margin-calculator': dynamic(() => import('./calculators/ProfitMarginCalculatorTool'), { loading }),
+  'percentage-calculator': () => import('./calculators/PercentageCalculatorTool'),
+  'age-calculator': () => import('./calculators/AgeCalculatorTool'),
+  'date-difference-calculator': () => import('./calculators/DateDifferenceCalculatorTool'),
+  'bmi-calculator': () => import('./calculators/BmiCalculatorTool'),
+  'gpa-calculator': () => import('./calculators/GpaCalculatorTool'),
+  'currency-calculator': () => import('./calculators/CurrencyCalculatorTool'),
+  'loan-calculator': () => import('./calculators/LoanCalculatorTool'),
+  'profit-margin-calculator': () => import('./calculators/ProfitMarginCalculatorTool'),
 
   // Design & Color (41-45)
-  'color-picker': dynamic(() => import('./design/ColorPickerTool'), { loading }),
-  'hex-rgb-hsl-converter': dynamic(() => import('./design/HexRgbHslConverterTool'), { loading }),
-  'gradient-generator': dynamic(() => import('./design/GradientGeneratorTool'), { loading }),
-  'color-palette-generator': dynamic(() => import('./design/ColorPaletteGeneratorTool'), { loading }),
-  'contrast-checker': dynamic(() => import('./design/ContrastCheckerTool'), { loading }),
+  'color-picker': () => import('./design/ColorPickerTool'),
+  'hex-rgb-hsl-converter': () => import('./design/HexRgbHslConverterTool'),
+  'gradient-generator': () => import('./design/GradientGeneratorTool'),
+  'color-palette-generator': () => import('./design/ColorPaletteGeneratorTool'),
+  'contrast-checker': () => import('./design/ContrastCheckerTool'),
 
   // Social Media (46-50)
-  'bio-generator': dynamic(() => import('./social/BioGeneratorTool'), { loading }),
-  'hashtag-generator': dynamic(() => import('./social/HashtagGeneratorTool'), { loading }),
-  'caption-formatter': dynamic(() => import('./social/CaptionFormatterTool'), { loading }),
-  'youtube-title-generator': dynamic(() => import('./social/YoutubeTitleGeneratorTool'), { loading }),
-  'thumbnail-dimension-guide': dynamic(() => import('./social/ThumbnailDimensionGuideTool'), { ssr: false, loading }),
+  'bio-generator': () => import('./social/BioGeneratorTool'),
+  'hashtag-generator': () => import('./social/HashtagGeneratorTool'),
+  'caption-formatter': () => import('./social/CaptionFormatterTool'),
+  'youtube-title-generator': () => import('./social/YoutubeTitleGeneratorTool'),
+  'thumbnail-dimension-guide': () => import('./social/ThumbnailDimensionGuideTool'),
 
   // Cambodia & Productivity (51-60)
-  'usd-khr-converter': dynamic(() => import('./cambodia/UsdKhrConverterTool'), { loading }),
-  'khmer-text-counter': dynamic(() => import('./cambodia/KhmerTextCounterTool'), { loading }),
-  'khmer-unicode-checker': dynamic(() => import('./cambodia/KhmerUnicodeCheckerTool'), { loading }),
-  'romanized-khmer-cleaner': dynamic(() => import('./cambodia/RomanizedKhmerCleanerTool'), { loading }),
-  'qr-generator': dynamic(() => import('./cambodia/QrGeneratorTool'), { ssr: false, loading }),
-  'password-generator': dynamic(() => import('./cambodia/PasswordGeneratorTool'), { ssr: false, loading }),
-  'password-strength-checker': dynamic(() => import('./cambodia/PasswordStrengthCheckerTool'), { loading }),
-  'pomodoro-timer': dynamic(() => import('./cambodia/PomodoroTimerTool'), { ssr: false, loading }),
-  'stopwatch': dynamic(() => import('./cambodia/StopwatchTool'), { ssr: false, loading }),
-  'unit-converter': dynamic(() => import('./cambodia/UnitConverterTool'), { loading }),
+  'usd-khr-converter': () => import('./cambodia/UsdKhrConverterTool'),
+  'khmer-text-counter': () => import('./cambodia/KhmerTextCounterTool'),
+  'khmer-unicode-checker': () => import('./cambodia/KhmerUnicodeCheckerTool'),
+  'romanized-khmer-cleaner': () => import('./cambodia/RomanizedKhmerCleanerTool'),
+  'qr-generator': () => import('./cambodia/QrGeneratorTool'),
+  'password-generator': () => import('./cambodia/PasswordGeneratorTool'),
+  'password-strength-checker': () => import('./cambodia/PasswordStrengthCheckerTool'),
+  'pomodoro-timer': () => import('./cambodia/PomodoroTimerTool'),
+  'stopwatch': () => import('./cambodia/StopwatchTool'),
+  'unit-converter': () => import('./cambodia/UnitConverterTool'),
 
   // Audio Tools (61-72)
-  'mp3-to-wav': dynamic(() => import('./audio/Mp3ToWavTool'), { ssr: false, loading }),
-  'wav-to-mp3': dynamic(() => import('./audio/WavToMp3Tool'), { ssr: false, loading }),
-  'm4a-to-mp3': dynamic(() => import('./audio/M4aToMp3Tool'), { ssr: false, loading }),
-  'flac-to-mp3': dynamic(() => import('./audio/FlacToMp3Tool'), { ssr: false, loading }),
-  'ogg-to-mp3': dynamic(() => import('./audio/OggToMp3Tool'), { ssr: false, loading }),
-  'audio-compressor': dynamic(() => import('./audio/AudioCompressorTool'), { ssr: false, loading }),
-  'audio-trimmer': dynamic(() => import('./audio/AudioTrimmerTool'), { ssr: false, loading }),
-  'audio-merger': dynamic(() => import('./audio/AudioMergerTool'), { ssr: false, loading }),
-  'audio-volume-booster': dynamic(() => import('./audio/AudioVolumeBoosterTool'), { ssr: false, loading }),
-  'audio-speed-changer': dynamic(() => import('./audio/AudioSpeedChangerTool'), { ssr: false, loading }),
-  'audio-fade-in-out': dynamic(() => import('./audio/AudioFadeTool'), { ssr: false, loading }),
-  'audio-metadata-viewer': dynamic(() => import('./audio/AudioMetadataViewerTool'), { ssr: false, loading }),
+  'mp3-to-wav': () => import('./audio/Mp3ToWavTool'),
+  'wav-to-mp3': () => import('./audio/WavToMp3Tool'),
+  'm4a-to-mp3': () => import('./audio/M4aToMp3Tool'),
+  'flac-to-mp3': () => import('./audio/FlacToMp3Tool'),
+  'ogg-to-mp3': () => import('./audio/OggToMp3Tool'),
+  'audio-compressor': () => import('./audio/AudioCompressorTool'),
+  'audio-trimmer': () => import('./audio/AudioTrimmerTool'),
+  'audio-merger': () => import('./audio/AudioMergerTool'),
+  'audio-volume-booster': () => import('./audio/AudioVolumeBoosterTool'),
+  'audio-speed-changer': () => import('./audio/AudioSpeedChangerTool'),
+  'audio-fade-in-out': () => import('./audio/AudioFadeTool'),
+  'audio-metadata-viewer': () => import('./audio/AudioMetadataViewerTool'),
 
   // Video Tools (73-86)
-  'mp3-to-mp4': dynamic(() => import('./video/Mp3ToMp4Tool'), { ssr: false, loading }),
-  'mp4-to-mp3': dynamic(() => import('./video/Mp4ToMp3Tool'), { ssr: false, loading }),
-  'video-compressor': dynamic(() => import('./video/VideoCompressorTool'), { ssr: false, loading }),
-  'video-converter': dynamic(() => import('./video/VideoConverterTool'), { ssr: false, loading }),
-  'video-trimmer': dynamic(() => import('./video/VideoTrimmerTool'), { ssr: false, loading }),
-  'video-to-gif': dynamic(() => import('./video/VideoToGifTool'), { ssr: false, loading }),
-  'video-to-images': dynamic(() => import('./video/VideoToImagesTool'), { ssr: false, loading }),
-  'video-rotator': dynamic(() => import('./video/VideoRotatorTool'), { ssr: false, loading }),
-  'video-resizer': dynamic(() => import('./video/VideoResizerTool'), { ssr: false, loading }),
-  'video-muter': dynamic(() => import('./video/VideoMuterTool'), { ssr: false, loading }),
-  'video-merger': dynamic(() => import('./video/VideoMergerTool'), { ssr: false, loading }),
-  'video-speed-changer': dynamic(() => import('./video/VideoSpeedChangerTool'), { ssr: false, loading }),
-  'images-to-video': dynamic(() => import('./video/ImagesToVideoTool'), { ssr: false, loading }),
-  'video-metadata-viewer': dynamic(() => import('./video/VideoMetadataViewerTool'), { ssr: false, loading }),
+  'mp3-to-mp4': () => import('./video/Mp3ToMp4Tool'),
+  'mp4-to-mp3': () => import('./video/Mp4ToMp3Tool'),
+  'video-compressor': () => import('./video/VideoCompressorTool'),
+  'video-converter': () => import('./video/VideoConverterTool'),
+  'video-trimmer': () => import('./video/VideoTrimmerTool'),
+  'video-to-gif': () => import('./video/VideoToGifTool'),
+  'video-to-images': () => import('./video/VideoToImagesTool'),
+  'video-rotator': () => import('./video/VideoRotatorTool'),
+  'video-resizer': () => import('./video/VideoResizerTool'),
+  'video-muter': () => import('./video/VideoMuterTool'),
+  'video-merger': () => import('./video/VideoMergerTool'),
+  'video-speed-changer': () => import('./video/VideoSpeedChangerTool'),
+  'images-to-video': () => import('./video/ImagesToVideoTool'),
+  'video-metadata-viewer': () => import('./video/VideoMetadataViewerTool'),
 
   // Expanded Image Tools (87-97)
-  'heic-to-jpg': dynamic(() => import('./image/HeicToJpgTool'), { ssr: false, loading }),
-  'webp-to-jpg': dynamic(() => import('./image/WebpToJpgTool'), { ssr: false, loading }),
-  'png-to-jpg': dynamic(() => import('./image/PngToJpgTool'), { ssr: false, loading }),
-  'jpg-to-png': dynamic(() => import('./image/JpgToPngTool'), { ssr: false, loading }),
-  'svg-to-png': dynamic(() => import('./image/SvgToPngTool'), { ssr: false, loading }),
-  'image-watermark': dynamic(() => import('./image/ImageWatermarkTool'), { ssr: false, loading }),
-  'image-collage-maker': dynamic(() => import('./image/ImageCollageMakerTool'), { ssr: false, loading }),
-  'meme-generator': dynamic(() => import('./image/MemeGeneratorTool'), { ssr: false, loading }),
-  'screenshot-beautifier': dynamic(() => import('./image/ScreenshotBeautifierTool'), { ssr: false, loading }),
-  'background-remover': dynamic(() => import('./image/BackgroundRemoverTool'), { ssr: false, loading }),
-  'image-upscaler': dynamic(() => import('./image/ImageUpscalerTool'), { ssr: false, loading }),
+  'heic-to-jpg': () => import('./image/HeicToJpgTool'),
+  'webp-to-jpg': () => import('./image/WebpToJpgTool'),
+  'png-to-jpg': () => import('./image/PngToJpgTool'),
+  'jpg-to-png': () => import('./image/JpgToPngTool'),
+  'svg-to-png': () => import('./image/SvgToPngTool'),
+  'image-watermark': () => import('./image/ImageWatermarkTool'),
+  'image-collage-maker': () => import('./image/ImageCollageMakerTool'),
+  'meme-generator': () => import('./image/MemeGeneratorTool'),
+  'screenshot-beautifier': () => import('./image/ScreenshotBeautifierTool'),
+  'background-remover': () => import('./image/BackgroundRemoverTool'),
+  'image-upscaler': () => import('./image/ImageUpscalerTool'),
 
   // Media Downloader Tools (98-102)
-  'direct-image-downloader': dynamic(() => import('./downloader/DirectImageDownloaderTool'), { ssr: false, loading }),
-  'direct-audio-downloader': dynamic(() => import('./downloader/DirectAudioDownloaderTool'), { ssr: false, loading }),
-  'direct-video-downloader': dynamic(() => import('./downloader/DirectVideoDownloaderTool'), { ssr: false, loading }),
-  'website-image-extractor': dynamic(() => import('./downloader/WebsiteImageExtractorTool'), { ssr: false, loading }),
-  'media-url-inspector': dynamic(() => import('./downloader/MediaUrlInspectorTool'), { ssr: false, loading }),
+  'direct-image-downloader': () => import('./downloader/DirectImageDownloaderTool'),
+  'direct-audio-downloader': () => import('./downloader/DirectAudioDownloaderTool'),
+  'direct-video-downloader': () => import('./downloader/DirectVideoDownloaderTool'),
+  'website-image-extractor': () => import('./downloader/WebsiteImageExtractorTool'),
+  'media-url-inspector': () => import('./downloader/MediaUrlInspectorTool'),
 };
+
+const CLIENT_ONLY_TOOLS = new Set([
+  'uuid-generator',
+  'age-calculator',
+  'date-difference-calculator',
+  'password-generator',
+  'pomodoro-timer',
+  'stopwatch',
+]);
+
+const TOOL_COMPONENTS: Record<string, ComponentType> = Object.fromEntries(
+  Object.entries(TOOL_IMPORTS).map(([id, loader]) => [
+    id,
+    dynamic(loader, { ssr: !CLIENT_ONLY_TOOLS.has(id), loading }),
+  ])
+);
+
+const preloadedTools = new Set<string>();
+
+export function preloadTool(toolId: string): void {
+  if (preloadedTools.has(toolId)) return;
+  const loader = TOOL_IMPORTS[toolId];
+  if (!loader) return;
+  preloadedTools.add(toolId);
+  void loader().catch(() => {
+    preloadedTools.delete(toolId);
+  });
+}
 
 export function ToolLoader({ toolId }: { toolId: string }) {
   const Component = TOOL_COMPONENTS[toolId];

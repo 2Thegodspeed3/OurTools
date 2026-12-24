@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   },
   ...(process.env.VERCEL ? {} : { output: 'standalone' }),
   transpilePackages: ['motion'],
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'motion'],
+  },
   async headers() {
     return [
       {

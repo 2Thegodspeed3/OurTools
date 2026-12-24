@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Download, Info, Loader2, RotateCcw } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { downloadBlob, formatBytes, stripExtension, uint8ArrayToPdfBlob } from '@/lib/utils/file';
 import { useApp } from '@/components/providers/AppProvider';
@@ -22,6 +21,7 @@ export default function PdfCompressorTool() {
     setError(null);
     setResult(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const buf = await file.arrayBuffer();
       const src = await PDFDocument.load(buf);
       const cleanDoc = await PDFDocument.create();

@@ -1,25 +1,40 @@
 'use client';
 
+import React, { memo, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Heart } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { CATEGORY_BY_ID, getCategoryName, getToolDescription, getToolName } from '@/lib/tools-registry';
 import { useApp } from '@/components/providers/AppProvider';
+import { preloadTool } from '@/components/tools/ToolLoader';
 import { ToolIcon } from './ToolIcon';
 
 interface ToolCardProps {
   tool: ToolDefinition;
 }
 
-export function ToolCard({ tool }: ToolCardProps) {
+export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
+  const router = useRouter();
   const { locale, settings, isFavorite, toggleFavorite, t } = useApp();
   const fav = isFavorite(tool.id);
   const category = CATEGORY_BY_ID[tool.category];
   const name = getToolName(tool, locale);
   const description = getToolDescription(tool, locale);
+  const href = `/tools/${tool.slug}`;
+
+  const handleIntent = useCallback(() => {
+    preloadTool(tool.id);
+    router.prefetch(href);
+  }, [tool.id, router, href]);
 
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#191A23] p-5 transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#1E202B]">
+    <article
+      onMouseEnter={handleIntent}
+      onFocus={handleIntent}
+      onPointerDown={handleIntent}
+      className="group relative flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#191A23] p-5 transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#1E202B]"
+    >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#222431] transition-colors group-hover:bg-[#2A2D3D]"
@@ -48,7 +63,8 @@ export function ToolCard({ tool }: ToolCardProps) {
 
       <h3 className="text-[15px] font-semibold leading-snug text-[#F8FAFC] group-hover:text-white">
         <Link
-          href={`/tools/${tool.slug}`}
+          href={href}
+          prefetch={false}
           className="after:absolute after:inset-0 focus-visible:outline-none"
         >
           {name}
@@ -74,4 +90,4 @@ export function ToolCard({ tool }: ToolCardProps) {
       </div>
     </article>
   );
-}
+});

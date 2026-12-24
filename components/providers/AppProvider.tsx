@@ -147,6 +147,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const recordToolVisit = useCallback((id: string) => {
     setRecent((prev) => {
+      if (prev[0]?.id === id) return prev;
       const next = [{ id, timestamp: Date.now() }, ...prev.filter((item) => item.id !== id)].slice(0, 24);
       saveRecent(next);
       return next;

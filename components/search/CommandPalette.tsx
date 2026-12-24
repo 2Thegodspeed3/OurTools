@@ -13,6 +13,7 @@ import {
 } from '@/lib/tools-registry';
 import { useApp } from '@/components/providers/AppProvider';
 import { ToolIcon } from '@/components/common/ToolIcon';
+import { preloadTool } from '@/components/tools/ToolLoader';
 
 export function CommandPalette() {
   const router = useRouter();
@@ -173,7 +174,15 @@ export function CommandPalette() {
                       <li key={tool.id} role="option" aria-selected={active}>
                         <button
                           type="button"
-                          onMouseEnter={() => setActiveIndex(index)}
+                          onMouseEnter={() => {
+                            setActiveIndex(index);
+                            preloadTool(tool.id);
+                            router.prefetch(`/tools/${tool.slug}`);
+                          }}
+                          onFocus={() => {
+                            preloadTool(tool.id);
+                            router.prefetch(`/tools/${tool.slug}`);
+                          }}
                           onClick={() => openTool(tool.slug)}
                           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
                             active ? 'bg-[#222431] text-[#F8FAFC]' : 'text-[#CBD5E1] hover:bg-white/5'

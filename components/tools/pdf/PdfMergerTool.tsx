@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { ArrowDown, ArrowUp, Download, Loader2, RotateCcw } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { downloadBlob, formatBytes, uint8ArrayToPdfBlob } from '@/lib/utils/file';
 import { useApp } from '@/components/providers/AppProvider';
@@ -34,6 +33,7 @@ export default function PdfMergerTool() {
     setError(null);
     setResult(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const merged = await PDFDocument.create();
       for (const file of files) {
         const buffer = await file.arrayBuffer();

@@ -33,7 +33,7 @@ export function HomePageClient() {
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-32 mx-auto h-[380px] max-w-[900px] rounded-full bg-[#8B5CF6]/[0.09] blur-[110px]"
+          className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[420px] max-w-[960px] bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.14)_0%,rgba(139,92,246,0.04)_42%,transparent_72%)]"
         />
         <div className="relative mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-20 lg:px-8 lg:py-24">
           <motion.div
@@ -246,7 +246,7 @@ export function HomePageClient() {
                   {t.hero.browseAll}
                 </Link>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="ot-card-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {TOOLS.map((tool) => (
                   <ToolCard key={tool.id} tool={tool} />
                 ))}

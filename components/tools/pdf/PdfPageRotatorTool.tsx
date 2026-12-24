@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Download, Loader2, RotateCcw } from 'lucide-react';
-import { PDFDocument, degrees } from 'pdf-lib';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { downloadBlob, formatBytes, stripExtension, uint8ArrayToPdfBlob } from '@/lib/utils/file';
 import { parsePageRange } from '@/lib/utils/text-math';
@@ -24,6 +23,7 @@ export default function PdfPageRotatorTool() {
     setError(null);
     setResult(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const doc = await PDFDocument.load(await f.arrayBuffer());
       setFile(f);
       setTotalPages(doc.getPageCount());
@@ -52,6 +52,7 @@ export default function PdfPageRotatorTool() {
     setProcessing(true);
     setError(null);
     try {
+      const { PDFDocument, degrees } = await import('pdf-lib');
       const doc = await PDFDocument.load(await file.arrayBuffer());
       for (const pageNum of targetPages) {
         const page = doc.getPage(pageNum - 1);

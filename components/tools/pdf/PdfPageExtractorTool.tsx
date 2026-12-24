@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Download, Loader2, RotateCcw } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { downloadBlob, formatBytes, stripExtension, uint8ArrayToPdfBlob } from '@/lib/utils/file';
 import { useApp } from '@/components/providers/AppProvider';
@@ -21,6 +20,7 @@ export default function PdfPageExtractorTool() {
     setError(null);
     setResult(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const doc = await PDFDocument.load(await f.arrayBuffer());
       const count = doc.getPageCount();
       setFile(f);
@@ -53,6 +53,7 @@ export default function PdfPageExtractorTool() {
     setError(null);
     try {
       const sorted = Array.from(selected).sort((a, b) => a - b);
+      const { PDFDocument } = await import('pdf-lib');
       const src = await PDFDocument.load(await file.arrayBuffer());
       const out = await PDFDocument.create();
       const copied = await out.copyPages(src, sorted.map((p) => p - 1));

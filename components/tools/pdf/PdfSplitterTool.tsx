@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Download, Loader2, RotateCcw } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { downloadBlob, formatBytes, stripExtension, uint8ArrayToPdfBlob } from '@/lib/utils/file';
 import { parsePageRange } from '@/lib/utils/text-math';
@@ -22,6 +21,7 @@ export default function PdfSplitterTool() {
     setError(null);
     setResult(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const buf = await f.arrayBuffer();
       const doc = await PDFDocument.load(buf);
       const count = doc.getPageCount();
@@ -46,6 +46,7 @@ export default function PdfSplitterTool() {
     setError(null);
     setResult(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const srcBuf = await file.arrayBuffer();
       const src = await PDFDocument.load(srcBuf);
       const out = await PDFDocument.create();

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
-import QRCode from 'qrcode';
 import { downloadDataUrl, downloadText } from '@/lib/utils/file';
 import { useApp } from '@/components/providers/AppProvider';
 
@@ -31,19 +30,28 @@ export default function QrGeneratorTool() {
       errorCorrectionLevel: level,
       color: { dark: darkColor, light: lightColor },
     };
-    Promise.all([QRCode.toDataURL(value, opts), QRCode.toString(value, { ...opts, type: 'svg' })])
-      .then(([dataUrl, svg]) => {
-        if (!active) return;
-        setPngUrl(dataUrl);
-        setSvgString(svg);
-        setError(null);
-      })
-      .catch((err: unknown) => {
-        if (!active) return;
-        setError(err instanceof Error ? err.message : 'Could not generate QR code.');
-      });
+    const timer = window.setTimeout(() => {
+      import('qrcode')
+        .then(({ default: QRCode }) =>
+          Promise.all([
+            QRCode.toDataURL(value, opts),
+            QRCode.toString(value, { ...opts, type: 'svg' }),
+          ])
+        )
+        .then(([dataUrl, svg]) => {
+          if (!active) return;
+          setPngUrl(dataUrl);
+          setSvgString(svg);
+          setError(null);
+        })
+        .catch((err: unknown) => {
+          if (!active) return;
+          setError(err instanceof Error ? err.message : 'Could not generate QR code.');
+        });
+    }, 100);
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, [content, size, darkColor, lightColor, level]);
 

@@ -150,6 +150,11 @@
   .ot-hairline {
     border-color: rgba(255, 255, 255, 0.08);
   }
+
+  .ot-card-grid > * {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 210px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
