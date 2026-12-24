@@ -83,6 +83,7 @@ export function SiteFooter() {
             <h3 className="text-sm font-semibold text-[#F8FAFC]">{t.footer.legal}</h3>
             <ul className="mt-3 space-y-2 text-sm text-[#94A3B8]">
               <li><Link href="/about" className="hover:text-[#F8FAFC] transition-colors">{t.nav.about}</Link></li>
+              <li><Link href="/changelog" className="hover:text-[#F8FAFC] transition-colors">{t.nav.changelog}</Link></li>
               <li><Link href="/privacy" className="hover:text-[#F8FAFC] transition-colors">{t.nav.privacy}</Link></li>
               <li><Link href="/settings" className="hover:text-[#F8FAFC] transition-colors">{t.nav.settings}</Link></li>
               <li>

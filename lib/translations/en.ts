@@ -8,6 +8,7 @@ export const en = {
     recent: 'Recent',
     settings: 'Settings',
     about: 'About',
+    changelog: 'Changelog',
     privacy: 'Privacy',
     searchShortcut: 'Search',
   },
@@ -108,6 +109,18 @@ export const en = {
     creatorBio:
       'Have feedback, a bug report, or a new tool idea? Reach out directly on Facebook.',
     contactFacebook: 'Contact on Facebook',
+  },
+  changelog: {
+    title: 'Changelog',
+    subtitle: 'Updates, new tools, performance upgrades, and fixes shipped to Toolio.',
+    latest: 'Latest',
+    filterAll: 'All updates',
+    tags: {
+      new: 'New',
+      improved: 'Improved',
+      performance: 'Performance',
+      fixed: 'Fixed',
+    },
   },
   privacy: {
     title: 'Privacy Policy',

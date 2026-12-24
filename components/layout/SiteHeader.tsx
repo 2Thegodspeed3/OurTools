@@ -126,6 +126,9 @@ export function SiteHeader() {
                 <Link href="/about" onClick={() => setMobileOpen(false)} className="hover:text-[#F8FAFC]">
                   {t.nav.about}
                 </Link>
+                <Link href="/changelog" onClick={() => setMobileOpen(false)} className="hover:text-[#F8FAFC]">
+                  {t.nav.changelog}
+                </Link>
                 <Link href="/privacy" onClick={() => setMobileOpen(false)} className="hover:text-[#F8FAFC]">
                   {t.nav.privacy}
                 </Link>

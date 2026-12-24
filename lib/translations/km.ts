@@ -10,6 +10,7 @@ export const km: TranslationDict = {
     recent: 'ប្រើថ្មីៗ',
     settings: 'ការកំណត់',
     about: 'អំពី',
+    changelog: 'កំណត់ហេតុផ្លាស់ប្តូរ',
     privacy: 'ឯកជនភាព',
     searchShortcut: 'ស្វែងរក',
   },
@@ -110,6 +111,18 @@ export const km: TranslationDict = {
     creatorBio:
       'មានមតិកែលម្អ រាយការណ៍កំហុស ឬគំនិតឧបករណ៍ថ្មី? សូមទំនាក់ទំនងតាម Facebook។',
     contactFacebook: 'ទំនាក់ទំនងតាម Facebook',
+  },
+  changelog: {
+    title: 'កំណត់ហេតុផ្លាស់ប្តូរ',
+    subtitle: 'ការធ្វើបច្ចុប្បន្នភាព ឧបករណ៍ថ្មី ការបង្កើនល្បឿន និងការកែតម្រូវលើ Toolio។',
+    latest: 'ថ្មីបំផុត',
+    filterAll: 'ទាំងអស់',
+    tags: {
+      new: 'ថ្មី',
+      improved: 'កែលម្អ',
+      performance: 'ល្បឿន',
+      fixed: 'បានកែ',
+    },
   },
   privacy: {
     title: 'គោលការណ៍ឯកជនភាព',
