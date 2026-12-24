@@ -8,7 +8,7 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function QrGeneratorTool() {
   const { toast } = useApp();
-  const [content, setContent] = useState('https://ourtools.app');
+  const [content, setContent] = useState('https://toolio.app');
   const [size, setSize] = useState(512);
   const [darkColor, setDarkColor] = useState('#101116');
   const [lightColor, setLightColor] = useState('#FFFFFF');
@@ -121,7 +121,7 @@ export default function QrGeneratorTool() {
             type="button"
             disabled={!hasContent || !pngUrl}
             onClick={() => {
-              downloadDataUrl(pngUrl, 'ourtools-qr.png');
+              downloadDataUrl(pngUrl, 'toolio-qr.png');
               toast('QR PNG downloaded.', 'success');
             }}
             className="ot-btn-primary inline-flex items-center gap-2 text-xs"
@@ -133,7 +133,7 @@ export default function QrGeneratorTool() {
             type="button"
             disabled={!hasContent || !svgString}
             onClick={() => {
-              downloadText(svgString, 'ourtools-qr.svg', 'image/svg+xml');
+              downloadText(svgString, 'toolio-qr.svg', 'image/svg+xml');
               toast('QR SVG downloaded.', 'success');
             }}
             className="ot-btn-secondary inline-flex items-center gap-2 text-xs"

@@ -15,14 +15,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = TOOL_BY_SLUG[slug];
-  if (!tool) return { title: 'Tool Not Found — OurTools' };
+  if (!tool) return { title: 'Tool Not Found — Toolio' };
+  const title = `${tool.nameEn} — Toolio`;
   return {
-    title: `${tool.nameEn} — OurTools`,
+    title,
     description: tool.descriptionEn,
+    keywords: tool.keywords,
     openGraph: {
-      title: `${tool.nameEn} — OurTools`,
+      title,
       description: tool.descriptionEn,
       type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description: tool.descriptionEn,
     },
   };
 }
@@ -36,9 +43,32 @@ export default async function ToolPage({
   const tool = TOOL_BY_SLUG[slug];
   if (!tool) notFound();
 
+  const faqSchema =
+    tool.faqsEn && tool.faqsEn.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: tool.faqsEn.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }
+      : null;
+
   return (
-    <ToolWorkbench tool={tool}>
-      <ToolLoader toolId={tool.id} />
-    </ToolWorkbench>
+    <>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
+      <ToolWorkbench tool={tool}>
+        <ToolLoader toolId={tool.id} />
+      </ToolWorkbench>
+    </>
   );
 }

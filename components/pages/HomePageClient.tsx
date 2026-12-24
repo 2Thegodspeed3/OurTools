@@ -21,7 +21,10 @@ export function HomePageClient() {
   const [query, setQuery] = useState('');
 
   const popularTools = useMemo(() => TOOLS.filter((tool) => tool.popular).slice(0, 8), []);
-  const recentlyAdded = useMemo(() => TOOLS.filter((tool) => tool.recentlyAdded).slice(0, 6), []);
+  const recentlyAdded = useMemo(
+    () => TOOLS.filter((tool) => tool.recentlyAdded).reverse().slice(0, 8),
+    []
+  );
   const filteredAll = useMemo(() => searchTools(query), [query]);
 
   return (
@@ -220,7 +223,7 @@ export function HomePageClient() {
                   <p className="mt-1 text-sm text-[#94A3B8]">{t.sections.recentlyAddedSub}</p>
                 </div>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {recentlyAdded.map((tool) => (
                   <ToolCard key={tool.id} tool={tool} />
                 ))}

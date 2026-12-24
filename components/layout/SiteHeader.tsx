@@ -34,7 +34,7 @@ export function SiteHeader() {
         >
           <Image
             src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
-            alt="OurTools logo"
+            alt="Toolio logo"
             width={30}
             height={30}
             priority

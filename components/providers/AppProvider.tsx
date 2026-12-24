@@ -7,13 +7,16 @@ import {
   clearAllData,
   clearAllHistory,
   loadFavorites,
+  loadProcessingHistory,
   loadRecent,
   loadSearchHistory,
   loadSettings,
   saveFavorites,
+  saveProcessingHistory,
   saveRecent,
   saveSearchHistory,
   saveSettings,
+  type ProcessingHistoryEntry,
   type RecentEntry,
 } from '@/lib/storage';
 import { getTranslations, type TranslationDict } from '@/lib/translations';
@@ -30,6 +33,9 @@ interface AppContextValue {
   clearFavorites: () => void;
   recent: RecentEntry[];
   recordToolVisit: (id: string) => void;
+  processingHistory: ProcessingHistoryEntry[];
+  recordProcessing: (entry: Omit<ProcessingHistoryEntry, 'id' | 'timestamp'>) => void;
+  clearProcessingHistoryOnly: () => void;
   searchHistory: string[];
   addSearchTerm: (term: string) => void;
   clearSearchHistoryOnly: () => void;
@@ -50,6 +56,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recent, setRecent] = useState<RecentEntry[]>([]);
+  const [processingHistory, setProcessingHistory] = useState<ProcessingHistoryEntry[]>([]);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [commandOpen, setCommandOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -60,6 +67,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setSettings(loadedSettings);
       setFavorites(loadFavorites());
       setRecent(loadRecent());
+      setProcessingHistory(loadProcessingHistory());
       setSearchHistory(loadSearchHistory());
       document.documentElement.lang = loadedSettings.locale;
       setHydrated(true);
@@ -72,7 +80,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = settings.locale;
   }, [settings.locale, hydrated]);
 
-  // Global Ctrl+K / Cmd+K shortcut for search command palette
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -146,6 +153,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const recordProcessing = useCallback((entry: Omit<ProcessingHistoryEntry, 'id' | 'timestamp'>) => {
+    const newEntry: ProcessingHistoryEntry = {
+      ...entry,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      timestamp: Date.now(),
+    };
+    setProcessingHistory((prev) => {
+      const next = [newEntry, ...prev].slice(0, 50);
+      saveProcessingHistory(next);
+      return next;
+    });
+  }, []);
+
+  const clearProcessingHistoryOnly = useCallback(() => {
+    setProcessingHistory([]);
+    saveProcessingHistory([]);
+  }, []);
+
   const addSearchTerm = useCallback((term: string) => {
     const cleaned = term.trim();
     if (cleaned.length < 2) return;
@@ -164,6 +189,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const clearHistory = useCallback(() => {
     clearAllHistory();
     setRecent([]);
+    setProcessingHistory([]);
     setSearchHistory([]);
   }, []);
 
@@ -172,6 +198,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setSettings(DEFAULT_SETTINGS);
     setFavorites([]);
     setRecent([]);
+    setProcessingHistory([]);
     setSearchHistory([]);
     document.documentElement.lang = DEFAULT_SETTINGS.locale;
   }, []);
@@ -191,6 +218,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       clearFavorites,
       recent,
       recordToolVisit,
+      processingHistory,
+      recordProcessing,
+      clearProcessingHistoryOnly,
       searchHistory,
       addSearchTerm,
       clearSearchHistoryOnly,
@@ -214,6 +244,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       clearFavorites,
       recent,
       recordToolVisit,
+      processingHistory,
+      recordProcessing,
+      clearProcessingHistoryOnly,
       searchHistory,
       addSearchTerm,
       clearSearchHistoryOnly,

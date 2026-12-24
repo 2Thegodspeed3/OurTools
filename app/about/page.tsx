@@ -22,7 +22,7 @@ export default function AboutPage() {
       <div className="flex items-center gap-4">
         <Image
           src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
-          alt="OurTools logo"
+          alt="Toolio logo"
           width={56}
           height={56}
           priority
@@ -47,18 +47,15 @@ export default function AboutPage() {
           <div className="flex items-start gap-4">
             <Image
               src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
-              alt="OurTools creator badge"
+              alt="Toolio logo"
               width={48}
               height={48}
               referrerPolicy="no-referrer"
               className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/15"
             />
             <div>
-              <p className="text-xs font-medium text-[#38BDF8]">{t.about.creatorTitle}</p>
-              <h2 className="mt-0.5 text-xl font-semibold text-[#F8FAFC]">
-                {t.about.creatorLabel} {t.about.creatorName}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#94A3B8]">
+              <h2 className="text-xl font-semibold text-[#F8FAFC]">{t.about.creatorTitle}</h2>
+              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#94A3B8]">
                 {t.about.creatorBio}
               </p>
             </div>

@@ -68,86 +68,88 @@
   }
 }
 
-/* Tool form baseline classes */
-.ot-card {
-  background-color: #191a23;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-}
+@layer components {
+  /* Tool form baseline classes */
+  .ot-card {
+    background-color: #191a23;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+  }
 
-.ot-elevated {
-  background-color: #222431;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-}
+  .ot-elevated {
+    background-color: #222431;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+  }
 
-.ot-input {
-  background-color: #12131a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  color: #f8fafc;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
+  .ot-input {
+    background-color: #12131a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #f8fafc;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
 
-.ot-input:focus {
-  outline: none;
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
-}
+  .ot-input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  }
 
-.ot-input::placeholder {
-  color: #64748b;
-}
+  .ot-input::placeholder {
+    color: #64748b;
+  }
 
-.ot-btn-primary {
-  background-color: #8b5cf6;
-  color: #ffffff;
-  border-radius: 8px;
-  padding: 0.5625rem 1.125rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
-}
+  .ot-btn-primary {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 0.5625rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+  }
 
-.ot-btn-primary:hover:not(:disabled) {
-  background-color: #7c3aed;
-}
+  .ot-btn-primary:hover:not(:disabled) {
+    background-color: #7c3aed;
+  }
 
-.ot-btn-primary:active:not(:disabled) {
-  transform: translateY(1px);
-}
+  .ot-btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
 
-.ot-btn-primary:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+  .ot-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 
-.ot-btn-secondary {
-  background-color: #222431;
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 0.5625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
-}
+  .ot-btn-secondary {
+    background-color: #222431;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.5625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  }
 
-.ot-btn-secondary:hover:not(:disabled) {
-  background-color: #2b2e3e;
-  border-color: rgba(255, 255, 255, 0.18);
-}
+  .ot-btn-secondary:hover:not(:disabled) {
+    background-color: #2b2e3e;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
 
-.ot-btn-secondary:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+  .ot-btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 
-.ot-hairline {
-  border-color: rgba(255, 255, 255, 0.08);
+  .ot-hairline {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

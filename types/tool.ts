@@ -3,6 +3,9 @@ export type Locale = 'en' | 'km';
 export type ToolCategoryId =
   | 'pdf'
   | 'image'
+  | 'audio'
+  | 'video'
+  | 'downloader'
   | 'text'
   | 'developer'
   | 'calculators'
@@ -70,7 +73,38 @@ export type ToolIconName =
   | 'Gauge'
   | 'Timer'
   | 'Stopwatch'
-  | 'Ruler';
+  | 'Ruler'
+  // Audio, Video, Image & Downloader icons
+  | 'Music'
+  | 'AudioLines'
+  | 'AudioWaveform'
+  | 'Volume2'
+  | 'VolumeX'
+  | 'FastForward'
+  | 'SlidersHorizontal'
+  | 'FileAudio'
+  | 'Combine'
+  | 'Film'
+  | 'Video'
+  | 'Clapperboard'
+  | 'FileVideo'
+  | 'Wand2'
+  | 'Stamp'
+  | 'LayoutGrid'
+  | 'Smile'
+  | 'Frame'
+  | 'Eraser'
+  | 'ZoomIn'
+  | 'Download'
+  | 'CloudDownload'
+  | 'Globe'
+  | 'SearchCode'
+  | 'HardDriveDownload';
+
+export interface ToolFaq {
+  q: string;
+  a: string;
+}
 
 export interface ToolDefinition {
   id: string;
@@ -84,8 +118,13 @@ export interface ToolDefinition {
   keywords: string[];
   popular?: boolean;
   recentlyAdded?: boolean;
+  requiresNetwork?: boolean;
   privacyNoteEn?: string;
   privacyNoteKm?: string;
+  instructionsEn?: string[];
+  instructionsKm?: string[];
+  faqsEn?: ToolFaq[];
+  faqsKm?: ToolFaq[];
   relatedIds?: string[];
 }
 

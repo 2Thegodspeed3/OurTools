@@ -1,4 +1,5 @@
 import type { CategoryDefinition, Locale, ToolCategoryId, ToolDefinition } from '@/types/tool';
+import { MEDIA_CATEGORIES, MEDIA_TOOLS } from './media-tools-registry';
 
 export const CATEGORIES: CategoryDefinition[] = [
   {
@@ -73,6 +74,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     icon: 'Languages',
     accent: '#38BDF8',
   },
+  ...MEDIA_CATEGORIES,
 ];
 
 export const TOOLS: ToolDefinition[] = [
@@ -824,6 +826,7 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['unit', 'convert', 'length', 'weight', 'temperature', 'area', 'volume', 'speed', 'ខ្នាត', 'បំលែង'],
     relatedIds: ['usd-khr-converter', 'bmi-calculator', 'percentage-calculator'],
   },
+  ...MEDIA_TOOLS,
 ];
 
 export const TOOL_BY_SLUG: Record<string, ToolDefinition> = Object.fromEntries(

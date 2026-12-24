@@ -26,7 +26,7 @@ const khmer = Noto_Sans_Khmer({
 });
 
 export const metadata: Metadata = {
-  title: 'OurTools — Everything you need. One place.',
+  title: 'Toolio — Everything you need. One place.',
   description:
     '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
   icons: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     apple: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
   },
   openGraph: {
-    title: 'OurTools — Everything you need. One place.',
+    title: 'Toolio — Everything you need. One place.',
     description:
       '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
     type: 'website',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OurTools — Everything you need. One place.',
+    title: 'Toolio — Everything you need. One place.',
     description:
       '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
     images: ['/assets/aistudio/ourtools-avatar-256_c706e171.png'],

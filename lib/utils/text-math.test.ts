@@ -24,11 +24,11 @@ import {
 } from './text-math';
 import { CATEGORIES, TOOLS, searchTools } from '../tools-registry';
 
-test('registry exposes exactly 60 unique tools across 8 categories', () => {
-  assert.equal(CATEGORIES.length, 8);
-  assert.equal(TOOLS.length, 60);
+test('registry exposes exactly 102 unique tools across 11 categories', () => {
+  assert.equal(CATEGORIES.length, 11);
+  assert.equal(TOOLS.length, 102);
   const slugs = new Set(TOOLS.map((t) => t.slug));
-  assert.equal(slugs.size, 60);
+  assert.equal(slugs.size, 102);
 });
 
 test('searchTools matches English and Khmer queries', () => {

@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronRight, Heart, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Globe, Heart, HelpCircle, ListOrdered, ShieldCheck } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import {
   CATEGORY_BY_ID,
@@ -26,6 +26,12 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
   const fav = isFavorite(tool.id);
   const category = CATEGORY_BY_ID[tool.category];
   const related = getRelatedTools(tool);
+  const instructions = locale === 'km' ? tool.instructionsKm ?? tool.instructionsEn : tool.instructionsEn;
+  const faqs = locale === 'km' ? tool.faqsKm ?? tool.faqsEn : tool.faqsEn;
+  const privacyNotice =
+    locale === 'km'
+      ? tool.privacyNoteKm ?? (tool.requiresNetwork ? t.tool.networkNotice : t.tool.localOnlyNotice)
+      : tool.privacyNoteEn ?? (tool.requiresNetwork ? t.tool.networkNotice : t.tool.localOnlyNotice);
 
   useEffect(() => {
     recordToolVisit(tool.id);
@@ -33,7 +39,6 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
 
   return (
     <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-[#94A3B8]">
         <Link href="/" className="hover:text-[#F8FAFC] transition-colors">
           {t.tool.home}
@@ -49,7 +54,6 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
         <span className="text-[#F8FAFC] font-medium">{getToolName(tool, locale)}</span>
       </nav>
 
-      {/* Header */}
       <div className="mb-8 flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-4">
           <div
@@ -66,8 +70,12 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
               {getToolDescription(tool, locale)}
             </p>
             <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#94A3B8]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span>{t.tool.localOnlyNotice}</span>
+              {tool.requiresNetwork ? (
+                <Globe className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+              ) : (
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
+              )}
+              <span>{privacyNotice}</span>
             </p>
           </div>
         </div>
@@ -87,12 +95,50 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
         </button>
       </div>
 
-      {/* Main working area */}
       <ErrorBoundary>
         <div className="ot-card p-5 sm:p-7">{children}</div>
       </ErrorBoundary>
 
-      {/* Related tools */}
+      {(instructions?.length || faqs?.length) && (
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {instructions && instructions.length > 0 && (
+            <section className="rounded-xl border border-white/[0.08] bg-[#191A23] p-5 sm:p-6">
+              <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
+                <ListOrdered className="h-4 w-4 text-[#8B5CF6]" />
+                <span>{locale === 'km' ? 'របៀបប្រើប្រាស់' : 'How to use'}</span>
+              </h2>
+              <ol className="space-y-2 text-sm leading-relaxed text-[#CBD5E1] list-decimal list-inside">
+                {instructions.map((step, idx) => (
+                  <li key={idx}>{step}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {faqs && faqs.length > 0 && (
+            <section className="rounded-xl border border-white/[0.08] bg-[#191A23] p-5 sm:p-6">
+              <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
+                <HelpCircle className="h-4 w-4 text-[#38BDF8]" />
+                <span>{locale === 'km' ? 'សំណួរញឹកញាប់ (FAQ)' : 'Frequently asked questions'}</span>
+              </h2>
+              <div className="space-y-3">
+                {faqs.map((faq, idx) => (
+                  <details
+                    key={idx}
+                    className="group rounded-lg border border-white/[0.06] bg-[#12131A] px-3.5 py-2.5"
+                  >
+                    <summary className="cursor-pointer list-none text-sm font-medium text-[#F8FAFC] flex items-center justify-between gap-2">
+                      <span>{faq.q}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-open:rotate-90" />
+                    </summary>
+                    <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">{faq.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="mb-5 text-lg font-semibold tracking-tight text-[#F8FAFC]">

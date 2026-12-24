@@ -14,7 +14,7 @@ export default function RegexTesterTool() {
   const { t } = useApp();
   const [pattern, setPattern] = useState('\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b');
   const [flags, setFlags] = useState('g');
-  const [sample, setSample] = useState('Contact hello@ourtools.app or support@cambodia-dev.org for help.');
+  const [sample, setSample] = useState('Contact hello@toolio.app or support@cambodia-dev.org for help.');
 
   const result = useMemo<{ matches: MatchEntry[]; error: string | null }>(() => {
     if (!pattern) return { matches: [], error: null };

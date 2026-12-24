@@ -22,7 +22,7 @@ export function SiteFooter() {
             >
               <Image
                 src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
-                alt="OurTools logo"
+                alt="Toolio logo"
                 width={30}
                 height={30}
                 referrerPolicy="no-referrer"
@@ -65,8 +65,8 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-sm font-semibold text-[#F8FAFC]">{t.footer.categories}</h3>
-            <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-[#94A3B8]">
-              {CATEGORIES.slice(0, 6).map((cat) => (
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-[#94A3B8]">
+              {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <Link
                     href={`/tools?category=${cat.id}`}
@@ -102,18 +102,15 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[#64748B]">{t.footer.rights}</p>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>{t.footer.createdBy}</span>
-            <a
-              href={CREATOR_FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-[#F8FAFC] hover:text-[#38BDF8] transition-colors"
-            >
-              <span>Som Makara</span>
-              <ExternalLink className="h-3 w-3 text-[#38BDF8]" />
-            </a>
-          </p>
+          <a
+            href={CREATOR_FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-[#38BDF8] hover:underline transition-colors"
+          >
+            <span>{t.footer.contactFacebook}</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </footer>

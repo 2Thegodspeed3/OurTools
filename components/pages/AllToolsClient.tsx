@@ -4,12 +4,21 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search, X } from 'lucide-react';
 import type { ToolCategoryId } from '@/types/tool';
-import { CATEGORIES, getCategoryName, getToolName, searchTools } from '@/lib/tools-registry';
+import {
+  CATEGORIES,
+  getCategoryName,
+  getToolName,
+  getToolsByCategory,
+  searchTools,
+  TOOLS,
+} from '@/lib/tools-registry';
 import { useApp } from '@/components/providers/AppProvider';
 import { ToolCard } from '@/components/common/ToolCard';
 import { EmptyState } from '@/components/common/EmptyState';
 
 type SortMode = 'popular' | 'az' | 'za';
+
+const QUICK_SUGGESTIONS = ['MP3 to MP4', 'HEIC', 'Background', 'PDF', 'Watermark', 'Screenshot', 'JSON', 'QR'];
 
 export function AllToolsClient() {
   const searchParams = useSearchParams();
@@ -46,7 +55,7 @@ export function AllToolsClient() {
       </div>
 
       {/* Controls */}
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
           <input
@@ -98,31 +107,52 @@ export function AllToolsClient() {
         </div>
       </div>
 
+      {/* Quick suggestions */}
+      {!query && (
+        <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-[#64748B]">{locale === 'km' ? 'ពាក្យពេញនិយម៖' : 'Try:'}</span>
+          {QUICK_SUGGESTIONS.map((term) => (
+            <button
+              key={term}
+              type="button"
+              onClick={() => setQuery(term)}
+              className="rounded-md border border-white/[0.06] bg-[#12131A] px-2 py-1 text-[#94A3B8] transition-colors hover:border-[#8B5CF6]/40 hover:text-[#F8FAFC]"
+            >
+              {term}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Category Filter Buttons */}
       <div className="mb-8 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setSelectedCategory('all')}
-          className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
             selectedCategory === 'all'
               ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]'
               : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8] hover:border-white/20 hover:text-[#F8FAFC]'
           }`}
         >
-          {t.search.allCategories}
+          <span>{t.search.allCategories}</span>
+          <span className="font-mono text-[10px] opacity-70 tabular-nums">{TOOLS.length}</span>
         </button>
         {CATEGORIES.map((category) => (
           <button
             key={category.id}
             type="button"
             onClick={() => setSelectedCategory(category.id)}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
               selectedCategory === category.id
                 ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]'
                 : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8] hover:border-white/20 hover:text-[#F8FAFC]'
             }`}
           >
-            {getCategoryName(category, locale)}
+            <span>{getCategoryName(category, locale)}</span>
+            <span className="font-mono text-[10px] opacity-70 tabular-nums">
+              {getToolsByCategory(category.id).length}
+            </span>
           </button>
         ))}
       </div>
