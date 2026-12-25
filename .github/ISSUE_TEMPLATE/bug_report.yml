@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a broken tool, layout overflow, or unexpected error in Toolio.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Affected page or tool
+      placeholder: e.g. /tools/mp3-to-mp4 or Homepage header
+    validations:
+      required: true
+
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Language mode
+      options:
+        - English (en)
+        - Khmer (km)
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Device & browser
+      placeholder: e.g. iPhone 15 / Safari, Android / Chrome, Windows / Edge
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+      placeholder: Describe what should happen and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or console errors
+      placeholder: Drag and drop screenshots or paste relevant error logs.
+    validations:
+      required: false

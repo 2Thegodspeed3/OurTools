@@ -1,0 +1,48 @@
+name: Feature / New Tool Request
+description: Suggest a new online tool or improvement for Toolio.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Tool or feature name
+      placeholder: e.g. Markdown Table Generator
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - PDF & Documents
+        - Image Tools
+        - Audio Tools
+        - Video Tools
+        - Media Downloader
+        - Text & Writing
+        - Developer Tools
+        - Calculators
+        - Design & Color
+        - Social Media
+        - Cambodia & Productivity
+        - Platform / UI / Performance
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it do?
+      placeholder: Describe the inputs, outputs, and why it would be useful.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: Can this run fully client-side in the browser without uploading files?
+          required: false
