@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { RotateCcw, Trash2 } from 'lucide-react';
 import { useApp } from '@/components/providers/AppProvider';
+import { PWAInstallButton } from '@/components/common/PWAInstallButton';
 
 export default function SettingsPage() {
   const { locale, setLocale, settings, updateSettings, clearHistory, resetAllData, t, toast } =
@@ -56,6 +57,23 @@ export default function SettingsPage() {
                 ខ្មែរ
               </button>
             </div>
+          </div>
+        </section>
+
+        {/* Install App (PWA) */}
+        <section className="ot-card p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-base font-semibold text-[#F8FAFC]">
+                {locale === 'km' ? 'ដំឡើងកម្មវិធីលើទូរស័ព្ទ' : 'Install as App (Android & iOS)'}
+              </h2>
+              <p className="mt-1 text-sm text-[#94A3B8]">
+                {locale === 'km'
+                  ? 'បន្ថែម Toolio ទៅអេក្រង់ដើម ដើម្បីបើកប្រើពេញអេក្រង់ដូចកម្មវិធីពិត។'
+                  : 'Install Toolio on your home screen for a full-screen app experience with fast launch.'}
+              </p>
+            </div>
+            <PWAInstallButton variant="card" className="shrink-0" />
           </div>
         </section>
 

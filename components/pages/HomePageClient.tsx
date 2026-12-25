@@ -144,8 +144,8 @@ export function HomePageClient() {
           <>
             {/* Popular Tools */}
             <section>
-              <div className="mb-6 flex items-end justify-between gap-4">
-                <div>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <div className="min-w-0">
                   <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
                     {t.sections.popular}
                   </h2>
@@ -167,8 +167,8 @@ export function HomePageClient() {
 
             {/* Browse Categories */}
             <section>
-              <div className="mb-6 flex items-end justify-between gap-4">
-                <div>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <div className="min-w-0">
                   <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
                     {t.sections.categories}
                   </h2>
@@ -232,8 +232,8 @@ export function HomePageClient() {
 
             {/* All Tools */}
             <section>
-              <div className="mb-6 flex items-end justify-between gap-4">
-                <div>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <div className="min-w-0">
                   <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
                     {t.sections.allTools}
                   </h2>

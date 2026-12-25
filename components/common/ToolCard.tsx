@@ -33,7 +33,7 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
       onMouseEnter={handleIntent}
       onFocus={handleIntent}
       onPointerDown={handleIntent}
-      className="group relative flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#191A23] p-5 transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#1E202B]"
+      className="group relative flex h-full min-w-0 flex-col rounded-xl border border-white/[0.08] bg-[#191A23] p-5 transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#1E202B]"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div
@@ -61,7 +61,7 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
         </button>
       </div>
 
-      <h3 className="text-[15px] font-semibold leading-snug text-[#F8FAFC] group-hover:text-white">
+      <h3 className="break-words text-[15px] font-semibold leading-snug text-[#F8FAFC] group-hover:text-white">
         <Link
           href={href}
           prefetch={false}
@@ -79,7 +79,7 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
         {description}
       </p>
 
-      <div className="mt-4 flex items-center gap-2 text-xs text-[#94A3B8]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#94A3B8]">
         <span>{getCategoryName(category, locale)}</span>
         <span aria-hidden="true" className="text-white/20">
           ·

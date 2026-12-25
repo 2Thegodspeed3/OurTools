@@ -21,6 +21,7 @@
     color: #f8fafc;
     color-scheme: dark;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -30,7 +31,7 @@
     letter-spacing: 0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   html[lang="km"] body {
@@ -90,6 +91,8 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.9375rem;
     line-height: 1.5;
+    max-width: 100%;
+    min-width: 0;
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 

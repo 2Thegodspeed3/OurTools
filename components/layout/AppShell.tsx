@@ -7,6 +7,7 @@ import { AppProvider, useApp } from '@/components/providers/AppProvider';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { ToastContainer } from '@/components/common/ToastContainer';
+import { PWARegistrar } from '@/components/common/PWARegistrar';
 
 const CommandPalette = dynamic(
   () => import('@/components/search/CommandPalette').then((m) => m.CommandPalette),
@@ -23,6 +24,7 @@ function InnerShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1">{children}</main>
         <SiteFooter />
         {commandOpen && <CommandPalette />}
+        <PWARegistrar />
         <ToastContainer />
       </div>
     </MotionConfig>

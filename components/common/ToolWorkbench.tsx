@@ -58,27 +58,27 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
       </nav>
 
       <div className="mb-8 flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex items-start gap-4">
+        <div className="flex min-w-0 items-start gap-3 sm:gap-4">
           <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#191A23]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#191A23] sm:h-12 sm:w-12"
             style={{ color: category.accent }}
           >
-            <ToolIcon name={tool.icon} className="h-6 w-6" />
+            <ToolIcon name={tool.icon} className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+          <div className="min-w-0 flex-1">
+            <h1 className="break-words text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
               {getToolName(tool, locale)}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-[15px]">
+            <p className="mt-1.5 max-w-2xl break-words text-sm leading-relaxed text-[#94A3B8] sm:text-[15px]">
               {getToolDescription(tool, locale)}
             </p>
-            <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#94A3B8]">
+            <p className="mt-2.5 flex items-start gap-1.5 text-xs text-[#94A3B8]">
               {tool.requiresNetwork ? (
-                <Globe className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
               ) : (
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
               )}
-              <span>{privacyNotice}</span>
+              <span className="min-w-0 break-words">{privacyNotice}</span>
             </p>
           </div>
         </div>
@@ -99,18 +99,18 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
       </div>
 
       <ErrorBoundary>
-        <div className="ot-card p-5 sm:p-7">{children}</div>
+        <div className="ot-card min-w-0 overflow-hidden p-4 sm:p-7">{children}</div>
       </ErrorBoundary>
 
       {(instructions?.length || faqs?.length) && (
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {instructions && instructions.length > 0 && (
-            <section className="rounded-xl border border-white/[0.08] bg-[#191A23] p-5 sm:p-6">
+            <section className="min-w-0 rounded-xl border border-white/[0.08] bg-[#191A23] p-5 sm:p-6">
               <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-                <ListOrdered className="h-4 w-4 text-[#8B5CF6]" />
+                <ListOrdered className="h-4 w-4 shrink-0 text-[#8B5CF6]" />
                 <span>{locale === 'km' ? 'របៀបប្រើប្រាស់' : 'How to use'}</span>
               </h2>
-              <ol className="space-y-2 text-sm leading-relaxed text-[#CBD5E1] list-decimal list-inside">
+              <ol className="space-y-2 break-words text-sm leading-relaxed text-[#CBD5E1] list-decimal list-inside">
                 {instructions.map((step, idx) => (
                   <li key={idx}>{step}</li>
                 ))}
@@ -118,9 +118,9 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
             </section>
           )}
           {faqs && faqs.length > 0 && (
-            <section className="rounded-xl border border-white/[0.08] bg-[#191A23] p-5 sm:p-6">
+            <section className="min-w-0 rounded-xl border border-white/[0.08] bg-[#191A23] p-5 sm:p-6">
               <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-                <HelpCircle className="h-4 w-4 text-[#38BDF8]" />
+                <HelpCircle className="h-4 w-4 shrink-0 text-[#38BDF8]" />
                 <span>{locale === 'km' ? 'សំណួរញឹកញាប់ (FAQ)' : 'Frequently asked questions'}</span>
               </h2>
               <div className="space-y-3">
@@ -130,7 +130,7 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
                     className="group rounded-lg border border-white/[0.06] bg-[#12131A] px-3.5 py-2.5"
                   >
                     <summary className="cursor-pointer list-none text-sm font-medium text-[#F8FAFC] flex items-center justify-between gap-2">
-                      <span>{faq.q}</span>
+                      <span className="min-w-0 break-words">{faq.q}</span>
                       <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-open:rotate-90" />
                     </summary>
                     <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">{faq.a}</p>

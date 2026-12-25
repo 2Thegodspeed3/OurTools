@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '@/components/providers/AppProvider';
+import { PWAInstallButton } from '@/components/common/PWAInstallButton';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -26,7 +27,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-white/[0.08] bg-[#101116]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-4 lg:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <Link
           href="/"
@@ -45,7 +46,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary" className="hidden min-w-0 items-center gap-4 lg:flex xl:gap-6">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -76,6 +77,8 @@ export function SiteHeader() {
             </kbd>
           </button>
 
+          <PWAInstallButton variant="compact" className="hidden xl:inline-flex" />
+
           <button
             type="button"
             onClick={() => setLocale(locale === 'en' ? 'km' : 'en')}
@@ -90,7 +93,7 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.09] bg-[#191A23] text-[#F8FAFC] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.09] bg-[#191A23] text-[#F8FAFC] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -105,7 +108,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16 }}
-            className="border-b border-white/[0.08] bg-[#101116] px-4 py-3 md:hidden"
+            className="border-b border-white/[0.08] bg-[#101116] px-4 py-3 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {links.map((link) => (
@@ -122,7 +125,7 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
-              <div className="mt-1 flex gap-4 border-t border-white/[0.06] px-3 pt-2.5 text-xs text-[#94A3B8]">
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/[0.06] px-3 pt-2.5 text-xs text-[#94A3B8]">
                 <Link href="/about" onClick={() => setMobileOpen(false)} className="hover:text-[#F8FAFC]">
                   {t.nav.about}
                 </Link>
@@ -133,6 +136,7 @@ export function SiteHeader() {
                   {t.nav.privacy}
                 </Link>
               </div>
+              <PWAInstallButton variant="card" className="mt-2 w-full justify-center" />
             </div>
           </motion.nav>
         )}

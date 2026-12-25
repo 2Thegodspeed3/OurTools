@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Noto_Sans_Khmer, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/layout/AppShell';
@@ -25,14 +25,28 @@ const khmer = Noto_Sans_Khmer({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  themeColor: '#101116',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: 'Toolio — Everything you need. One place.',
   description:
     '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Toolio',
+  },
   icons: {
-    icon: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
-    shortcut: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
-    apple: '/assets/aistudio/ourtools-avatar-256_c706e171.png',
+    icon: [
+      { url: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/pwa-192x192.png',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     title: 'Toolio — Everything you need. One place.',

@@ -80,7 +80,7 @@ export default function UsdKhrConverterTool() {
               step="any"
               value={rate}
               onChange={(e) => setRate(e.target.value)}
-              className="ot-input flex-1 font-mono tabular-nums"
+              className="ot-input min-w-0 flex-1 font-mono tabular-nums"
             />
             <button type="button" onClick={saveAsDefault} className="ot-btn-secondary whitespace-nowrap text-xs">
               Save
@@ -106,12 +106,12 @@ export default function UsdKhrConverterTool() {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-6">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-5 sm:p-6">
+        <div className="min-w-0">
           <p className="text-xs text-[#CBD5E1]">
             {numericAmount.toLocaleString()} {direction === 'usd-to-khr' ? 'USD' : 'KHR'} ≈
           </p>
-          <p data-testid="usd-khr-result" className="mt-1 font-mono text-3xl font-bold text-[#F8FAFC] tabular-nums">
+          <p data-testid="usd-khr-result" className="mt-1 break-words font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums sm:text-3xl">
             {formattedResult}
           </p>
           <p className="mt-1.5 font-mono text-xs text-[#94A3B8] tabular-nums">

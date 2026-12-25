@@ -14,8 +14,8 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-white/[0.08] bg-[#0D0E13]">
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-1">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="min-w-0">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-base font-bold tracking-tight text-[#F8FAFC]"
@@ -63,14 +63,14 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[#F8FAFC]">{t.footer.categories}</h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-[#94A3B8]">
+            <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm text-[#94A3B8] sm:grid-cols-2">
               {CATEGORIES.map((cat) => (
-                <li key={cat.id}>
+                <li key={cat.id} className="min-w-0">
                   <Link
                     href={`/tools?category=${cat.id}`}
-                    className="hover:text-[#F8FAFC] transition-colors"
+                    className="break-words hover:text-[#F8FAFC] transition-colors"
                   >
                     {getCategoryName(cat, locale)}
                   </Link>

@@ -56,7 +56,7 @@ export function AllToolsClient() {
 
       {/* Controls */}
       <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative flex-1 max-w-md">
+        <div className="relative w-full min-w-0 flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
           <input
             type="search"
@@ -78,7 +78,7 @@ export function AllToolsClient() {
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs text-[#94A3B8] tabular-nums whitespace-nowrap">
             {filtered.length} {t.sections.toolsCount}
           </span>
