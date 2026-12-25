@@ -284,15 +284,15 @@ export default function BackgroundRemoverTool() {
           onClick={() => setMode('ai')}
           className={`rounded-xl border p-3.5 text-left transition-colors ${
             mode === 'ai'
-              ? 'border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#F8FAFC]'
-              : 'border-white/[0.08] bg-[#12131A] text-[#94A3B8] hover:border-white/20'
+              ? 'border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#F5F5F7]'
+              : 'border-[#262230] bg-[#0B0A10] text-[#92909F] hover:border-[#8B5CF6]/45'
           }`}
         >
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Sparkles className="h-4 w-4 text-[#8B5CF6]" />
             <span>{locale === 'km' ? 'AI លើឧបករណ៍ (រូបថតទូទៅ)' : 'On-device AI (Photos & People)'}</span>
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+          <p className="mt-1 text-xs leading-relaxed text-[#92909F]">
             {locale === 'km'
               ? 'ឥតគិតថ្លៃ មិនផ្ញើរូបទៅម៉ាស៊ីនមេ។ ប្រើលើកដំបូងទាញយកម៉ូដែល ~40 MB។'
               : 'Free open-source model in browser. Photos never leave your device (~40 MB first-run download).'}
@@ -304,15 +304,15 @@ export default function BackgroundRemoverTool() {
           onClick={() => setMode('chroma')}
           className={`rounded-xl border p-3.5 text-left transition-colors ${
             mode === 'chroma'
-              ? 'border-[#38BDF8] bg-[#38BDF8]/10 text-[#F8FAFC]'
-              : 'border-white/[0.08] bg-[#12131A] text-[#94A3B8] hover:border-white/20'
+              ? '-[#A78BFA] -[#A78BFA]/10 text-[#F5F5F7]'
+              : 'border-[#262230] bg-[#0B0A10] text-[#92909F] hover:border-[#8B5CF6]/45'
           }`}
         >
           <div className="flex items-center gap-2 text-sm font-semibold">
-            <Pipette className="h-4 w-4 text-[#38BDF8]" />
+            <Pipette className="h-4 w-4 -[#A78BFA]" />
             <span>{locale === 'km' ? 'លុបពណ៌ភ្លាមៗ (ក្រៅបណ្តាញ)' : 'Instant Color Cutout (Offline)'}</span>
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+          <p className="mt-1 text-xs leading-relaxed text-[#92909F]">
             {locale === 'km'
               ? 'លុបផ្ទៃពណ៌ឯកសណ្ឋាន (ស, បៃតង, ខៀវ) ភ្លាមៗ ដោយមិនចាំបាច់ទាញយកម៉ូដែល។'
               : 'Zero download, ideal for solid studio, white, or green backgrounds on any phone.'}
@@ -344,8 +344,8 @@ export default function BackgroundRemoverTool() {
       />
 
       {mode === 'chroma' && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-3">
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-3">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="block font-medium">
               {locale === 'km' ? 'ពណ៌ផ្ទៃខាងក្រោយ' : 'Background color'}
             </span>
@@ -365,10 +365,10 @@ export default function BackgroundRemoverTool() {
             </div>
           </label>
 
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="flex justify-between font-medium">
               <span>{locale === 'km' ? 'កម្រិតភាពដូចគ្នា' : 'Tolerance'}</span>
-              <span className="text-[#38BDF8]">{tolerance}%</span>
+              <span className="-[#A78BFA]">{tolerance}%</span>
             </span>
             <input
               type="range"
@@ -376,11 +376,11 @@ export default function BackgroundRemoverTool() {
               max={100}
               value={tolerance}
               onChange={(e) => setTolerance(Number(e.target.value))}
-              className="w-full accent-[#38BDF8]"
+              className="w-full accent-[#8B5CF6]"
             />
           </label>
 
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="flex justify-between font-medium">
               <span>{locale === 'km' ? 'ភាពទន់គែម' : 'Edge feather'}</span>
               <span className="text-[#8B5CF6]">{feather}%</span>
@@ -426,8 +426,8 @@ export default function BackgroundRemoverTool() {
       {(previewUrl || outputUrl) && (
         <div className="grid gap-4 sm:grid-cols-2">
           {previewUrl && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3">
-              <p className="mb-2 text-xs text-[#94A3B8]">
+            <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3">
+              <p className="mb-2 text-xs text-[#92909F]">
                 {mode === 'chroma'
                   ? locale === 'km'
                     ? 'រូបដើម (ចុចលើរូបដើម្បីជ្រើសពណ៌ផ្ទៃ)'

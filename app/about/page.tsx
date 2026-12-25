@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink, Globe, HeartHandshake, ShieldCheck, Zap } from 'lucide-react';
 import { useApp } from '@/components/providers/AppProvider';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 const CREATOR_FACEBOOK_URL = 'https://www.facebook.com/share/1FNTASFSpL/?mibextid=wwXIfr';
 
@@ -20,42 +20,27 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-[920px] px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex items-center gap-4">
-        <Image
-          src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
-          alt="Toolio logo"
-          width={56}
-          height={56}
-          priority
-          referrerPolicy="no-referrer"
-          className="h-14 w-14 shrink-0 rounded-2xl object-cover ring-1 ring-white/15"
-        />
+        <BrandLogo size={60} glow priority />
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h1 className="ot-metallic-text text-3xl font-bold tracking-tight sm:text-4xl">
             {t.about.title}
           </h1>
-          <p className="mt-1 text-base leading-relaxed text-[#94A3B8]">{t.about.subtitle}</p>
+          <p className="mt-1 text-base leading-relaxed text-[#92909F]">{t.about.subtitle}</p>
         </div>
       </div>
 
       <section className="ot-card mt-10 p-6 sm:p-8">
-        <h2 className="text-xl font-semibold text-[#F8FAFC]">{t.about.missionTitle}</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-[#CBD5E1]">{t.about.missionBody}</p>
+        <h2 className="text-xl font-semibold text-[#F5F5F7]">{t.about.missionTitle}</h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-[#E5E7F2]/85">{t.about.missionBody}</p>
       </section>
 
       <section className="ot-card mt-6 p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
-            <Image
-              src="/assets/aistudio/ourtools-avatar-256_c706e171.png"
-              alt="Toolio logo"
-              width={48}
-              height={48}
-              referrerPolicy="no-referrer"
-              className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/15"
-            />
+            <BrandLogo size={48} />
             <div>
-              <h2 className="text-xl font-semibold text-[#F8FAFC]">{t.about.creatorTitle}</h2>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#94A3B8]">
+              <h2 className="text-xl font-semibold text-[#F5F5F7]">{t.about.creatorTitle}</h2>
+              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#92909F]">
                 {t.about.creatorBio}
               </p>
             </div>
@@ -73,15 +58,15 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-5 text-xl font-semibold text-[#F8FAFC]">{t.about.principlesTitle}</h2>
+        <h2 className="mb-5 text-xl font-semibold text-[#F5F5F7]">{t.about.principlesTitle}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {principles.map(({ icon: Icon, title, body }) => (
             <div key={title} className="ot-card p-6">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[#222431] text-[#8B5CF6]">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-[#262230] bg-[#0B0A10] text-[#A78BFA]">
                 <Icon className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-semibold text-[#F8FAFC]">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">{body}</p>
+              <h3 className="text-base font-semibold text-[#F5F5F7]">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#92909F]">{body}</p>
             </div>
           ))}
         </div>

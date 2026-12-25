@@ -88,10 +88,10 @@ export default function FaviconGeneratorTool() {
       />
 
       {file && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex items-center gap-3 flex-1 min-w-[220px]">
-            <label htmlFor="fav-rad" className="text-xs text-[#CBD5E1] whitespace-nowrap">
-              Corner radius: <span className="font-mono text-[#F8FAFC] tabular-nums">{radius}%</span>
+            <label htmlFor="fav-rad" className="text-xs text-[#E5E7F2] whitespace-nowrap">
+              Corner radius: <span className="font-mono text-[#F5F5F7] tabular-nums">{radius}%</span>
             </label>
             <input
               id="fav-rad"
@@ -118,15 +118,15 @@ export default function FaviconGeneratorTool() {
         <>
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {assets.map((asset) => (
-              <div key={asset.size} className="flex flex-col items-center gap-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-[#0B0C10]">
+              <div key={asset.size} className="flex flex-col items-center gap-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+                <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-[#0B0A10]">
                   <img
                     src={asset.dataUrl}
                     alt={`${asset.size}x${asset.size} favicon`}
                     style={{ width: Math.min(48, asset.size), height: Math.min(48, asset.size) }}
                   />
                 </div>
-                <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
+                <span className="font-mono text-xs text-[#92909F] tabular-nums">
                   {asset.size}×{asset.size}
                 </span>
                 <button
@@ -137,7 +137,7 @@ export default function FaviconGeneratorTool() {
                       asset.size === 180 ? 'apple-touch-icon.png' : `favicon-${asset.size}x${asset.size}.png`
                     )
                   }
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-medium -[#A78BFA] hover:underline"
                 >
                   <Download className="h-3.5 w-3.5" /> PNG
                 </button>
@@ -147,10 +147,10 @@ export default function FaviconGeneratorTool() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#CBD5E1]">HTML link tags</span>
+              <span className="text-xs font-medium text-[#E5E7F2]">HTML link tags</span>
               <CopyButton value={htmlSnippet} />
             </div>
-            <pre className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#12131A] p-4 font-mono text-xs text-[#CBD5E1]">
+            <pre className="overflow-x-auto rounded-lg border border-[#262230] bg-[#0B0A10] p-4 font-mono text-xs text-[#E5E7F2]">
               {htmlSnippet}
             </pre>
           </div>

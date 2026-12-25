@@ -19,39 +19,39 @@ export default function PercentageCalculatorTool() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-5">
-        <p className="mb-3 text-xs font-medium text-[#94A3B8]">What is X% of Y?</p>
+      <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-5">
+        <p className="mb-3 text-xs font-medium text-[#92909F]">What is X% of Y?</p>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <input type="number" value={a1} onChange={(e) => setA1(e.target.value)} aria-label="Percentage value" className="ot-input w-28 font-mono tabular-nums" />
-          <span className="text-[#94A3B8]">% of</span>
+          <span className="text-[#92909F]">% of</span>
           <input type="number" value={b1} onChange={(e) => setB1(e.target.value)} aria-label="Base value" className="ot-input w-32 font-mono tabular-nums" />
-          <span className="text-[#94A3B8]">=</span>
-          <span className="font-mono text-lg font-semibold text-[#38BDF8] tabular-nums">
+          <span className="text-[#92909F]">=</span>
+          <span className="font-mono text-lg font-semibold -[#A78BFA] tabular-nums">
             {Number.isFinite(res1) ? res1.toLocaleString(undefined, { maximumFractionDigits: 4 }) : '—'}
           </span>
         </div>
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-5">
-        <p className="mb-3 text-xs font-medium text-[#94A3B8]">X is what percent of Y?</p>
+      <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-5">
+        <p className="mb-3 text-xs font-medium text-[#92909F]">X is what percent of Y?</p>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <input type="number" value={a2} onChange={(e) => setA2(e.target.value)} aria-label="Part value" className="ot-input w-28 font-mono tabular-nums" />
-          <span className="text-[#94A3B8]">is what % of</span>
+          <span className="text-[#92909F]">is what % of</span>
           <input type="number" value={b2} onChange={(e) => setB2(e.target.value)} aria-label="Total value" className="ot-input w-32 font-mono tabular-nums" />
-          <span className="text-[#94A3B8]">=</span>
-          <span className="font-mono text-lg font-semibold text-[#38BDF8] tabular-nums">
+          <span className="text-[#92909F]">=</span>
+          <span className="font-mono text-lg font-semibold -[#A78BFA] tabular-nums">
             {Number.isFinite(res2) ? `${res2.toFixed(2)}%` : '—'}
           </span>
         </div>
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-5">
-        <p className="mb-3 text-xs font-medium text-[#94A3B8]">Percentage change (from → to)</p>
+      <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-5">
+        <p className="mb-3 text-xs font-medium text-[#92909F]">Percentage change (from → to)</p>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <input type="number" value={a3} onChange={(e) => setA3(e.target.value)} aria-label="From value" className="ot-input w-28 font-mono tabular-nums" />
-          <span className="text-[#94A3B8]">→</span>
+          <span className="text-[#92909F]">→</span>
           <input type="number" value={b3} onChange={(e) => setB3(e.target.value)} aria-label="To value" className="ot-input w-32 font-mono tabular-nums" />
-          <span className="text-[#94A3B8]">=</span>
+          <span className="text-[#92909F]">=</span>
           <span className={`font-mono text-lg font-semibold tabular-nums ${res3 >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
             {Number.isFinite(res3) ? `${res3 >= 0 ? '+' : ''}${res3.toFixed(2)}%` : '—'}
           </span>

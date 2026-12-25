@@ -58,21 +58,21 @@ export function ProcessingPanel({
       : null;
 
   return (
-    <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:p-5">
+    <div className="mt-5 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:p-5">
       {status === 'processing' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="inline-flex items-center gap-2 font-medium text-[#F8FAFC]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#8B5CF6]" />
+            <span className="inline-flex items-center gap-2 font-medium text-[#F5F5F7]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#A78BFA]" />
               <span>{stage || t.tool.processing}</span>
             </span>
-            <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
+            <span className="font-mono text-xs text-[#92909F] tabular-nums">
               {pct}%{shownElapsed > 0 ? ` · ${formatElapsedMs(shownElapsed)}` : ''}
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#171522]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] transition-all duration-200"
+              className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#E5E7F2] transition-all duration-200"
               style={{ width: `${Math.max(4, pct)}%` }}
             />
           </div>
@@ -109,8 +109,8 @@ export function ProcessingPanel({
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{t.tool.successReady}</span>
             </p>
-            <p className="flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs text-[#94A3B8] tabular-nums">
-              {outputName && <span className="truncate max-w-[260px] text-[#CBD5E1]">{outputName}</span>}
+            <p className="flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs text-[#92909F] tabular-nums">
+              {outputName && <span className="max-w-[260px] truncate text-[#E5E7F2]">{outputName}</span>}
               {typeof inputSize === 'number' && <span>{locale === 'km' ? 'ដើម៖' : 'In:'} {formatBytes(inputSize)}</span>}
               {typeof outputSize === 'number' && <span>{locale === 'km' ? 'ថ្មី៖' : 'Out:'} {formatBytes(outputSize)}</span>}
               {savings !== null && savings !== 0 && (

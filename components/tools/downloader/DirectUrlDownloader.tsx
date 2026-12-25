@@ -88,11 +88,11 @@ export function DirectUrlDownloader({ kind, placeholder }: DirectUrlDownloaderPr
       {error && <p className="text-sm text-rose-400">{error}</p>}
 
       {info && (
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 space-y-1 text-xs">
-              <p className="truncate font-semibold text-[#F8FAFC]">{info.filename}</p>
-              <p className="font-mono text-[#94A3B8]">
+              <p className="truncate font-semibold text-[#F5F5F7]">{info.filename}</p>
+              <p className="font-mono text-[#92909F]">
                 {info.contentType} · {info.sizeBytes !== null ? formatBytes(info.sizeBytes) : 'Unknown size'}
               </p>
             </div>

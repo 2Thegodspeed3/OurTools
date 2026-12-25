@@ -85,7 +85,7 @@ export default function VideoToImagesTool() {
       />
 
       {videoUrl && (
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <video ref={videoRef} controls src={videoUrl} className="mx-auto max-h-[360px] w-full rounded bg-black" />
           <div className="flex flex-wrap items-center gap-3">
             <select value={format} onChange={(e) => setFormat(e.target.value as 'image/png' | 'image/jpeg')} className="ot-input h-10 text-sm">
@@ -103,12 +103,12 @@ export default function VideoToImagesTool() {
       {frames.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {frames.map((frame) => (
-            <div key={frame.url} className="rounded-xl border border-white/[0.08] bg-[#12131A] p-2.5 space-y-2">
+            <div key={frame.url} className="rounded-xl border border-[#262230] bg-[#0B0A10] p-2.5 space-y-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={frame.url} alt={`Frame at ${formatDuration(frame.timeSec)}`} className="aspect-video w-full rounded object-contain bg-black" />
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-mono text-[#94A3B8]">{formatDuration(frame.timeSec)}</span>
-                <button type="button" onClick={() => downloadBlob(frame.blob, frame.name)} className="inline-flex items-center gap-1 font-medium text-[#38BDF8] hover:underline">
+                <span className="font-mono text-[#92909F]">{formatDuration(frame.timeSec)}</span>
+                <button type="button" onClick={() => downloadBlob(frame.blob, frame.name)} className="inline-flex items-center gap-1 font-medium -[#A78BFA] hover:underline">
                   <Download className="h-3.5 w-3.5" />
                   <span>{locale === 'km' ? 'ទាញយក' : 'Download'}</span>
                 </button>

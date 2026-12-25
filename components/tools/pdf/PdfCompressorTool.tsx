@@ -64,8 +64,8 @@ export default function PdfCompressorTool() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 text-xs leading-relaxed text-[#94A3B8]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 text-xs leading-relaxed text-[#92909F]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 -[#A78BFA]" />
         <p>
           Browser-only PDF optimization rebuilds object streams and removes unused structures and optional metadata without uploading your document. Because embedded JPEG/PNG images inside PDFs are preserved verbatim to keep text and vector crispness intact, already-optimized image-heavy PDFs may show modest reductions or remain similar in size.
         </p>
@@ -85,7 +85,7 @@ export default function PdfCompressorTool() {
       />
 
       {file && (
-        <div className="flex flex-wrap gap-6 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 text-sm text-[#CBD5E1]">
+        <div className="flex flex-wrap gap-6 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 text-sm text-[#E5E7F2]">
           <label className="inline-flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
@@ -124,14 +124,14 @@ export default function PdfCompressorTool() {
       </div>
 
       {result && file && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/[0.12] bg-[#12131A] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#373147] bg-[#0B0A10] p-4">
           <div className="text-sm tabular-nums">
-            <p className="font-semibold text-[#F8FAFC]">
+            <p className="font-semibold text-[#F5F5F7]">
               {result.savedBytes > 0
                 ? `Reduced by ${formatBytes(result.savedBytes)} (${((result.savedBytes / result.originalSize) * 100).toFixed(1)}%)`
                 : 'File is already tightly optimized (output rebuilt cleanly).'}
             </p>
-            <p className="mt-1 font-mono text-xs text-[#94A3B8]">
+            <p className="mt-1 font-mono text-xs text-[#92909F]">
               {formatBytes(result.originalSize)} → {formatBytes(result.blob.size)}
             </p>
           </div>

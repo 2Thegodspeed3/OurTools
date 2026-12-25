@@ -108,9 +108,9 @@ export default function ImagesToPdfTool() {
       />
 
       {files.length > 0 && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="img-pdf-size" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
+            <label htmlFor="img-pdf-size" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
               Page size
             </label>
             <select
@@ -125,8 +125,8 @@ export default function ImagesToPdfTool() {
             </select>
           </div>
           <div>
-            <label htmlFor="img-pdf-margin" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
-              Margin: <span className="font-mono text-[#F8FAFC] tabular-nums">{margin} pt</span>
+            <label htmlFor="img-pdf-margin" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
+              Margin: <span className="font-mono text-[#F5F5F7] tabular-nums">{margin} pt</span>
             </label>
             <input
               id="img-pdf-margin"
@@ -162,7 +162,7 @@ export default function ImagesToPdfTool() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
           <div className="text-sm tabular-nums">
             <p className="font-semibold text-emerald-300">{t.tool.successReady}</p>
-            <p className="mt-0.5 text-xs text-[#CBD5E1]">
+            <p className="mt-0.5 text-xs text-[#E5E7F2]">
               {result.count} page(s) · {formatBytes(result.blob.size)}
             </p>
           </div>

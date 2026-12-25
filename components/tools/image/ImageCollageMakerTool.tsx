@@ -13,7 +13,7 @@ export default function ImageCollageMakerTool() {
   const [layout, setLayout] = useState<'grid' | 'horizontal' | 'vertical' | 'mosaic'>('grid');
   const [gap, setGap] = useState(16);
   const [radius, setRadius] = useState(16);
-  const [bgColor, setBgColor] = useState('#101116');
+  const [bgColor, setBgColor] = useState('#050507');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -76,8 +76,8 @@ export default function ImageCollageMakerTool() {
         onClearAll={() => setFiles([])}
       />
 
-      <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-4">
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+      <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-4">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span>{locale === 'km' ? 'ប្លង់' : 'Layout'}</span>
           <select value={layout} onChange={(e) => setLayout(e.target.value as typeof layout)} className="ot-input h-10 w-full text-sm">
             <option value="grid">Grid</option>
@@ -86,15 +86,15 @@ export default function ImageCollageMakerTool() {
             <option value="vertical">Vertical Strip</option>
           </select>
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'គម្លាត' : 'Spacing'}</span><span>{gap}px</span></span>
           <input type="range" min={0} max={48} value={gap} onChange={(e) => setGap(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'ជ្រុងមូល' : 'Corners'}</span><span>{radius}px</span></span>
-          <input type="range" min={0} max={48} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-full accent-[#38BDF8]" />
+          <input type="range" min={0} max={48} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span>{locale === 'km' ? 'ពណ៌ផ្ទៃ' : 'Background'}</span>
           <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-9 w-full cursor-pointer rounded border border-white/10 bg-transparent" />
         </label>
@@ -102,7 +102,7 @@ export default function ImageCollageMakerTool() {
 
       {files.length > 0 && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3">
+          <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3">
             <canvas ref={canvasRef} className="mx-auto max-h-[440px] max-w-full rounded" />
           </div>
           <button type="button" onClick={handleDownload} className="ot-btn-primary inline-flex items-center gap-2">

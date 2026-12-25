@@ -113,8 +113,8 @@ export default function ScreenshotBeautifierTool() {
         }}
       />
 
-      <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="space-y-1.5 text-xs text-[#CBD5E1]">
+      <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span>{locale === 'km' ? 'ផ្ទៃ Gradient' : 'Backdrop'}</span>
           <div className="flex gap-2">
             {GRADIENTS.map((g, idx) => (
@@ -129,27 +129,27 @@ export default function ScreenshotBeautifierTool() {
             ))}
           </div>
         </div>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'គម្លាត' : 'Padding'}</span><span>{padding}px</span></span>
           <input type="range" min={16} max={140} value={padding} onChange={(e) => setPadding(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'ជ្រុងមូល' : 'Radius'}</span><span>{radius}px</span></span>
-          <input type="range" min={0} max={40} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-full accent-[#38BDF8]" />
+          <input type="range" min={0} max={40} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'ស្រមោល' : 'Shadow'}</span><span>{shadow}px</span></span>
           <input type="range" min={0} max={80} value={shadow} onChange={(e) => setShadow(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#CBD5E1] cursor-pointer">
-          <input type="checkbox" checked={windowDots} onChange={(e) => setWindowDots(e.target.checked)} className="accent-[#38BDF8]" />
+        <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#E5E7F2] cursor-pointer">
+          <input type="checkbox" checked={windowDots} onChange={(e) => setWindowDots(e.target.checked)} className="accent-[#8B5CF6]" />
           <span>{locale === 'km' ? 'ស៊ុម Window Dots' : 'Window dots'}</span>
         </label>
       </div>
 
       {imgUrl && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3">
+          <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3">
             <canvas ref={canvasRef} className="mx-auto max-h-[440px] max-w-full rounded" />
           </div>
           <button type="button" onClick={handleDownload} className="ot-btn-primary inline-flex items-center gap-2">

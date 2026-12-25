@@ -48,7 +48,7 @@ export default function JsMinifierTool() {
             {processing && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>{processing ? t.tool.processing : 'Minify JavaScript'}</span>
           </button>
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#CBD5E1]">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#E5E7F2]">
             <input type="checkbox" checked={mangle} onChange={(e) => setMangle(e.target.checked)} className="h-4 w-4 accent-[#8B5CF6]" />
             <span>Mangle variable names</span>
           </label>
@@ -68,12 +68,12 @@ export default function JsMinifierTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="js-in" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="js-in" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="js-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="ot-input w-full font-mono text-xs" spellCheck={false} />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="js-out" className="text-xs font-medium text-[#CBD5E1]">{t.tool.output}</label>
+            <label htmlFor="js-out" className="text-xs font-medium text-[#E5E7F2]">{t.tool.output}</label>
             <div className="flex gap-2">
               <CopyButton value={output} disabled={!output} />
               <button type="button" disabled={!output} onClick={() => downloadText(output, 'script.min.js', 'application/javascript')} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">

@@ -47,23 +47,23 @@ export default function HashtagGeneratorTool() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-4">
         <div className="sm:col-span-3">
-          <label htmlFor="ht-kw" className="mb-1.5 block text-xs text-[#CBD5E1]">Keywords (comma-separated)</label>
+          <label htmlFor="ht-kw" className="mb-1.5 block text-xs text-[#E5E7F2]">Keywords (comma-separated)</label>
           <input id="ht-kw" value={keywords} onChange={(e) => setKeywords(e.target.value)} placeholder="e.g. travel, siem reap, photography" className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="ht-max" className="mb-1.5 block text-xs text-[#CBD5E1]">Max hashtags</label>
+          <label htmlFor="ht-max" className="mb-1.5 block text-xs text-[#E5E7F2]">Max hashtags</label>
           <input id="ht-max" type="number" min="3" max="30" value={maxTags} onChange={(e) => setMaxTags(Math.max(3, Math.min(30, Number(e.target.value) || 15)))} className="ot-input w-full font-mono tabular-nums" />
         </div>
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+      <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#94A3B8] tabular-nums">
+          <span className="text-xs font-medium text-[#92909F] tabular-nums">
             Rule-based suggestions ({tags.length})
           </span>
           <CopyButton value={joined} disabled={tags.length === 0} />
         </div>
-        <p className="font-mono text-sm leading-8 text-[#38BDF8] break-words">
+        <p className="font-mono text-sm leading-8 -[#A78BFA] break-words">
           {joined || 'Enter keywords above to generate hashtag sets.'}
         </p>
       </div>

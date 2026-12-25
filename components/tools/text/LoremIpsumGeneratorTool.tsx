@@ -58,9 +58,9 @@ export default function LoremIpsumGeneratorTool() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-3">
+      <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-3">
         <div>
-          <label htmlFor="lorem-unit" className="mb-1.5 block text-xs text-[#CBD5E1]">Type</label>
+          <label htmlFor="lorem-unit" className="mb-1.5 block text-xs text-[#E5E7F2]">Type</label>
           <select id="lorem-unit" value={unit} onChange={(e) => setUnit(e.target.value as 'paragraphs' | 'sentences' | 'words')} className="ot-input w-full">
             <option value="paragraphs">Paragraphs</option>
             <option value="sentences">Sentences</option>
@@ -68,11 +68,11 @@ export default function LoremIpsumGeneratorTool() {
           </select>
         </div>
         <div>
-          <label htmlFor="lorem-count" className="mb-1.5 block text-xs text-[#CBD5E1]">Count</label>
+          <label htmlFor="lorem-count" className="mb-1.5 block text-xs text-[#E5E7F2]">Count</label>
           <input id="lorem-count" type="number" min="1" max={unit === 'words' ? 500 : 20} value={count} onChange={(e) => setCount(Number(e.target.value) || 1)} className="ot-input w-full font-mono tabular-nums" />
         </div>
         <div className="flex items-end pb-2">
-          <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#CBD5E1]">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#E5E7F2]">
             <input type="checkbox" checked={startClassic} onChange={(e) => setStartClassic(e.target.checked)} className="h-4 w-4 accent-[#8B5CF6]" />
             <span>Start with &ldquo;Lorem ipsum…&rdquo;</span>
           </label>

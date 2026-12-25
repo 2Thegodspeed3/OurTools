@@ -106,12 +106,12 @@ export default function ImageWatermarkTool() {
         }}
       />
 
-      <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="space-y-1.5 text-xs text-[#CBD5E1] sm:col-span-2">
+      <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2] sm:col-span-2">
           <span>{locale === 'km' ? 'អក្សរ Watermark' : 'Watermark text'}</span>
           <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="ot-input h-10 w-full text-sm" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span>{locale === 'km' ? 'ទីតាំង' : 'Position'}</span>
           <select value={position} onChange={(e) => setPosition(e.target.value as typeof position)} className="ot-input h-10 w-full text-sm">
             <option value="bottom-right">Bottom Right</option>
@@ -120,15 +120,15 @@ export default function ImageWatermarkTool() {
             <option value="tiled">Tiled Diagonal</option>
           </select>
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'ទំហំ' : 'Size'}</span><span>{fontSize}px</span></span>
           <input type="range" min={14} max={140} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span className="flex justify-between"><span>{locale === 'km' ? 'ភាពច្បាស់' : 'Opacity'}</span><span>{opacity}%</span></span>
-          <input type="range" min={10} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[#38BDF8]" />
+          <input type="range" min={10} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
         </label>
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span>{locale === 'km' ? 'ពណ៌អក្សរ' : 'Color'}</span>
           <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-9 w-full cursor-pointer rounded border border-white/10 bg-transparent" />
         </label>
@@ -136,7 +136,7 @@ export default function ImageWatermarkTool() {
 
       {imgUrl && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3">
+          <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3">
             <canvas ref={canvasRef} className="mx-auto max-h-[420px] max-w-full rounded" />
           </div>
           <button type="button" onClick={handleDownload} className="ot-btn-primary inline-flex items-center gap-2">

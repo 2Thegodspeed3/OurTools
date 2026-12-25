@@ -89,34 +89,34 @@ export default function PdfPageExtractorTool() {
       />
 
       {file && totalPages > 0 && (
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-[#CBD5E1] tabular-nums">
-              Selected: <strong className="font-mono text-[#F8FAFC]">{selected.size}</strong> / {totalPages}
+            <span className="text-[#E5E7F2] tabular-nums">
+              Selected: <strong className="font-mono text-[#F5F5F7]">{selected.size}</strong> / {totalPages}
             </span>
             <div className="flex gap-3">
               <button
                 type="button"
                 onClick={() => setSelected(new Set(Array.from({ length: totalPages }, (_, i) => i + 1)))}
-                className="text-[#38BDF8] hover:underline"
+                className="-[#A78BFA] hover:underline"
               >
                 Select all
               </button>
               <button
                 type="button"
                 onClick={() => setSelected(new Set(Array.from({ length: totalPages }, (_, i) => i + 1).filter((n) => n % 2 === 1)))}
-                className="text-[#94A3B8] hover:text-[#F8FAFC]"
+                className="text-[#92909F] hover:text-[#F5F5F7]"
               >
                 Odd
               </button>
               <button
                 type="button"
                 onClick={() => setSelected(new Set(Array.from({ length: totalPages }, (_, i) => i + 1).filter((n) => n % 2 === 0)))}
-                className="text-[#94A3B8] hover:text-[#F8FAFC]"
+                className="text-[#92909F] hover:text-[#F5F5F7]"
               >
                 Even
               </button>
-              <button type="button" onClick={() => setSelected(new Set())} className="text-[#94A3B8] hover:text-[#F8FAFC]">
+              <button type="button" onClick={() => setSelected(new Set())} className="text-[#92909F] hover:text-[#F5F5F7]">
                 None
               </button>
             </div>
@@ -133,8 +133,8 @@ export default function PdfPageExtractorTool() {
                   aria-pressed={active}
                   className={`rounded-lg border py-2 font-mono text-xs font-medium tabular-nums transition-colors ${
                     active
-                      ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                      : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                      : 'border-[#262230] bg-[#111018] text-[#92909F] hover:text-[#F5F5F7]'
                   }`}
                 >
                   {page}
@@ -165,7 +165,7 @@ export default function PdfPageExtractorTool() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
           <div className="text-sm tabular-nums">
             <p className="font-semibold text-emerald-300">{t.tool.successReady}</p>
-            <p className="mt-0.5 text-xs text-[#CBD5E1]">
+            <p className="mt-0.5 text-xs text-[#E5E7F2]">
               {result.count} page(s) · {formatBytes(result.blob.size)}
             </p>
           </div>

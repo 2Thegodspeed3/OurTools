@@ -26,25 +26,25 @@ export default function YoutubeTitleGeneratorTool() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
-          <label htmlFor="yt-topic" className="mb-1 block text-xs text-[#CBD5E1]">Video topic</label>
+          <label htmlFor="yt-topic" className="mb-1 block text-xs text-[#E5E7F2]">Video topic</label>
           <input id="yt-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="yt-aud" className="mb-1 block text-xs text-[#CBD5E1]">Audience</label>
+          <label htmlFor="yt-aud" className="mb-1 block text-xs text-[#E5E7F2]">Audience</label>
           <input id="yt-aud" value={audience} onChange={(e) => setAudience(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="yt-out" className="mb-1 block text-xs text-[#CBD5E1]">Key outcome</label>
+          <label htmlFor="yt-out" className="mb-1 block text-xs text-[#E5E7F2]">Key outcome</label>
           <input id="yt-out" value={outcome} onChange={(e) => setOutcome(e.target.value)} className="ot-input w-full" />
         </div>
       </div>
 
       <div className="space-y-2.5">
         {titles.map((title) => (
-          <div key={title} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#12131A] px-4 py-3.5">
+          <div key={title} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#262230] bg-[#0B0A10] px-4 py-3.5">
             <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{title}</p>
-              <p className={`mt-0.5 font-mono text-[11px] tabular-nums ${title.length > 70 ? 'text-amber-400' : 'text-[#94A3B8]'}`}>
+              <p className="text-sm font-medium text-[#F5F5F7]">{title}</p>
+              <p className={`mt-0.5 font-mono text-[11px] tabular-nums ${title.length > 70 ? 'text-amber-400' : 'text-[#92909F]'}`}>
                 {title.length} / 100 chars {title.length <= 60 ? '· Optimal mobile display' : ''}
               </p>
             </div>

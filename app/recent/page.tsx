@@ -23,8 +23,10 @@ export default function RecentPage() {
       <section>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-[#F8FAFC]">{t.recent.title}</h1>
-            <p className="mt-2 text-sm text-[#94A3B8]">{t.recent.subtitle}</p>
+            <h1 className="ot-metallic-text text-3xl font-bold tracking-tight sm:text-4xl">
+              {t.recent.title}
+            </h1>
+            <p className="mt-2 text-sm text-[#92909F]">{t.recent.subtitle}</p>
           </div>
           {(tools.length > 0 || processingHistory.length > 0) && (
             <button
@@ -61,8 +63,8 @@ export default function RecentPage() {
       {processingHistory.length > 0 && (
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-xl font-semibold text-[#F8FAFC]">
-              <FileCheck2 className="h-5 w-5 text-[#38BDF8]" />
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-[#F5F5F7]">
+              <FileCheck2 className="h-5 w-5 text-[#A78BFA]" />
               <span>{locale === 'km' ? 'ប្រវត្តិដំណើរការឯកសារ' : 'Processing History'}</span>
             </h2>
             <button
@@ -71,15 +73,15 @@ export default function RecentPage() {
                 clearProcessingHistoryOnly();
                 toast(t.settings.historyCleared, 'info');
               }}
-              className="text-xs text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+              className="text-xs text-[#92909F] transition-colors hover:text-[#F5F5F7]"
             >
               {locale === 'km' ? 'សម្អាតកំណត់ហេតុ' : 'Clear log'}
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#191A23]">
+          <div className="overflow-x-auto rounded-xl border border-[#262230] bg-[#111018]">
             <table className="w-full min-w-[600px] text-left text-xs">
-              <thead className="border-b border-white/[0.08] text-[#94A3B8]">
+              <thead className="border-b border-[#262230] bg-[#0B0A10] text-[#92909F]">
                 <tr>
                   <th className="px-4 py-3 font-medium">{locale === 'km' ? 'ឧបករណ៍' : 'Tool'}</th>
                   <th className="px-4 py-3 font-medium">{locale === 'km' ? 'ឯកសារ' : 'File'}</th>
@@ -87,26 +89,26 @@ export default function RecentPage() {
                   <th className="px-4 py-3 font-medium">{locale === 'km' ? 'រយៈពេល' : 'Time'}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05] text-[#CBD5E1]">
+              <tbody className="divide-y divide-[#262230]/70 text-[#E5E7F2]/90">
                 {processingHistory.map((item) => {
                   const tool = TOOL_BY_SLUG[item.toolId];
                   return (
-                    <tr key={item.id} className="hover:bg-white/[0.02]">
-                      <td className="px-4 py-3 font-medium text-[#F8FAFC]">
+                    <tr key={item.id} className="transition-colors hover:bg-[#161420]">
+                      <td className="px-4 py-3 font-medium text-[#F5F5F7]">
                         {tool ? (
-                          <Link href={`/tools/${tool.slug}`} className="hover:text-[#38BDF8] transition-colors">
+                          <Link href={`/tools/${tool.slug}`} className="transition-colors hover:text-[#A78BFA]">
                             {getToolName(tool, locale)}
                           </Link>
                         ) : (
                           item.toolId
                         )}
                       </td>
-                      <td className="px-4 py-3 max-w-[240px] truncate">{item.fileName}</td>
-                      <td className="px-4 py-3 font-mono tabular-nums text-[#94A3B8]">
+                      <td className="max-w-[240px] truncate px-4 py-3">{item.fileName}</td>
+                      <td className="px-4 py-3 font-mono text-[#92909F] tabular-nums">
                         {typeof item.inputSize === 'number' ? formatBytes(item.inputSize) : '—'}
                         {typeof item.outputSize === 'number' ? ` → ${formatBytes(item.outputSize)}` : ''}
                       </td>
-                      <td className="px-4 py-3 font-mono tabular-nums text-[#94A3B8]">
+                      <td className="px-4 py-3 font-mono text-[#92909F] tabular-nums">
                         {typeof item.durationMs === 'number' ? formatElapsedMs(item.durationMs) : '—'}
                       </td>
                     </tr>

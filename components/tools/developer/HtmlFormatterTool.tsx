@@ -41,7 +41,7 @@ export default function HtmlFormatterTool() {
           {processing && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>{processing ? t.tool.processing : 'Format HTML'}</span>
         </button>
-        <div className="flex items-center gap-2 text-xs text-[#CBD5E1]">
+        <div className="flex items-center gap-2 text-xs text-[#E5E7F2]">
           <label htmlFor="html-tab">Indent:</label>
           <select id="html-tab" value={tabWidth} onChange={(e) => setTabWidth(Number(e.target.value))} className="ot-input py-1.5 text-xs">
             <option value={2}>2 spaces</option>
@@ -58,12 +58,12 @@ export default function HtmlFormatterTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="html-in" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="html-in" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="html-in" value={input} onChange={(e) => setInput(e.target.value)} rows={12} className="ot-input w-full font-mono text-xs" spellCheck={false} />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="html-out" className="text-xs font-medium text-[#CBD5E1]">{t.tool.output}</label>
+            <label htmlFor="html-out" className="text-xs font-medium text-[#E5E7F2]">{t.tool.output}</label>
             <div className="flex gap-2">
               <CopyButton value={output} disabled={!output} />
               <button type="button" disabled={!output} onClick={() => downloadText(output, 'formatted.html', 'text/html')} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">

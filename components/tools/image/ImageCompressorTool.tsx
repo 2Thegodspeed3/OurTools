@@ -68,10 +68,10 @@ export default function ImageCompressorTool() {
       />
 
       {file && (
-        <div className="grid gap-5 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
+        <div className="grid gap-5 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="img-comp-q" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
-              Quality: <span className="font-mono text-[#F8FAFC] tabular-nums">{Math.round(quality * 100)}%</span>
+            <label htmlFor="img-comp-q" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
+              Quality: <span className="font-mono text-[#F5F5F7] tabular-nums">{Math.round(quality * 100)}%</span>
             </label>
             <input
               id="img-comp-q"
@@ -85,7 +85,7 @@ export default function ImageCompressorTool() {
             />
           </div>
           <div>
-            <label htmlFor="img-comp-dim" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
+            <label htmlFor="img-comp-dim" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
               Max width/height (px)
             </label>
             <input
@@ -136,7 +136,7 @@ export default function ImageCompressorTool() {
               <span>{t.tool.download}</span>
             </button>
           </div>
-          <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#0B0C10]">
+          <div className="overflow-hidden rounded-lg border border-[#262230] bg-[#0B0A10]">
             <img src={result.previewUrl} alt="Compressed preview" className="mx-auto max-h-80 object-contain" />
           </div>
         </div>

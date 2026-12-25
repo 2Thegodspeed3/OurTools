@@ -40,8 +40,8 @@ export default function TextReverserTool() {
             onClick={() => setMode(val)}
             className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
               mode === val
-                ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                : 'border-white/[0.08] bg-[#12131A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                : 'border-[#262230] bg-[#0B0A10] text-[#92909F] hover:text-[#F5F5F7]'
             }`}
           >
             {label}
@@ -51,12 +51,12 @@ export default function TextReverserTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="rev-in" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="rev-in" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="rev-in" value={input} onChange={(e) => setInput(e.target.value)} rows={8} placeholder="Enter text to reverse…" className="ot-input w-full" />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="rev-out" className="text-xs font-medium text-[#CBD5E1]">{t.tool.output}</label>
+            <label htmlFor="rev-out" className="text-xs font-medium text-[#E5E7F2]">{t.tool.output}</label>
             <div className="flex gap-2">
               <CopyButton value={output} disabled={!output} />
               <button type="button" onClick={() => setInput('')} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">

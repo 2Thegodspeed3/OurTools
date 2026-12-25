@@ -26,8 +26,8 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
       return (
         <div className="ot-card flex flex-col items-center justify-center px-6 py-14 text-center">
           <AlertTriangle className="mb-3 h-7 w-7 text-amber-400" />
-          <h2 className="text-lg font-semibold text-[#F8FAFC]">Something went wrong</h2>
-          <p className="mt-2 max-w-md text-sm text-[#94A3B8]">{this.state.message}</p>
+          <h2 className="text-lg font-semibold text-[#F5F5F7]">Something went wrong</h2>
+          <p className="mt-2 max-w-md text-sm text-[#92909F]">{this.state.message}</p>
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}

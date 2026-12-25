@@ -29,7 +29,7 @@ export default function CaseConverterTool() {
   return (
     <div className="space-y-5">
       <div>
-        <label htmlFor="case-in" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">{t.tool.input}</label>
+        <label htmlFor="case-in" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">{t.tool.input}</label>
         <textarea
           id="case-in"
           value={input}
@@ -50,7 +50,7 @@ export default function CaseConverterTool() {
 
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <label htmlFor="case-out" className="text-xs font-medium text-[#CBD5E1]">{t.tool.output}</label>
+          <label htmlFor="case-out" className="text-xs font-medium text-[#E5E7F2]">{t.tool.output}</label>
           <div className="flex gap-2">
             <CopyButton value={output} disabled={!output} />
             <button type="button" onClick={() => { setInput(''); setOutput(''); }} className="ot-btn-secondary inline-flex items-center gap-1.5">

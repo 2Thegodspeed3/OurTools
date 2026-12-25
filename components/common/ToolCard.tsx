@@ -33,11 +33,11 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
       onMouseEnter={handleIntent}
       onFocus={handleIntent}
       onPointerDown={handleIntent}
-      className="group relative flex h-full min-w-0 flex-col rounded-xl border border-white/[0.08] bg-[#191A23] p-5 transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#1E202B]"
+      className="ot-card-interactive group relative flex h-full min-w-0 flex-col p-5"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#222431] transition-colors group-hover:bg-[#2A2D3D]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#262230] bg-[#0B0A10] transition-colors duration-150 group-hover:border-[#8B5CF6]/40 group-hover:bg-[#14111F]"
           style={{ color: category.accent }}
         >
           <ToolIcon name={tool.icon} className="h-5 w-5" />
@@ -54,14 +54,14 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
           className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
             fav
               ? 'text-rose-400 hover:bg-rose-400/10'
-              : 'text-[#64748B] hover:bg-white/5 hover:text-[#F8FAFC]'
+              : 'text-[#6F6C7D] hover:bg-[#171522] hover:text-[#E5E7F2]'
           }`}
         >
           <Heart className="h-4 w-4" fill={fav ? 'currentColor' : 'none'} />
         </button>
       </div>
 
-      <h3 className="break-words text-[15px] font-semibold leading-snug text-[#F8FAFC] group-hover:text-white">
+      <h3 className="break-words text-[15px] font-semibold leading-snug text-[#F5F5F7] transition-colors group-hover:text-white">
         <Link
           href={href}
           prefetch={false}
@@ -72,19 +72,19 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
       </h3>
 
       {locale === 'en' && settings.showKhmerSubtitles && (
-        <p className="mt-0.5 text-xs text-[#94A3B8]/80">{tool.nameKm}</p>
+        <p className="mt-0.5 text-xs text-[#92909F]/85">{tool.nameKm}</p>
       )}
 
-      <p className="mt-1.5 line-clamp-2 flex-1 text-[13px] leading-relaxed text-[#94A3B8]">
+      <p className="mt-1.5 line-clamp-2 flex-1 text-[13px] leading-relaxed text-[#92909F]">
         {description}
       </p>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#94A3B8]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#92909F]">
         <span>{getCategoryName(category, locale)}</span>
-        <span aria-hidden="true" className="text-white/20">
+        <span aria-hidden="true" className="text-[#373147]">
           ·
         </span>
-        <span className="font-medium text-[#CBD5E1] group-hover:text-[#38BDF8] transition-colors">
+        <span className="font-medium text-[#E5E7F2] transition-colors group-hover:text-[#A78BFA]">
           {t.tool.openTool}
         </span>
       </div>

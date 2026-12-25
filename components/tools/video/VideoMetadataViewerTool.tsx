@@ -69,16 +69,16 @@ export default function VideoMetadataViewerTool() {
       {error && <p className="text-sm text-rose-400">{error}</p>}
       {videoUrl && <video controls src={videoUrl} className="mx-auto max-h-[280px] w-full rounded bg-black" />}
       {meta && (
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4 space-y-3">
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">{locale === 'km' ? 'ព័ត៌មានវីដេអូ' : 'Video Metadata'}</h2>
+            <h2 className="text-sm font-semibold text-[#F5F5F7]">{locale === 'km' ? 'ព័ត៌មានវីដេអូ' : 'Video Metadata'}</h2>
             <CopyButton value={JSON.stringify(meta, null, 2)} label={locale === 'km' ? 'ចម្លង JSON' : 'Copy JSON'} />
           </div>
-          <dl className="divide-y divide-white/[0.06] text-xs">
+          <dl className="divide-y divide-[#262230] text-xs">
             {rows.map(([label, val]) => (
               <div key={label} className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3">
-                <dt className="font-medium text-[#94A3B8]">{label}</dt>
-                <dd className="sm:col-span-2 font-mono text-[#F8FAFC] break-all">{val}</dd>
+                <dt className="font-medium text-[#92909F]">{label}</dt>
+                <dd className="sm:col-span-2 font-mono text-[#F5F5F7] break-all">{val}</dd>
               </div>
             ))}
           </dl>

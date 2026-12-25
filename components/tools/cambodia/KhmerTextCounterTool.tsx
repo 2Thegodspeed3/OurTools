@@ -30,10 +30,10 @@ export default function KhmerTextCounterTool() {
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {cards.map(([label, val]) => (
-          <div key={label} className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3.5">
-            <p className="text-[11px] text-[#94A3B8]">{label}</p>
+          <div key={label} className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3.5">
+            <p className="text-[11px] text-[#92909F]">{label}</p>
             <p
-              className="mt-1 font-mono text-xl font-semibold text-[#F8FAFC] tabular-nums"
+              className="mt-1 font-mono text-xl font-semibold text-[#F5F5F7] tabular-nums"
               suppressHydrationWarning
             >
               {val}
@@ -51,7 +51,7 @@ export default function KhmerTextCounterTool() {
         className="ot-input w-full text-base leading-relaxed"
       />
 
-      <p className="text-xs text-[#94A3B8]">
+      <p className="text-xs text-[#92909F]">
         Uses Unicode-aware <code className="font-mono">Intl.Segmenter(&apos;km&apos;)</code> when available in your browser so Khmer subscripts (ជើងអក្សរ) and combining vowels are counted accurately as visual graphemes.
       </p>
 

@@ -85,9 +85,9 @@ export default function PdfToImagesTool() {
       />
 
       {file && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="pdf-img-format" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
+            <label htmlFor="pdf-img-format" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
               Output format
             </label>
             <select
@@ -101,8 +101,8 @@ export default function PdfToImagesTool() {
             </select>
           </div>
           <div>
-            <label htmlFor="pdf-img-scale" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
-              Render scale: <span className="font-mono text-[#F8FAFC] tabular-nums">{scale}x</span>
+            <label htmlFor="pdf-img-scale" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
+              Render scale: <span className="font-mono text-[#F5F5F7] tabular-nums">{scale}x</span>
             </label>
             <input
               id="pdf-img-scale"
@@ -137,8 +137,8 @@ export default function PdfToImagesTool() {
       {pages.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((page) => (
-            <div key={page.pageNumber} className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#12131A]">
-              <div className="aspect-[3/4] overflow-hidden bg-[#0B0C10]">
+            <div key={page.pageNumber} className="overflow-hidden rounded-xl border border-[#262230] bg-[#0B0A10]">
+              <div className="aspect-[3/4] overflow-hidden bg-[#0B0A10]">
                 <img
                   src={page.dataUrl}
                   alt={`PDF page ${page.pageNumber}`}
@@ -146,7 +146,7 @@ export default function PdfToImagesTool() {
                 />
               </div>
               <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
-                <span className="font-mono text-[#94A3B8] tabular-nums">
+                <span className="font-mono text-[#92909F] tabular-nums">
                   Page {page.pageNumber} · {page.width}×{page.height}
                 </span>
                 <button
@@ -157,7 +157,7 @@ export default function PdfToImagesTool() {
                       `${stripExtension(file?.name ?? 'document')}-page-${page.pageNumber}.${ext}`
                     )
                   }
-                  className="inline-flex items-center gap-1 font-medium text-[#38BDF8] hover:underline"
+                  className="inline-flex items-center gap-1 font-medium -[#A78BFA] hover:underline"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>{ext.toUpperCase()}</span>

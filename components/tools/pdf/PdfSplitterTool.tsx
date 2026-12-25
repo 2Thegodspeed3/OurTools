@@ -86,13 +86,13 @@ export default function PdfSplitterTool() {
       />
 
       {file && totalPages > 0 && (
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <p className="text-xs text-[#94A3B8] tabular-nums">
-            Total pages detected: <span className="font-mono font-semibold text-[#F8FAFC]">{totalPages}</span>
+        <div className="space-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <p className="text-xs text-[#92909F] tabular-nums">
+            Total pages detected: <span className="font-mono font-semibold text-[#F5F5F7]">{totalPages}</span>
           </p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <div className="flex-1">
-              <label htmlFor="split-range" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
+              <label htmlFor="split-range" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
                 Page range (e.g., 1-3, 5)
               </label>
               <input
@@ -128,7 +128,7 @@ export default function PdfSplitterTool() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
           <div className="text-sm">
             <p className="font-semibold text-emerald-300">{t.tool.successReady}</p>
-            <p className="mt-0.5 text-xs text-[#CBD5E1] tabular-nums">
+            <p className="mt-0.5 text-xs text-[#E5E7F2] tabular-nums">
               Extracted {result.pages.length} page(s) ({result.pages.join(', ')}) · {formatBytes(result.blob.size)}
             </p>
           </div>

@@ -47,11 +47,11 @@ export default function RegexTesterTool() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-4">
         <div className="sm:col-span-3">
-          <label htmlFor="regex-pat" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Regular expression pattern</label>
+          <label htmlFor="regex-pat" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Regular expression pattern</label>
           <input id="regex-pat" type="text" value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="e.g. \d+" className="ot-input w-full font-mono text-sm" spellCheck={false} />
         </div>
         <div>
-          <span className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Flags</span>
+          <span className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Flags</span>
           <div className="flex gap-1.5">
             {['g', 'i', 'm', 's'].map((flag) => (
               <button
@@ -61,8 +61,8 @@ export default function RegexTesterTool() {
                 aria-pressed={flags.includes(flag)}
                 className={`flex-1 rounded-lg border py-2.5 font-mono text-xs font-semibold ${
                   flags.includes(flag)
-                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                    : 'border-white/[0.08] bg-[#12131A] text-[#94A3B8]'
+                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                    : 'border-[#262230] bg-[#0B0A10] text-[#92909F]'
                 }`}
               >
                 {flag}
@@ -80,7 +80,7 @@ export default function RegexTesterTool() {
 
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <label htmlFor="regex-sample" className="text-xs font-medium text-[#CBD5E1]">Test string</label>
+          <label htmlFor="regex-sample" className="text-xs font-medium text-[#E5E7F2]">Test string</label>
           <button type="button" onClick={() => { setPattern(''); setSample(''); }} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{t.tool.reset}</span>
@@ -89,20 +89,20 @@ export default function RegexTesterTool() {
         <textarea id="regex-sample" value={sample} onChange={(e) => setSample(e.target.value)} rows={6} className="ot-input w-full font-mono text-xs" spellCheck={false} />
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-        <p className="mb-3 text-xs font-semibold text-[#F8FAFC] tabular-nums">
+      <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+        <p className="mb-3 text-xs font-semibold text-[#F5F5F7] tabular-nums">
           Matches found: {result.matches.length}
         </p>
         {result.matches.length === 0 ? (
-          <p className="text-xs text-[#94A3B8]">No matches for the current pattern.</p>
+          <p className="text-xs text-[#92909F]">No matches for the current pattern.</p>
         ) : (
-          <div className="max-h-56 divide-y divide-white/[0.06] overflow-y-auto">
+          <div className="max-h-56 divide-y divide-[#262230] overflow-y-auto">
             {result.matches.map((m, idx) => (
               <div key={idx} className="flex flex-wrap items-center justify-between gap-2 py-2 font-mono text-xs">
-                <span className="rounded bg-[#8B5CF6]/20 px-2 py-0.5 text-[#F8FAFC]">{m.match}</span>
-                <span className="text-[#94A3B8] tabular-nums">index {m.index}</span>
+                <span className="rounded bg-[#8B5CF6]/20 px-2 py-0.5 text-[#F5F5F7]">{m.match}</span>
+                <span className="text-[#92909F] tabular-nums">index {m.index}</span>
                 {m.groups.length > 0 && (
-                  <span className="text-[#38BDF8]">groups: [{m.groups.join(', ')}]</span>
+                  <span className="-[#A78BFA]">groups: [{m.groups.join(', ')}]</span>
                 )}
               </div>
             ))}

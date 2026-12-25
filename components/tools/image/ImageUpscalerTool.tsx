@@ -149,8 +149,8 @@ export default function ImageUpscalerTool() {
       />
 
       {file && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span>{locale === 'km' ? 'កម្រិតពង្រីក' : 'Upscale factor'}</span>
             <select value={scale} onChange={(e) => setScale(Number(e.target.value) as 2 | 3 | 4)} className="ot-input h-10 w-full text-sm">
               <option value={2}>2×</option>
@@ -158,8 +158,8 @@ export default function ImageUpscalerTool() {
               <option value={4}>4× (capped at 4096 px)</option>
             </select>
           </label>
-          <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#CBD5E1] cursor-pointer">
-            <input type="checkbox" checked={sharpen} onChange={(e) => setSharpen(e.target.checked)} className="accent-[#38BDF8]" />
+          <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#E5E7F2] cursor-pointer">
+            <input type="checkbox" checked={sharpen} onChange={(e) => setSharpen(e.target.checked)} className="accent-[#8B5CF6]" />
             <span>{locale === 'km' ? 'បង្កើនភាពមុតស្រួច (Sharpen)' : 'Apply gentle sharpening'}</span>
           </label>
         </div>
@@ -173,7 +173,7 @@ export default function ImageUpscalerTool() {
       )}
 
       {targetInfo && (
-        <p className="font-mono text-xs text-[#94A3B8]">
+        <p className="font-mono text-xs text-[#92909F]">
           {locale === 'km' ? 'ទំហំថ្មី៖' : 'Output dimensions:'} {targetInfo.width} × {targetInfo.height} px
           {targetInfo.capped ? ' (capped at 4096 px for memory safety)' : ''}
         </p>
@@ -193,7 +193,7 @@ export default function ImageUpscalerTool() {
       />
 
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-3">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={outputUrl} alt="Upscaled preview" className="mx-auto max-h-[340px] rounded object-contain" />
         </div>

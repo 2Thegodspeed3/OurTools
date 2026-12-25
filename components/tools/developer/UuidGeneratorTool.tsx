@@ -35,16 +35,16 @@ export default function UuidGeneratorTool() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+      <div className="flex flex-wrap items-end gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
         <div>
-          <label htmlFor="uuid-count" className="mb-1.5 block text-xs text-[#CBD5E1]">Quantity (1–100)</label>
+          <label htmlFor="uuid-count" className="mb-1.5 block text-xs text-[#E5E7F2]">Quantity (1–100)</label>
           <input id="uuid-count" type="number" min="1" max="100" value={count} onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value) || 1)))} className="ot-input w-28 font-mono tabular-nums" />
         </div>
-        <label className="inline-flex cursor-pointer items-center gap-2 pb-2.5 text-sm text-[#CBD5E1]">
+        <label className="inline-flex cursor-pointer items-center gap-2 pb-2.5 text-sm text-[#E5E7F2]">
           <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} className="h-4 w-4 accent-[#8B5CF6]" />
           <span>Uppercase</span>
         </label>
-        <label className="inline-flex cursor-pointer items-center gap-2 pb-2.5 text-sm text-[#CBD5E1]">
+        <label className="inline-flex cursor-pointer items-center gap-2 pb-2.5 text-sm text-[#E5E7F2]">
           <input type="checkbox" checked={hyphens} onChange={(e) => setHyphens(e.target.checked)} className="h-4 w-4 accent-[#8B5CF6]" />
           <span>Include hyphens</span>
         </label>

@@ -27,8 +27,8 @@ function ContrastBadge({ label, pass }: { label: string; pass: boolean }) {
 }
 
 export default function ContrastCheckerTool() {
-  const [fg, setFg] = useState('#F8FAFC');
-  const [bg, setBg] = useState('#101116');
+  const [fg, setFg] = useState('#F5F5F7');
+  const [bg, setBg] = useState('#050507');
 
   const ratio = contrastRatio(fg, bg);
   const aaNormal = ratio !== null && ratio >= 4.5;
@@ -40,9 +40,9 @@ export default function ContrastCheckerTool() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-12 sm:items-end">
         <div className="sm:col-span-5">
-          <label className="mb-1.5 block text-xs text-[#CBD5E1]">Foreground (Text)</label>
+          <label className="mb-1.5 block text-xs text-[#E5E7F2]">Foreground (Text)</label>
           <div className="flex items-center gap-2">
-            <input type="color" value={fg} onChange={(e) => setFg(e.target.value.toUpperCase())} aria-label="Text color" className="h-10 w-12 cursor-pointer rounded border border-white/10 bg-[#191A23] p-0.5" />
+            <input type="color" value={fg} onChange={(e) => setFg(e.target.value.toUpperCase())} aria-label="Text color" className="h-10 w-12 cursor-pointer rounded border border-white/10 bg-[#111018] p-0.5" />
             <input type="text" value={fg} onChange={(e) => setFg(e.target.value)} className="ot-input flex-1 font-mono uppercase" />
           </div>
         </div>
@@ -52,9 +52,9 @@ export default function ContrastCheckerTool() {
           </button>
         </div>
         <div className="sm:col-span-5">
-          <label className="mb-1.5 block text-xs text-[#CBD5E1]">Background</label>
+          <label className="mb-1.5 block text-xs text-[#E5E7F2]">Background</label>
           <div className="flex items-center gap-2">
-            <input type="color" value={bg} onChange={(e) => setBg(e.target.value.toUpperCase())} aria-label="Background color" className="h-10 w-12 cursor-pointer rounded border border-white/10 bg-[#191A23] p-0.5" />
+            <input type="color" value={bg} onChange={(e) => setBg(e.target.value.toUpperCase())} aria-label="Background color" className="h-10 w-12 cursor-pointer rounded border border-white/10 bg-[#111018] p-0.5" />
             <input type="text" value={bg} onChange={(e) => setBg(e.target.value)} className="ot-input flex-1 font-mono uppercase" />
           </div>
         </div>
@@ -68,9 +68,9 @@ export default function ContrastCheckerTool() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-5">
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:col-span-1">
-          <p className="text-xs text-[#94A3B8]">Contrast ratio</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums">
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:col-span-1">
+          <p className="text-xs text-[#92909F]">Contrast ratio</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-[#F5F5F7] tabular-nums">
             {ratio !== null ? `${ratio}:1` : '—'}
           </p>
         </div>

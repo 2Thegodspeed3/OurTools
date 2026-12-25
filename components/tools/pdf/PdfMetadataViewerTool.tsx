@@ -95,7 +95,7 @@ export default function PdfMetadataViewerTool() {
       {meta && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">Document properties</h2>
+            <h2 className="text-sm font-semibold text-[#F5F5F7]">Document properties</h2>
             <div className="flex gap-2">
               <CopyButton value={JSON.stringify(meta, null, 2)} label="Copy JSON" />
               <button type="button" onClick={reset} className="ot-btn-secondary inline-flex items-center gap-1.5">
@@ -104,12 +104,12 @@ export default function PdfMetadataViewerTool() {
               </button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#12131A]">
-            <dl className="divide-y divide-white/[0.06]">
+          <div className="overflow-hidden rounded-xl border border-[#262230] bg-[#0B0A10]">
+            <dl className="divide-y divide-[#262230]">
               {rows.map(([label, value]) => (
                 <div key={label} className="grid gap-1 px-4 py-3 text-sm sm:grid-cols-3 sm:gap-4">
-                  <dt className="text-[#94A3B8]">{label}</dt>
-                  <dd className="font-mono text-xs text-[#F8FAFC] break-all sm:col-span-2 tabular-nums">
+                  <dt className="text-[#92909F]">{label}</dt>
+                  <dd className="font-mono text-xs text-[#F5F5F7] break-all sm:col-span-2 tabular-nums">
                     {value}
                   </dd>
                 </div>

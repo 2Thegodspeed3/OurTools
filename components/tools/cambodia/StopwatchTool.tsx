@@ -43,8 +43,8 @@ export default function StopwatchTool() {
 
   return (
     <div className="space-y-6">
-      <div className="mx-auto max-w-md rounded-2xl border border-white/[0.08] bg-[#12131A] p-8 text-center">
-        <p className="font-mono text-5xl font-bold tracking-tight text-[#F8FAFC] tabular-nums sm:text-6xl">
+      <div className="mx-auto max-w-md rounded-2xl border border-[#262230] bg-[#0B0A10] p-8 text-center">
+        <p className="font-mono text-5xl font-bold tracking-tight text-[#F5F5F7] tabular-nums sm:text-6xl">
           {formatElapsed(elapsed)}
         </p>
 
@@ -65,16 +65,16 @@ export default function StopwatchTool() {
       </div>
 
       {laps.length > 0 && (
-        <div className="mx-auto max-w-md overflow-hidden rounded-xl border border-white/[0.08] bg-[#12131A]">
-          <div className="divide-y divide-white/[0.06] max-h-64 overflow-y-auto">
+        <div className="mx-auto max-w-md overflow-hidden rounded-xl border border-[#262230] bg-[#0B0A10]">
+          <div className="divide-y divide-[#262230] max-h-64 overflow-y-auto">
             {laps.map((time, idx) => {
               const lapNum = laps.length - idx;
               const prev = laps[idx + 1] ?? 0;
               return (
                 <div key={`${lapNum}-${time}`} className="flex items-center justify-between px-4 py-2.5 font-mono text-xs tabular-nums">
-                  <span className="text-[#94A3B8]">Lap {lapNum}</span>
-                  <span className="text-[#38BDF8]">+{formatElapsed(time - prev)}</span>
-                  <span className="text-[#F8FAFC]">{formatElapsed(time)}</span>
+                  <span className="text-[#92909F]">Lap {lapNum}</span>
+                  <span className="-[#A78BFA]">+{formatElapsed(time - prev)}</span>
+                  <span className="text-[#F5F5F7]">{formatElapsed(time)}</span>
                 </div>
               );
             })}

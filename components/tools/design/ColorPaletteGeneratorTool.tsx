@@ -58,9 +58,9 @@ export default function ColorPaletteGeneratorTool() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
         <div className="flex items-center gap-2.5">
-          <input type="color" value={baseHex} onChange={(e) => setBaseHex(e.target.value.toUpperCase())} aria-label="Base palette color" className="h-10 w-12 cursor-pointer rounded border border-white/10 bg-[#191A23] p-0.5" />
+          <input type="color" value={baseHex} onChange={(e) => setBaseHex(e.target.value.toUpperCase())} aria-label="Base palette color" className="h-10 w-12 cursor-pointer rounded border border-white/10 bg-[#111018] p-0.5" />
           <input type="text" value={baseHex} onChange={(e) => setBaseHex(e.target.value)} aria-label="Base HEX code" className="ot-input w-28 font-mono text-xs uppercase" />
         </div>
 
@@ -72,8 +72,8 @@ export default function ColorPaletteGeneratorTool() {
               onClick={() => setHarmony(h)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                 harmony === h
-                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                  : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8] hover:text-[#F8FAFC]'
+                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                  : 'border-[#262230] bg-[#111018] text-[#92909F] hover:text-[#F5F5F7]'
               }`}
             >
               {h}
@@ -84,10 +84,10 @@ export default function ColorPaletteGeneratorTool() {
 
       <div className="grid gap-3 sm:grid-cols-5">
         {palette.map((color, idx) => (
-          <div key={`${color}-${idx}`} className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#12131A]">
+          <div key={`${color}-${idx}`} className="overflow-hidden rounded-xl border border-[#262230] bg-[#0B0A10]">
             <div className="h-28 w-full" style={{ backgroundColor: color }} />
             <div className="flex items-center justify-between gap-2 p-3">
-              <span className="font-mono text-xs text-[#F8FAFC]">{color}</span>
+              <span className="font-mono text-xs text-[#F5F5F7]">{color}</span>
               <CopyButton value={color} label="Copy" className="px-2 py-1 text-[11px]" />
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function ColorPaletteGeneratorTool() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs text-[#94A3B8]">Export as CSS custom properties</span>
+        <span className="text-xs text-[#92909F]">Export as CSS custom properties</span>
         <CopyButton value={cssVars} label="Copy CSS variables" />
       </div>
     </div>

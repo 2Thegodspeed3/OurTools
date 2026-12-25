@@ -21,7 +21,7 @@ export default function PasswordStrengthCheckerTool() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#12131A] p-3.5 text-xs text-[#94A3B8]">
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#262230] bg-[#0B0A10] p-3.5 text-xs text-[#92909F]">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
         <p>Passwords are analyzed strictly inside your browser&apos;s memory. Nothing is saved, logged, or transmitted anywhere.</p>
       </div>
@@ -40,18 +40,18 @@ export default function PasswordStrengthCheckerTool() {
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1.5 text-[#94A3B8] hover:text-[#F8FAFC]"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1.5 text-[#92909F] hover:text-[#F5F5F7]"
         >
           {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       </div>
 
-      <div className="space-y-2 rounded-xl border border-white/[0.08] bg-[#12131A] p-5">
+      <div className="space-y-2 rounded-xl border border-[#262230] bg-[#0B0A10] p-5">
         <div className="flex items-baseline justify-between">
-          <span className="text-xs text-[#94A3B8]">
-            Rating: <strong className="ml-1 capitalize text-[#F8FAFC]">{info.level}</strong>
+          <span className="text-xs text-[#92909F]">
+            Rating: <strong className="ml-1 capitalize text-[#F5F5F7]">{info.level}</strong>
           </span>
-          <span className="font-mono text-xs text-[#38BDF8] tabular-nums">
+          <span className="font-mono text-xs -[#A78BFA] tabular-nums">
             {info.entropyBits} bits · {password.length} chars
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function PasswordStrengthCheckerTool() {
               info.level === 'strong'
                 ? 'bg-emerald-400'
                 : info.level === 'good'
-                  ? 'bg-[#38BDF8]'
+                  ? '-[#A78BFA]'
                   : info.level === 'fair'
                     ? 'bg-amber-400'
                     : info.level === 'weak'
@@ -75,11 +75,11 @@ export default function PasswordStrengthCheckerTool() {
 
       <div className="grid gap-2.5 sm:grid-cols-2">
         {checks.map(([label, ok]) => (
-          <div key={label} className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#12131A] px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+          <div key={label} className="flex items-center gap-2.5 rounded-lg border border-[#262230] bg-[#0B0A10] px-3.5 py-2.5 text-xs text-[#E5E7F2]">
             {ok ? (
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             ) : (
-              <XCircle className="h-4 w-4 shrink-0 text-[#64748B]" />
+              <XCircle className="h-4 w-4 shrink-0 text-[#6F6C7D]" />
             )}
             <span>{label}</span>
           </div>

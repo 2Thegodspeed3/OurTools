@@ -86,8 +86,8 @@ export default function ImageColorPickerTool() {
       {file && (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-2">
-            <p className="text-xs text-[#94A3B8]">Click anywhere on the image to sample a pixel color.</p>
-            <div className="overflow-auto rounded-xl border border-white/[0.08] bg-[#0B0C10] p-2">
+            <p className="text-xs text-[#92909F]">Click anywhere on the image to sample a pixel color.</p>
+            <div className="overflow-auto rounded-xl border border-[#262230] bg-[#0B0A10] p-2">
               <canvas
                 ref={canvasRef}
                 onClick={samplePixel}
@@ -99,7 +99,7 @@ export default function ImageColorPickerTool() {
 
           <div className="space-y-4">
             {picked ? (
-              <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4 space-y-3">
+              <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4 space-y-3">
                 <div
                   className="h-20 w-full rounded-lg border border-white/10"
                   style={{ backgroundColor: picked.hex }}
@@ -111,22 +111,22 @@ export default function ImageColorPickerTool() {
                 ] as const).map(([label, val]) => (
                   <div key={label} className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-[11px] text-[#94A3B8]">{label}</p>
-                      <p className="font-mono text-xs text-[#F8FAFC]">{val}</p>
+                      <p className="text-[11px] text-[#92909F]">{label}</p>
+                      <p className="font-mono text-xs text-[#F5F5F7]">{val}</p>
                     </div>
                     <CopyButton value={val} />
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-[#94A3B8]">
+              <div className="rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-[#92909F]">
                 No pixel selected yet.
               </div>
             )}
 
             {history.length > 0 && (
               <div>
-                <p className="mb-2 text-xs text-[#94A3B8]">Sampled swatches</p>
+                <p className="mb-2 text-xs text-[#92909F]">Sampled swatches</p>
                 <div className="flex flex-wrap gap-2">
                   {history.map((c) => (
                     <button

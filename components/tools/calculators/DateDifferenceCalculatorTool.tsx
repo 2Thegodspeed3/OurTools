@@ -36,11 +36,11 @@ export default function DateDifferenceCalculatorTool() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="dd-start" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Start date</label>
+          <label htmlFor="dd-start" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Start date</label>
           <input id="dd-start" type="date" value={start} onChange={(e) => setStart(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="dd-end" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">End date</label>
+          <label htmlFor="dd-end" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">End date</label>
           <input id="dd-end" type="date" value={end} onChange={(e) => setEnd(e.target.value)} className="ot-input w-full" />
         </div>
       </div>
@@ -55,9 +55,9 @@ export default function DateDifferenceCalculatorTool() {
             ['Approximate years', result.approxYears],
             ['Total hours', result.hours.toLocaleString()],
           ].map(([label, val]) => (
-            <div key={label} className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-              <p className="text-xs text-[#94A3B8]">{label}</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#F8FAFC] tabular-nums">{val}</p>
+            <div key={label} className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+              <p className="text-xs text-[#92909F]">{label}</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F5F7] tabular-nums">{val}</p>
             </div>
           ))}
         </div>

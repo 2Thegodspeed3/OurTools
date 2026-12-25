@@ -50,7 +50,7 @@ export default function ImageToBase64Tool() {
 
       {dataUrl && file && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#92909F]">
             <span className="font-mono tabular-nums">
               File: {formatBytes(file.size)} · Base64 length: {dataUrl.length.toLocaleString()} chars
             </span>

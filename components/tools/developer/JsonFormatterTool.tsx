@@ -47,7 +47,7 @@ export default function JsonFormatterTool() {
           <button type="button" onClick={() => run('minify')} className="ot-btn-secondary">Minify</button>
           <button type="button" onClick={() => run('sort')} className="ot-btn-secondary">Sort Keys</button>
         </div>
-        <div className="flex items-center gap-2 text-xs text-[#CBD5E1]">
+        <div className="flex items-center gap-2 text-xs text-[#E5E7F2]">
           <label htmlFor="json-indent">Indent:</label>
           <select id="json-indent" value={indent} onChange={(e) => setIndent(Number(e.target.value))} className="ot-input py-1.5 text-xs">
             <option value={2}>2 spaces</option>
@@ -64,12 +64,12 @@ export default function JsonFormatterTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="json-in" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="json-in" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="json-in" value={input} onChange={(e) => setInput(e.target.value)} rows={12} className="ot-input w-full font-mono text-xs" spellCheck={false} />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="json-out" className="text-xs font-medium text-[#CBD5E1]">{t.tool.output}</label>
+            <label htmlFor="json-out" className="text-xs font-medium text-[#E5E7F2]">{t.tool.output}</label>
             <div className="flex gap-2">
               <CopyButton value={output} disabled={!output} />
               <button type="button" disabled={!output} onClick={() => downloadText(output, 'formatted.json', 'application/json')} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">

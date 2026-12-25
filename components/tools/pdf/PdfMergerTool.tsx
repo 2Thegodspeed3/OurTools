@@ -85,14 +85,14 @@ export default function PdfMergerTool() {
 
       {files.length > 1 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-[#94A3B8]">
+          <p className="text-xs font-medium text-[#92909F]">
             {locale === 'km' ? 'លំដាប់ឯកសារ (លើទៅក្រោម)' : 'Merge order (top to bottom)'}
           </p>
-          <div className="divide-y divide-white/[0.06] rounded-lg border border-white/[0.08] bg-[#12131A]">
+          <div className="divide-y divide-[#262230] rounded-lg border border-[#262230] bg-[#0B0A10]">
             {files.map((file, idx) => (
               <div key={`${file.name}-${idx}`} className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
-                <span className="truncate text-[#CBD5E1]">
-                  <span className="mr-2 font-mono text-[#64748B] tabular-nums">{idx + 1}.</span>
+                <span className="truncate text-[#E5E7F2]">
+                  <span className="mr-2 font-mono text-[#6F6C7D] tabular-nums">{idx + 1}.</span>
                   {file.name}
                 </span>
                 <div className="flex items-center gap-1 shrink-0">
@@ -101,7 +101,7 @@ export default function PdfMergerTool() {
                     disabled={idx === 0}
                     onClick={() => moveFile(idx, -1)}
                     aria-label={`Move ${file.name} up`}
-                    className="rounded p-1 text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC] disabled:opacity-30"
+                    className="rounded p-1 text-[#92909F] hover:bg-[#171522] hover:text-[#F5F5F7] disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -110,7 +110,7 @@ export default function PdfMergerTool() {
                     disabled={idx === files.length - 1}
                     onClick={() => moveFile(idx, 1)}
                     aria-label={`Move ${file.name} down`}
-                    className="rounded p-1 text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC] disabled:opacity-30"
+                    className="rounded p-1 text-[#92909F] hover:bg-[#171522] hover:text-[#F5F5F7] disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -141,7 +141,7 @@ export default function PdfMergerTool() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
           <div className="text-sm">
             <p className="font-semibold text-emerald-300">{t.tool.successReady}</p>
-            <p className="mt-0.5 text-xs text-[#CBD5E1] tabular-nums">
+            <p className="mt-0.5 text-xs text-[#E5E7F2] tabular-nums">
               {result.pageCount} pages · {formatBytes(result.blob.size)}
             </p>
           </div>

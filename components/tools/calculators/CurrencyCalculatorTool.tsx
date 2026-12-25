@@ -34,8 +34,8 @@ export default function CurrencyCalculatorTool() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#12131A] p-3.5 text-xs text-[#94A3B8]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#262230] bg-[#0B0A10] p-3.5 text-xs text-[#92909F]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 -[#A78BFA]" />
         <p>
           {manualRate.trim() !== ''
             ? 'Using your manual exchange rate.'
@@ -45,11 +45,11 @@ export default function CurrencyCalculatorTool() {
 
       <div className="grid gap-4 sm:grid-cols-12 sm:items-end">
         <div className="sm:col-span-3">
-          <label htmlFor="cur-amt" className="mb-1.5 block text-xs text-[#CBD5E1]">Amount</label>
+          <label htmlFor="cur-amt" className="mb-1.5 block text-xs text-[#E5E7F2]">Amount</label>
           <input id="cur-amt" type="number" min="0" step="any" value={amount} onChange={(e) => setAmount(e.target.value)} className="ot-input w-full font-mono tabular-nums" />
         </div>
         <div className="sm:col-span-4">
-          <label htmlFor="cur-from" className="mb-1.5 block text-xs text-[#CBD5E1]">From</label>
+          <label htmlFor="cur-from" className="mb-1.5 block text-xs text-[#E5E7F2]">From</label>
           <select id="cur-from" value={from} onChange={(e) => { setFrom(e.target.value); setManualRate(''); }} className="ot-input w-full">
             {Object.entries(REFERENCE_RATES).map(([code, def]) => (
               <option key={code} value={code}>{def.label}</option>
@@ -62,7 +62,7 @@ export default function CurrencyCalculatorTool() {
           </button>
         </div>
         <div className="sm:col-span-4">
-          <label htmlFor="cur-to" className="mb-1.5 block text-xs text-[#CBD5E1]">To</label>
+          <label htmlFor="cur-to" className="mb-1.5 block text-xs text-[#E5E7F2]">To</label>
           <select id="cur-to" value={to} onChange={(e) => { setTo(e.target.value); setManualRate(''); }} className="ot-input w-full">
             {Object.entries(REFERENCE_RATES).map(([code, def]) => (
               <option key={code} value={code}>{def.label}</option>
@@ -72,7 +72,7 @@ export default function CurrencyCalculatorTool() {
       </div>
 
       <div className="max-w-xs">
-        <label htmlFor="cur-rate" className="mb-1.5 block text-xs text-[#CBD5E1]">
+        <label htmlFor="cur-rate" className="mb-1.5 block text-xs text-[#E5E7F2]">
           Custom rate (1 {from} in {to})
         </label>
         <input
@@ -88,13 +88,13 @@ export default function CurrencyCalculatorTool() {
       </div>
 
       <div className="rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-6">
-        <p className="text-xs text-[#CBD5E1]">
+        <p className="text-xs text-[#E5E7F2]">
           {Number(amount || 0).toLocaleString()} {from} =
         </p>
-        <p className="mt-1 font-mono text-3xl font-bold text-[#F8FAFC] tabular-nums">
+        <p className="mt-1 font-mono text-3xl font-bold text-[#F5F5F7] tabular-nums">
           {converted.toLocaleString(undefined, { maximumFractionDigits: to === 'KHR' || to === 'VND' ? 0 : 2 })} {to}
         </p>
-        <p className="mt-2 font-mono text-xs text-[#94A3B8] tabular-nums">
+        <p className="mt-2 font-mono text-xs text-[#92909F] tabular-nums">
           1 {from} = {activeRate.toLocaleString(undefined, { maximumFractionDigits: 4 })} {to}
           {' · '}
           {manualRate.trim() !== '' ? 'Manual rate' : 'Reference rate'}

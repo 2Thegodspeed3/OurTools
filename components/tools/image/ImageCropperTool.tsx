@@ -124,10 +124,10 @@ export default function ImageCropperTool() {
             ))}
           </div>
 
-          <div className="relative mx-auto w-fit overflow-hidden rounded-lg border border-white/[0.08] bg-[#0B0C10]">
+          <div className="relative mx-auto w-fit overflow-hidden rounded-lg border border-[#262230] bg-[#0B0A10]">
             <img src={srcUrl} alt="Crop source" className="block max-h-96 max-w-full select-none" />
             <div
-              className="pointer-events-none absolute border-2 border-[#38BDF8] shadow-[0_0_0_9999px_rgba(0,0,0,0.55)]"
+              className="pointer-events-none absolute border-2 -[#A78BFA] shadow-[0_0_0_9999px_rgba(0,0,0,0.55)]"
               style={{
                 left: `${xPct}%`,
                 top: `${yPct}%`,
@@ -137,21 +137,21 @@ export default function ImageCropperTool() {
             />
           </div>
 
-          <div className="grid gap-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-4">
+          <div className="grid gap-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-4">
             <div>
-              <label htmlFor="crop-x" className="mb-1 block text-xs text-[#CBD5E1]">X (px)</label>
+              <label htmlFor="crop-x" className="mb-1 block text-xs text-[#E5E7F2]">X (px)</label>
               <input id="crop-x" type="number" min="0" max={Math.max(0, natW - 1)} value={cropX} onChange={(e) => setCropX(Math.max(0, Math.min(natW - 1, Number(e.target.value))))} className="ot-input w-full font-mono tabular-nums" />
             </div>
             <div>
-              <label htmlFor="crop-y" className="mb-1 block text-xs text-[#CBD5E1]">Y (px)</label>
+              <label htmlFor="crop-y" className="mb-1 block text-xs text-[#E5E7F2]">Y (px)</label>
               <input id="crop-y" type="number" min="0" max={Math.max(0, natH - 1)} value={cropY} onChange={(e) => setCropY(Math.max(0, Math.min(natH - 1, Number(e.target.value))))} className="ot-input w-full font-mono tabular-nums" />
             </div>
             <div>
-              <label htmlFor="crop-w" className="mb-1 block text-xs text-[#CBD5E1]">Width (px)</label>
+              <label htmlFor="crop-w" className="mb-1 block text-xs text-[#E5E7F2]">Width (px)</label>
               <input id="crop-w" type="number" min="1" max={natW} value={cropW} onChange={(e) => setCropW(Math.max(1, Math.min(natW - cropX, Number(e.target.value))))} className="ot-input w-full font-mono tabular-nums" />
             </div>
             <div>
-              <label htmlFor="crop-h" className="mb-1 block text-xs text-[#CBD5E1]">Height (px)</label>
+              <label htmlFor="crop-h" className="mb-1 block text-xs text-[#E5E7F2]">Height (px)</label>
               <input id="crop-h" type="number" min="1" max={natH} value={cropH} onChange={(e) => setCropH(Math.max(1, Math.min(natH - cropY, Number(e.target.value))))} className="ot-input w-full font-mono tabular-nums" />
             </div>
           </div>

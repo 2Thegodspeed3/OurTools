@@ -138,21 +138,21 @@ export default function AudioMergerTool() {
       />
 
       {files.length >= 2 && (
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="space-y-2">
-            <p className="text-xs font-medium text-[#94A3B8]">
+            <p className="text-xs font-medium text-[#92909F]">
               {locale === 'km' ? 'លំដាប់បទ (កែលំដាប់ខាងក្រោម)' : 'Track order'}
             </p>
             {files.map((f, i) => (
-              <div key={`${f.name}-${i}`} className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#191A23] px-3 py-2 text-xs">
-                <span className="truncate text-[#F8FAFC]">
+              <div key={`${f.name}-${i}`} className="flex items-center justify-between gap-2 rounded-lg border border-[#262230] bg-[#111018] px-3 py-2 text-xs">
+                <span className="truncate text-[#F5F5F7]">
                   {i + 1}. {f.name}
                 </span>
                 <div className="flex shrink-0 items-center gap-1">
-                  <button type="button" onClick={() => moveFile(i, -1)} disabled={i === 0} className="rounded p-1 text-[#94A3B8] hover:text-white disabled:opacity-30">
+                  <button type="button" onClick={() => moveFile(i, -1)} disabled={i === 0} className="rounded p-1 text-[#92909F] hover:text-white disabled:opacity-30">
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
-                  <button type="button" onClick={() => moveFile(i, 1)} disabled={i === files.length - 1} className="rounded p-1 text-[#94A3B8] hover:text-white disabled:opacity-30">
+                  <button type="button" onClick={() => moveFile(i, 1)} disabled={i === files.length - 1} className="rounded p-1 text-[#92909F] hover:text-white disabled:opacity-30">
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -160,7 +160,7 @@ export default function AudioMergerTool() {
             ))}
           </div>
 
-          <label className="block max-w-xs space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="block max-w-xs space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="block font-medium">{locale === 'km' ? 'ទម្រង់ទិន្នផល' : 'Output format'}</span>
             <select value={outFormat} onChange={(e) => setOutFormat(e.target.value as 'mp3' | 'wav')} className="ot-input h-10 w-full text-sm">
               <option value="mp3">MP3 (192 kbps)</option>
@@ -194,7 +194,7 @@ export default function AudioMergerTool() {
       />
 
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-4 space-y-2">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-4 space-y-2">
           <p className="text-xs font-medium text-emerald-300">{locale === 'km' ? 'សំឡេងដែលបានបញ្ចូល' : 'Merged audio preview'}</p>
           <audio controls src={outputUrl} className="w-full" />
         </div>

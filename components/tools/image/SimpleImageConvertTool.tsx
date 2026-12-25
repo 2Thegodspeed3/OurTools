@@ -141,15 +141,15 @@ export function SimpleImageConvertTool({
       />
 
       {file && outputMime === 'image/jpeg' && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="flex justify-between">
               <span>{locale === 'km' ? 'គុណភាព JPG' : 'JPG Quality'}</span>
-              <span className="font-mono text-[#38BDF8]">{quality}%</span>
+              <span className="font-mono -[#A78BFA]">{quality}%</span>
             </span>
             <input type="range" min={30} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
           </label>
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span>{locale === 'km' ? 'ពណ៌ផ្ទៃខាងក្រោយ (សម្រាប់តំបន់ថ្លា)' : 'Matte background color'}</span>
             <div className="flex items-center gap-2">
               <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-9 w-12 cursor-pointer rounded border border-white/10 bg-transparent" />
@@ -180,7 +180,7 @@ export function SimpleImageConvertTool({
       />
 
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-3">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={outputUrl} alt="Converted preview" className="mx-auto max-h-[300px] rounded object-contain" />
         </div>

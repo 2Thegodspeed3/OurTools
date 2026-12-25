@@ -18,11 +18,11 @@ export default function TextDiffCheckerTool() {
     <div className="space-y-5">
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="diff-a" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Original text</label>
+          <label htmlFor="diff-a" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Original text</label>
           <textarea id="diff-a" value={textA} onChange={(e) => setTextA(e.target.value)} rows={7} className="ot-input w-full font-mono text-xs" />
         </div>
         <div>
-          <label htmlFor="diff-b" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Modified text</label>
+          <label htmlFor="diff-b" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Modified text</label>
           <textarea id="diff-b" value={textB} onChange={(e) => setTextB(e.target.value)} rows={7} className="ot-input w-full font-mono text-xs" />
         </div>
       </div>
@@ -38,7 +38,7 @@ export default function TextDiffCheckerTool() {
         </button>
       </div>
 
-      <div className="max-h-96 overflow-auto rounded-xl border border-white/[0.08] bg-[#12131A] font-mono text-xs">
+      <div className="max-h-96 overflow-auto rounded-xl border border-[#262230] bg-[#0B0A10] font-mono text-xs">
         {diff.map((line, i) => (
           <div
             key={i}
@@ -47,7 +47,7 @@ export default function TextDiffCheckerTool() {
                 ? 'bg-emerald-500/12 text-emerald-200'
                 : line.type === 'removed'
                   ? 'bg-rose-500/12 text-rose-200'
-                  : 'text-[#94A3B8]'
+                  : 'text-[#92909F]'
             }`}
           >
             <span className="w-8 shrink-0 text-right opacity-50 tabular-nums">

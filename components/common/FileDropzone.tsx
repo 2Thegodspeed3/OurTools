@@ -86,10 +86,10 @@ export function FileDropzone({
           setDragging(false);
           handleIncoming(e.dataTransfer.files);
         }}
-        className={`relative flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-9 text-center transition-colors ${
+        className={`relative flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-9 text-center transition-all duration-150 ${
           dragging
-            ? 'border-[#8B5CF6] bg-[#8B5CF6]/10'
-            : 'border-white/15 bg-[#12131A] hover:border-white/25'
+            ? 'border-[#8B5CF6] bg-[#8B5CF6]/12 shadow-[inset_0_0_32px_rgba(139,92,246,0.12)]'
+            : 'border-[#262230] bg-[#0B0A10] hover:border-[#8B5CF6]/45'
         }`}
       >
         <input
@@ -101,16 +101,16 @@ export function FileDropzone({
           onChange={(e) => handleIncoming(e.target.files)}
           className="sr-only"
         />
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#191A23] text-[#8B5CF6]">
+        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[#262230] bg-[#111018] text-[#A78BFA]">
           <UploadCloud className="h-5 w-5" />
         </div>
         <label
           htmlFor={inputId}
-          className="cursor-pointer text-sm font-semibold text-[#F8FAFC] hover:text-[#38BDF8] transition-colors"
+          className="cursor-pointer text-sm font-semibold text-[#F5F5F7] transition-colors hover:text-[#A78BFA]"
         >
           {t.tool.dropTitle}
         </label>
-        <p className="mt-1.5 text-xs text-[#94A3B8]">
+        <p className="mt-1.5 text-xs text-[#92909F]">
           {t.tool.dropHint} {acceptLabel} · {t.tool.maxSize} {maxSizeMB} MB
         </p>
         <button
@@ -130,7 +130,7 @@ export function FileDropzone({
 
       {files.length > 0 && (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+          <div className="flex items-center justify-between text-xs text-[#92909F]">
             <span className="tabular-nums">
               {files.length} {files.length === 1 ? 'file' : 'files'}
             </span>
@@ -138,22 +138,22 @@ export function FileDropzone({
               <button
                 type="button"
                 onClick={onClearAll}
-                className="text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+                className="text-[#92909F] transition-colors hover:text-[#F5F5F7]"
               >
                 {t.tool.clearFiles}
               </button>
             )}
           </div>
-          <ul className="divide-y divide-white/[0.06] rounded-lg border border-white/[0.08] bg-[#12131A]">
+          <ul className="divide-y divide-[#262230] rounded-lg border border-[#262230] bg-[#0B0A10]">
             {files.map((file, idx) => (
               <li
                 key={`${file.name}-${file.size}-${idx}`}
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <FileIcon className="h-4 w-4 shrink-0 text-[#38BDF8]" />
-                  <span className="truncate font-medium text-[#F8FAFC]">{file.name}</span>
-                  <span className="shrink-0 font-mono text-xs text-[#94A3B8] tabular-nums">
+                  <FileIcon className="h-4 w-4 shrink-0 text-[#A78BFA]" />
+                  <span className="truncate font-medium text-[#F5F5F7]">{file.name}</span>
+                  <span className="shrink-0 font-mono text-xs text-[#92909F] tabular-nums">
                     {formatBytes(file.size)}
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export function FileDropzone({
                     type="button"
                     onClick={() => onRemoveFile(idx)}
                     aria-label={`${t.tool.removeFile} ${file.name}`}
-                    className="rounded p-1 text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-rose-400"
+                    className="rounded p-1 text-[#92909F] transition-colors hover:bg-[#171522] hover:text-rose-400"
                   >
                     <X className="h-4 w-4" />
                   </button>

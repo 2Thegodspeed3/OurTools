@@ -43,11 +43,11 @@ export default function AgeCalculatorTool() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="age-birth" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Date of birth</label>
+          <label htmlFor="age-birth" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Date of birth</label>
           <input id="age-birth" type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="age-target" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Calculate age as of</label>
+          <label htmlFor="age-target" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Calculate age as of</label>
           <input id="age-target" type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} className="ot-input w-full" />
         </div>
       </div>
@@ -57,8 +57,8 @@ export default function AgeCalculatorTool() {
       ) : result ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-5 sm:col-span-2 lg:col-span-4">
-            <p className="text-xs text-[#CBD5E1]">Exact age</p>
-            <p className="mt-1 font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums sm:text-3xl">
+            <p className="text-xs text-[#E5E7F2]">Exact age</p>
+            <p className="mt-1 font-mono text-2xl font-bold text-[#F5F5F7] tabular-nums sm:text-3xl">
               {result.years} years, {result.months} months, {result.days} days
             </p>
           </div>
@@ -68,9 +68,9 @@ export default function AgeCalculatorTool() {
             ['Total days', result.totalDays.toLocaleString()],
             ['Next birthday in', `${result.daysToNext} days`],
           ].map(([label, val]) => (
-            <div key={label} className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-              <p className="text-xs text-[#94A3B8]">{label}</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#38BDF8] tabular-nums">{val}</p>
+            <div key={label} className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+              <p className="text-xs text-[#92909F]">{label}</p>
+              <p className="mt-1 font-mono text-xl font-semibold -[#A78BFA] tabular-nums">{val}</p>
             </div>
           ))}
         </div>

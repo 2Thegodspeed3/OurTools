@@ -26,7 +26,7 @@ const khmer = Noto_Sans_Khmer({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#101116',
+  themeColor: '#050507',
   width: 'device-width',
   initialScale: 1,
 };
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Toolio — Everything you need. One place.',
   description:
-    '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+    'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -51,16 +51,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Toolio — Everything you need. One place.',
     description:
-      '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
+      'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
     type: 'website',
-    images: ['/assets/aistudio/ourtools-avatar-256_c706e171.png'],
+    images: ['/assets/aistudio/B22894B6-DEFC-4DF3-946C-844057270A49_efa3d9e5.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Toolio — Everything you need. One place.',
     description:
-      '60 free, privacy-first online tools in English and Khmer for PDFs, images, text, developers, calculators, design, social media, and Cambodia utilities.',
-    images: ['/assets/aistudio/ourtools-avatar-256_c706e171.png'],
+      'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
+    images: ['/assets/aistudio/B22894B6-DEFC-4DF3-946C-844057270A49_efa3d9e5.png'],
   },
 };
 

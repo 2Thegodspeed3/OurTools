@@ -26,9 +26,9 @@ export default function WordCounterTool() {
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {metrics.map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3.5">
-            <p className="text-[11px] text-[#94A3B8]">{label}</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-[#F8FAFC] tabular-nums">{value}</p>
+          <div key={label} className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3.5">
+            <p className="text-[11px] text-[#92909F]">{label}</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-[#F5F5F7] tabular-nums">{value}</p>
           </div>
         ))}
       </div>

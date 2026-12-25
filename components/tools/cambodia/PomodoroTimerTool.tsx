@@ -91,8 +91,8 @@ export default function PomodoroTimerTool() {
             onClick={() => switchPhase(id)}
             className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
               phase === id
-                ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                : 'border-white/[0.08] bg-[#12131A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                : 'border-[#262230] bg-[#0B0A10] text-[#92909F] hover:text-[#F5F5F7]'
             }`}
           >
             {label}
@@ -100,8 +100,8 @@ export default function PomodoroTimerTool() {
         ))}
       </div>
 
-      <div className="mx-auto max-w-md rounded-2xl border border-white/[0.08] bg-[#12131A] p-8 text-center">
-        <p className="font-mono text-6xl font-bold tracking-tight text-[#F8FAFC] tabular-nums sm:text-7xl">
+      <div className="mx-auto max-w-md rounded-2xl border border-[#262230] bg-[#0B0A10] p-8 text-center">
+        <p className="font-mono text-6xl font-bold tracking-tight text-[#F5F5F7] tabular-nums sm:text-7xl">
           {mm}:{ss}
         </p>
         <div className="mt-6 h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
@@ -110,8 +110,8 @@ export default function PomodoroTimerTool() {
             style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
           />
         </div>
-        <p className="mt-3 text-xs text-[#94A3B8] tabular-nums">
-          Completed focus sessions: <strong className="text-[#38BDF8]">{completed}</strong>
+        <p className="mt-3 text-xs text-[#92909F] tabular-nums">
+          Completed focus sessions: <strong className="-[#A78BFA]">{completed}</strong>
         </p>
 
         <div className="mt-6 flex items-center justify-center gap-3">
@@ -135,7 +135,7 @@ export default function PomodoroTimerTool() {
 
       <div className="mx-auto grid max-w-lg grid-cols-3 gap-3">
         <div>
-          <label htmlFor="pomo-f" className="mb-1 block text-xs text-[#CBD5E1]">Focus (min)</label>
+          <label htmlFor="pomo-f" className="mb-1 block text-xs text-[#E5E7F2]">Focus (min)</label>
           <input
             id="pomo-f"
             type="number"
@@ -151,7 +151,7 @@ export default function PomodoroTimerTool() {
           />
         </div>
         <div>
-          <label htmlFor="pomo-s" className="mb-1 block text-xs text-[#CBD5E1]">Short (min)</label>
+          <label htmlFor="pomo-s" className="mb-1 block text-xs text-[#E5E7F2]">Short (min)</label>
           <input
             id="pomo-s"
             type="number"
@@ -167,7 +167,7 @@ export default function PomodoroTimerTool() {
           />
         </div>
         <div>
-          <label htmlFor="pomo-l" className="mb-1 block text-xs text-[#CBD5E1]">Long (min)</label>
+          <label htmlFor="pomo-l" className="mb-1 block text-xs text-[#E5E7F2]">Long (min)</label>
           <input
             id="pomo-l"
             type="number"

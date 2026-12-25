@@ -98,18 +98,18 @@ export default function HeicToJpgTool() {
         }}
       />
       {file && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span>{locale === 'km' ? 'ទម្រង់ទិន្នផល' : 'Output format'}</span>
             <select value={outFormat} onChange={(e) => setOutFormat(e.target.value as 'image/jpeg' | 'image/png')} className="ot-input h-10 w-full text-sm">
               <option value="image/jpeg">JPG</option>
               <option value="image/png">PNG</option>
             </select>
           </label>
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="flex justify-between">
               <span>{locale === 'km' ? 'គុណភាព' : 'Quality'}</span>
-              <span className="font-mono text-[#38BDF8]">{quality}%</span>
+              <span className="font-mono -[#A78BFA]">{quality}%</span>
             </span>
             <input type="range" min={30} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
           </label>
@@ -134,7 +134,7 @@ export default function HeicToJpgTool() {
         onDownload={() => outputBlob && downloadBlob(outputBlob, outName)}
       />
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-3">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={outputUrl} alt="Converted HEIC preview" className="mx-auto max-h-[300px] rounded object-contain" />
         </div>

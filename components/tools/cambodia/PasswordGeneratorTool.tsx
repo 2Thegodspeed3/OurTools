@@ -46,13 +46,13 @@ export default function PasswordGeneratorTool() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-xl border border-white/[0.1] bg-[#12131A] p-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:flex-row sm:items-center">
         <input
           type="text"
           readOnly
           value={password}
           aria-label="Generated secure password"
-          className="flex-1 bg-transparent font-mono text-lg text-[#F8FAFC] focus:outline-none break-all"
+          className="flex-1 bg-transparent font-mono text-lg text-[#F5F5F7] focus:outline-none break-all"
         />
         <div className="flex shrink-0 gap-2">
           <CopyButton value={password} />
@@ -65,8 +65,8 @@ export default function PasswordGeneratorTool() {
 
       <div className="space-y-2">
         <div className="flex justify-between text-xs">
-          <span className="text-[#94A3B8]">Estimated strength ({strength.entropyBits} bits entropy)</span>
-          <span className="font-semibold capitalize text-[#38BDF8]">{strength.level}</span>
+          <span className="text-[#92909F]">Estimated strength ({strength.entropyBits} bits entropy)</span>
+          <span className="font-semibold capitalize -[#A78BFA]">{strength.level}</span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
           <div
@@ -74,7 +74,7 @@ export default function PasswordGeneratorTool() {
               strength.level === 'strong'
                 ? 'bg-emerald-400'
                 : strength.level === 'good'
-                  ? 'bg-[#38BDF8]'
+                  ? '-[#A78BFA]'
                   : strength.level === 'fair'
                     ? 'bg-amber-400'
                     : 'bg-rose-400'
@@ -84,16 +84,16 @@ export default function PasswordGeneratorTool() {
         </div>
       </div>
 
-      <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-5">
+      <div className="space-y-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-5">
         <div>
-          <label htmlFor="pw-len" className="mb-1.5 flex justify-between text-xs text-[#CBD5E1]">
+          <label htmlFor="pw-len" className="mb-1.5 flex justify-between text-xs text-[#E5E7F2]">
             <span>Password length</span>
-            <span className="font-mono font-semibold text-[#F8FAFC] tabular-nums">{length}</span>
+            <span className="font-mono font-semibold text-[#F5F5F7] tabular-nums">{length}</span>
           </label>
           <input id="pw-len" type="range" min="8" max="64" value={length} onChange={(e) => { const n = Number(e.target.value); setLength(n); generate(n, upper, lower, num, sym); }} className="w-full accent-[#8B5CF6]" />
         </div>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#CBD5E1]">
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#E5E7F2]">
           <label className="inline-flex cursor-pointer items-center gap-2">
             <input type="checkbox" checked={upper} onChange={(e) => { const v = e.target.checked; setUpper(v); generate(length, v, lower, num, sym); }} className="h-4 w-4 accent-[#8B5CF6]" />
             <span>Uppercase (A–Z)</span>

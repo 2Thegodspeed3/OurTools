@@ -32,7 +32,7 @@ export default function CaptionFormatterTool() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-6 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 text-sm text-[#CBD5E1]">
+      <div className="flex flex-wrap gap-6 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 text-sm text-[#E5E7F2]">
         <label className="inline-flex cursor-pointer items-center gap-2">
           <input type="checkbox" checked={invisibleBreaks} onChange={(e) => setInvisibleBreaks(e.target.checked)} className="h-4 w-4 accent-[#8B5CF6]" />
           <span>Preserve blank lines (Braille blank spacer)</span>
@@ -45,12 +45,12 @@ export default function CaptionFormatterTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="cap-in" className="mb-1.5 block text-xs text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="cap-in" className="mb-1.5 block text-xs text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="cap-in" value={input} onChange={(e) => setInput(e.target.value)} rows={9} className="ot-input w-full" />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="cap-out" className="text-xs text-[#CBD5E1] tabular-nums">
+            <label htmlFor="cap-out" className="text-xs text-[#E5E7F2] tabular-nums">
               {t.tool.output} ({formatted.length} / 2,200 IG limit)
             </label>
             <div className="flex gap-2">

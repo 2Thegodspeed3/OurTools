@@ -9,7 +9,7 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function CssMinifierTool() {
   const { t, toast } = useApp();
-  const [input, setInput] = useState(`/* Card component */\n.card {\n  background-color: #191A23;\n  padding: 20px;\n  border-radius: 12px;\n}\n`);
+  const [input, setInput] = useState(`/* Card component */\n.card {\n  background-color: #111018;\n  padding: 20px;\n  border-radius: 12px;\n}\n`);
   const [output, setOutput] = useState('');
 
   const handleMinify = () => {
@@ -36,12 +36,12 @@ export default function CssMinifierTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="css-in" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="css-in" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="css-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="ot-input w-full font-mono text-xs" spellCheck={false} />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="css-out" className="text-xs font-medium text-[#CBD5E1]">{t.tool.output}</label>
+            <label htmlFor="css-out" className="text-xs font-medium text-[#E5E7F2]">{t.tool.output}</label>
             <div className="flex gap-2">
               <CopyButton value={output} disabled={!output} />
               <button type="button" disabled={!output} onClick={() => downloadText(output, 'styles.min.css', 'text/css')} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">

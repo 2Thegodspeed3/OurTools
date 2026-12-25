@@ -187,7 +187,7 @@ export function preloadTool(toolId: string): void {
 export function ToolLoader({ toolId }: { toolId: string }) {
   const Component = TOOL_COMPONENTS[toolId];
   if (!Component) {
-    return <p className="text-sm text-[#94A3B8]">Tool component not found.</p>;
+    return <p className="text-sm text-[#92909F]">Tool component not found.</p>;
   }
   return <Component />;
 }

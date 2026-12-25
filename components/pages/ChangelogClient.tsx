@@ -14,19 +14,19 @@ const TAG_META: Record<
 > = {
   new: {
     icon: Sparkles,
-    className: 'border-[#8B5CF6]/35 bg-[#8B5CF6]/12 text-[#C4B5FD]',
+    className: 'text-[#A78BFA]',
   },
   improved: {
     icon: Wrench,
-    className: 'border-[#38BDF8]/35 bg-[#38BDF8]/12 text-[#7DD3FC]',
+    className: 'text-[#E5E7F2]',
   },
   performance: {
     icon: Zap,
-    className: 'border-emerald-400/35 bg-emerald-400/12 text-emerald-300',
+    className: 'text-emerald-300',
   },
   fixed: {
     icon: Bug,
-    className: 'border-amber-400/35 bg-amber-400/12 text-amber-300',
+    className: 'text-amber-300',
   },
 };
 
@@ -55,21 +55,21 @@ export function ChangelogClient() {
   return (
     <div className="mx-auto max-w-[920px] px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#191A23] text-[#8B5CF6]">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#262230] bg-[#111018] text-[#A78BFA]">
           <History className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h1 className="ot-metallic-text text-3xl font-bold tracking-tight sm:text-4xl">
             {t.changelog.title}
           </h1>
-          <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
+          <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-[#92909F]">
             {t.changelog.subtitle}
           </p>
         </div>
       </div>
 
       {/* Filter bar */}
-      <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-6">
+      <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#262230] pb-6">
         {filters.map((f) => {
           const active = filter === f.value;
           return (
@@ -78,10 +78,10 @@ export function ChangelogClient() {
               type="button"
               onClick={() => setFilter(f.value)}
               aria-pressed={active}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
                 active
-                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]'
-                  : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8] hover:border-white/20 hover:text-[#F8FAFC]'
+                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/18 text-[#F5F5F7] shadow-[0_0_16px_-6px_rgba(139,92,246,0.5)]'
+                  : 'border-[#262230] bg-[#111018] text-[#92909F] hover:border-[#373147] hover:text-[#E5E7F2]'
               }`}
             >
               {f.label}
@@ -99,46 +99,46 @@ export function ChangelogClient() {
           >
             <div className="md:pt-1">
               <div className="flex items-center gap-2.5 md:flex-col md:items-start md:gap-1">
-                <span className="font-mono text-sm font-semibold text-[#F8FAFC] tabular-nums">
+                <span className="font-mono text-sm font-semibold text-[#E5E7F2] tabular-nums">
                   {release.version}
                 </span>
                 {index === 0 && filter === 'all' && (
-                  <span className="rounded-md border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-2 py-0.5 text-[11px] font-medium text-[#C4B5FD]">
+                  <span className="text-xs font-medium text-[#A78BFA]">
                     {t.changelog.latest}
                   </span>
                 )}
               </div>
-              <time className="mt-1 block text-xs text-[#94A3B8]">
+              <time className="mt-1 block text-xs text-[#92909F]">
                 {locale === 'km' ? release.dateKm : release.dateEn}
               </time>
             </div>
 
             <div className="ot-card p-6 sm:p-7">
-              <h2 className="text-xl font-semibold tracking-tight text-[#F8FAFC]">
+              <h2 className="text-xl font-semibold tracking-tight text-[#F5F5F7]">
                 {locale === 'km' ? release.titleKm : release.titleEn}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-2 text-sm leading-relaxed text-[#92909F]">
                 {locale === 'km' ? release.summaryKm : release.summaryEn}
               </p>
 
-              <ul className="mt-5 space-y-3.5 border-t border-white/[0.06] pt-5">
+              <ul className="mt-5 space-y-3.5 border-t border-[#262230] pt-5">
                 {release.items.map((item, itemIdx) => {
                   const meta = TAG_META[item.tag];
                   const Icon = meta.icon;
                   return (
                     <li key={itemIdx} className="flex items-start gap-3">
                       <span
-                        className={`mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${meta.className}`}
+                        className={`mt-0.5 inline-flex w-[98px] shrink-0 items-center gap-1.5 text-xs font-medium whitespace-nowrap ${meta.className}`}
                       >
-                        <Icon className="h-3 w-3" />
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
                         <span>{tagLabel(item.tag)}</span>
                       </span>
-                      <div className="min-w-0 flex-1 text-sm leading-relaxed text-[#CBD5E1]">
+                      <div className="min-w-0 flex-1 text-sm leading-relaxed text-[#E5E7F2]/85">
                         <p>{locale === 'km' ? item.textKm : item.textEn}</p>
                         {item.href && (
                           <Link
                             href={item.href}
-                            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:underline"
+                            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#A78BFA] transition-colors hover:text-[#E5E7F2]"
                           >
                             <span>
                               {locale === 'km' ? item.linkLabelKm ?? item.linkLabelEn : item.linkLabelEn}
@@ -156,7 +156,7 @@ export function ChangelogClient() {
         ))}
       </div>
 
-      <div className="mt-12 flex flex-wrap gap-3 border-t border-white/[0.08] pt-8">
+      <div className="mt-12 flex flex-wrap gap-3 border-t border-[#262230] pt-8">
         <Link href="/tools" className="ot-btn-primary">
           {t.hero.browseAll}
         </Link>

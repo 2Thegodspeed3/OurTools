@@ -213,8 +213,8 @@ export default function Mp3ToMp4Tool() {
       />
 
       {audioUrl && (
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4 space-y-2">
-          <div className="flex justify-between text-xs text-[#94A3B8]">
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4 space-y-2">
+          <div className="flex justify-between text-xs text-[#92909F]">
             <span>{locale === 'km' ? 'សំឡេងដែលបានជ្រើស' : 'Audio track'}</span>
             {durationSec > 0 && <span className="font-mono tabular-nums">{formatDuration(durationSec)}</span>}
           </div>
@@ -232,13 +232,13 @@ export default function Mp3ToMp4Tool() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Options */}
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setBgMode('color')}
               className={`flex-1 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
-                bgMode === 'color' ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]' : 'border-white/[0.08] text-[#94A3B8]'
+                bgMode === 'color' ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F5F5F7]' : 'border-[#262230] text-[#92909F]'
               }`}
             >
               {locale === 'km' ? 'ពណ៌ផ្ទៃខាងក្រោយ' : 'Solid Color'}
@@ -247,7 +247,7 @@ export default function Mp3ToMp4Tool() {
               type="button"
               onClick={() => setBgMode('image')}
               className={`flex-1 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
-                bgMode === 'image' ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]' : 'border-white/[0.08] text-[#94A3B8]'
+                bgMode === 'image' ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F5F5F7]' : 'border-[#262230] text-[#92909F]'
               }`}
             >
               {locale === 'km' ? 'រូបភាពផ្ទៃខាងក្រោយ' : 'Background Image'}
@@ -255,7 +255,7 @@ export default function Mp3ToMp4Tool() {
           </div>
 
           {bgMode === 'color' ? (
-            <label className="block space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="block space-y-1.5 text-xs text-[#E5E7F2]">
               <span>{locale === 'km' ? 'ពណ៌ផ្ទៃ' : 'Background color'}</span>
               <div className="flex items-center gap-2">
                 <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-9 w-12 cursor-pointer rounded border border-white/10 bg-transparent" />
@@ -264,8 +264,8 @@ export default function Mp3ToMp4Tool() {
             </label>
           ) : (
             <div className="space-y-2">
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-white/15 bg-[#191A23] px-4 py-3 text-xs text-[#CBD5E1] hover:border-[#8B5CF6]">
-                <ImageIcon className="h-4 w-4 text-[#38BDF8]" />
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-white/15 bg-[#111018] px-4 py-3 text-xs text-[#E5E7F2] hover:border-[#8B5CF6]">
+                <ImageIcon className="h-4 w-4 -[#A78BFA]" />
                 <span>{bgImage ? bgImage.name : locale === 'km' ? 'ជ្រើសរើសរូបភាព PNG/JPG/WebP' : 'Choose cover image (PNG, JPG, WebP)'}</span>
                 <input
                   type="file"
@@ -298,7 +298,7 @@ export default function Mp3ToMp4Tool() {
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span className="block font-medium">{locale === 'km' ? 'Visualizer សំឡេង' : 'Audio visualizer'}</span>
               <select value={vizMode} onChange={(e) => setVizMode(e.target.value as VizMode)} className="ot-input h-10 w-full text-sm">
                 <option value="none">{locale === 'km' ? 'គ្មាន (លឿនបំផុត)' : 'None (fastest)'}</option>
@@ -307,7 +307,7 @@ export default function Mp3ToMp4Tool() {
               </select>
             </label>
 
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span className="block font-medium">{locale === 'km' ? 'ទំហំវីដេអូ' : 'Resolution'}</span>
               <select value={resolution} onChange={(e) => setResolution(e.target.value as ResolutionPreset)} className="ot-input h-10 w-full text-sm">
                 {(Object.keys(PRESET_LABEL) as ResolutionPreset[]).map((key) => (
@@ -320,7 +320,7 @@ export default function Mp3ToMp4Tool() {
           </div>
 
           {vizMode !== 'none' && (
-            <label className="block space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="block space-y-1.5 text-xs text-[#E5E7F2]">
               <span>{locale === 'km' ? 'ពណ៌ Visualizer' : 'Visualizer color'}</span>
               <div className="flex items-center gap-2">
                 <input type="color" value={vizColor} onChange={(e) => setVizColor(e.target.value)} className="h-9 w-12 cursor-pointer rounded border border-white/10 bg-transparent" />
@@ -331,8 +331,8 @@ export default function Mp3ToMp4Tool() {
         </div>
 
         {/* Live Frame Preview */}
-        <div className="flex flex-col justify-center rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <p className="mb-2 text-xs text-[#94A3B8]">{locale === 'km' ? 'រូបរាងសាកល្បង' : 'Frame preview'}</p>
+        <div className="flex flex-col justify-center rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <p className="mb-2 text-xs text-[#92909F]">{locale === 'km' ? 'រូបរាងសាកល្បង' : 'Frame preview'}</p>
           <div
             className="relative mx-auto flex w-full max-w-[420px] items-center justify-center overflow-hidden rounded-lg border border-white/10"
             style={{
@@ -403,7 +403,7 @@ export default function Mp3ToMp4Tool() {
       />
 
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-4 space-y-2">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-4 space-y-2">
           <p className="text-xs font-medium text-emerald-300">{locale === 'km' ? 'វីដេអូ MP4 ដែលបានបង្កើត' : 'Generated MP4 video'}</p>
           <video controls src={outputUrl} className="mx-auto max-h-[360px] w-full rounded-lg bg-black" />
         </div>

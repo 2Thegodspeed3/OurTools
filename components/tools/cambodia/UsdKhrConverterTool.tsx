@@ -32,8 +32,8 @@ export default function UsdKhrConverterTool() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#12131A] p-3.5 text-xs text-[#94A3B8]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#262230] bg-[#0B0A10] p-3.5 text-xs text-[#92909F]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 -[#A78BFA]" />
         <p>
           {locale === 'km'
             ? 'អត្រាប្តូរប្រាក់នេះជាតម្លៃយោងដែលអ្នកអាចកែប្រែបានដោយដៃ (មិនមែនអត្រាធនាគារផ្ទាល់ទេ)។'
@@ -43,7 +43,7 @@ export default function UsdKhrConverterTool() {
 
       <div className="grid gap-4 sm:grid-cols-12 sm:items-end">
         <div className="sm:col-span-5">
-          <label htmlFor="khr-amt" className="mb-1.5 block text-xs text-[#CBD5E1]">
+          <label htmlFor="khr-amt" className="mb-1.5 block text-xs text-[#E5E7F2]">
             {direction === 'usd-to-khr' ? 'Amount in USD ($)' : 'Amount in KHR (៛)'}
           </label>
           <input
@@ -69,7 +69,7 @@ export default function UsdKhrConverterTool() {
         </div>
 
         <div className="sm:col-span-5">
-          <label htmlFor="khr-rate" className="mb-1.5 block text-xs text-[#CBD5E1]">
+          <label htmlFor="khr-rate" className="mb-1.5 block text-xs text-[#E5E7F2]">
             Reference rate (1 USD = ? KHR)
           </label>
           <div className="flex gap-2">
@@ -98,7 +98,7 @@ export default function UsdKhrConverterTool() {
               key={val}
               type="button"
               onClick={() => setAmount(String(setVal))}
-              className="rounded-lg border border-white/[0.08] bg-[#12131A] px-3 py-1.5 font-mono text-xs text-[#CBD5E1] hover:border-[#8B5CF6]/50 hover:text-[#F8FAFC] tabular-nums"
+              className="rounded-lg border border-[#262230] bg-[#0B0A10] px-3 py-1.5 font-mono text-xs text-[#E5E7F2] hover:border-[#8B5CF6]/50 hover:text-[#F5F5F7] tabular-nums"
             >
               {display}
             </button>
@@ -108,13 +108,13 @@ export default function UsdKhrConverterTool() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-5 sm:p-6">
         <div className="min-w-0">
-          <p className="text-xs text-[#CBD5E1]">
+          <p className="text-xs text-[#E5E7F2]">
             {numericAmount.toLocaleString()} {direction === 'usd-to-khr' ? 'USD' : 'KHR'} ≈
           </p>
-          <p data-testid="usd-khr-result" className="mt-1 break-words font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums sm:text-3xl">
+          <p data-testid="usd-khr-result" className="mt-1 break-words font-mono text-2xl font-bold text-[#F5F5F7] tabular-nums sm:text-3xl">
             {formattedResult}
           </p>
-          <p className="mt-1.5 font-mono text-xs text-[#94A3B8] tabular-nums">
+          <p className="mt-1.5 font-mono text-xs text-[#92909F] tabular-nums">
             1 USD = {numericRate.toLocaleString()} KHR (editable reference rate)
           </p>
         </div>

@@ -51,41 +51,41 @@ export default function HexRgbHslConverterTool() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="h-24 w-full shrink-0 rounded-xl border border-white/10 sm:w-44" style={{ backgroundColor: hexOut }} />
         <div className="space-y-1 text-sm">
-          <p className="font-mono font-semibold text-[#F8FAFC]">{hexOut}</p>
-          <p className="font-mono text-xs text-[#94A3B8]">{rgbOut}</p>
-          <p className="font-mono text-xs text-[#94A3B8]">{hslOut}</p>
+          <p className="font-mono font-semibold text-[#F5F5F7]">{hexOut}</p>
+          <p className="font-mono text-xs text-[#92909F]">{rgbOut}</p>
+          <p className="font-mono text-xs text-[#92909F]">{hslOut}</p>
         </div>
       </div>
 
       {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#F8FAFC]">HEX</span>
+            <span className="text-xs font-semibold text-[#F5F5F7]">HEX</span>
             <CopyButton value={hexOut} />
           </div>
           <input type="text" value={hex} onChange={(e) => onHexChange(e.target.value)} aria-label="HEX input" className="ot-input w-full font-mono uppercase" />
         </div>
 
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#F8FAFC]">RGB</span>
+            <span className="text-xs font-semibold text-[#F5F5F7]">RGB</span>
             <CopyButton value={rgbOut} />
           </div>
           <div className="grid grid-cols-3 gap-2">
             {(['r', 'g', 'b'] as const).map((ch) => (
               <div key={ch}>
-                <label className="mb-1 block text-[10px] uppercase text-[#94A3B8]">{ch}</label>
+                <label className="mb-1 block text-[10px] uppercase text-[#92909F]">{ch}</label>
                 <input type="number" min="0" max="255" value={rgb[ch]} onChange={(e) => onRgbChange(ch, Number(e.target.value))} className="ot-input w-full px-2 font-mono text-xs tabular-nums" />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+        <div className="space-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#F8FAFC]">HSL</span>
+            <span className="text-xs font-semibold text-[#F5F5F7]">HSL</span>
             <CopyButton value={hslOut} />
           </div>
           <div className="grid grid-cols-3 gap-2">
@@ -95,7 +95,7 @@ export default function HexRgbHslConverterTool() {
               ['l', 100],
             ] as const).map(([ch, max]) => (
               <div key={ch}>
-                <label className="mb-1 block text-[10px] uppercase text-[#94A3B8]">{ch}</label>
+                <label className="mb-1 block text-[10px] uppercase text-[#92909F]">{ch}</label>
                 <input type="number" min="0" max={max} value={hsl[ch]} onChange={(e) => onHslChange(ch, Number(e.target.value))} className="ot-input w-full px-2 font-mono text-xs tabular-nums" />
               </div>
             ))}

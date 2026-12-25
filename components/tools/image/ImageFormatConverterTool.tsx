@@ -65,9 +65,9 @@ export default function ImageFormatConverterTool() {
       />
 
       {file && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="conv-fmt" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Target format</label>
+            <label htmlFor="conv-fmt" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Target format</label>
             <select
               id="conv-fmt"
               value={format}
@@ -81,8 +81,8 @@ export default function ImageFormatConverterTool() {
           </div>
           {format !== 'image/png' && (
             <div>
-              <label htmlFor="conv-q" className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
-                Quality: <span className="font-mono text-[#F8FAFC] tabular-nums">{Math.round(quality * 100)}%</span>
+              <label htmlFor="conv-q" className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
+                Quality: <span className="font-mono text-[#F5F5F7] tabular-nums">{Math.round(quality * 100)}%</span>
               </label>
               <input
                 id="conv-q"
@@ -113,7 +113,7 @@ export default function ImageFormatConverterTool() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
           <div className="text-sm tabular-nums">
             <p className="font-semibold text-emerald-300">{t.tool.successReady}</p>
-            <p className="mt-0.5 font-mono text-xs text-[#CBD5E1]">
+            <p className="mt-0.5 font-mono text-xs text-[#E5E7F2]">
               {formatBytes(file.size)} → {formatBytes(result.blob.size)} (.{result.ext})
             </p>
           </div>

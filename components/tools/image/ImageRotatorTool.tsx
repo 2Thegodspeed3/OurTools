@@ -78,28 +78,28 @@ export default function ImageRotatorTool() {
 
       {srcUrl && (
         <>
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
             <button type="button" onClick={() => setAngle((a) => (a - 90 + 360) % 360)} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">
               <RotateCcw className="h-4 w-4" /> <span>-90°</span>
             </button>
             <button type="button" onClick={() => setAngle((a) => (a + 90) % 360)} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">
               <RotateCw className="h-4 w-4" /> <span>+90°</span>
             </button>
-            <button type="button" onClick={() => setFlipH((v) => !v)} aria-pressed={flipH} className={`ot-btn-secondary inline-flex items-center gap-1.5 text-xs ${flipH ? 'border-[#8B5CF6] text-[#F8FAFC]' : ''}`}>
+            <button type="button" onClick={() => setFlipH((v) => !v)} aria-pressed={flipH} className={`ot-btn-secondary inline-flex items-center gap-1.5 text-xs ${flipH ? 'border-[#8B5CF6] text-[#F5F5F7]' : ''}`}>
               <FlipHorizontal2 className="h-4 w-4" /> <span>Flip H</span>
             </button>
-            <button type="button" onClick={() => setFlipV((v) => !v)} aria-pressed={flipV} className={`ot-btn-secondary inline-flex items-center gap-1.5 text-xs ${flipV ? 'border-[#8B5CF6] text-[#F8FAFC]' : ''}`}>
+            <button type="button" onClick={() => setFlipV((v) => !v)} aria-pressed={flipV} className={`ot-btn-secondary inline-flex items-center gap-1.5 text-xs ${flipV ? 'border-[#8B5CF6] text-[#F5F5F7]' : ''}`}>
               <FlipVertical2 className="h-4 w-4" /> <span>Flip V</span>
             </button>
             <div className="flex flex-1 items-center gap-2 min-w-[180px] pl-2">
-              <label htmlFor="rot-angle" className="text-xs text-[#94A3B8] whitespace-nowrap font-mono tabular-nums">
+              <label htmlFor="rot-angle" className="text-xs text-[#92909F] whitespace-nowrap font-mono tabular-nums">
                 {angle}°
               </label>
               <input id="rot-angle" type="range" min="0" max="359" value={angle} onChange={(e) => setAngle(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
             </div>
           </div>
 
-          <div className="flex min-h-[260px] items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B0C10] p-6">
+          <div className="flex min-h-[260px] items-center justify-center overflow-hidden rounded-xl border border-[#262230] bg-[#0B0A10] p-6">
             <img
               src={srcUrl}
               alt="Transformed preview"

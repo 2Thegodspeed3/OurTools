@@ -17,7 +17,7 @@ export const MEDIA_CATEGORIES: CategoryDefinition[] = [
     descriptionEn: 'Create MP3-to-MP4 videos, extract audio, compress, convert, trim, make GIFs, capture frames, rotate, resize, mute, merge, and speed up videos.',
     descriptionKm: 'បង្កើតវីដេអូ MP3 ទៅ MP4 ទាញសំឡេង បង្រួម បំលែង កាត់ បង្កើត GIF ចាប់រូបភាព បង្វិល កែទំហំ បិទសំឡេង និងបញ្ចូលវីដេអូ។',
     icon: 'Film',
-    accent: '#38BDF8',
+    accent: '#E5E7F2',
   },
   {
     id: 'downloader',

@@ -43,23 +43,23 @@ export default function BioGeneratorTool() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div>
-          <label htmlFor="bio-name" className="mb-1 block text-xs text-[#CBD5E1]">Name / Handle</label>
+          <label htmlFor="bio-name" className="mb-1 block text-xs text-[#E5E7F2]">Name / Handle</label>
           <input id="bio-name" value={name} onChange={(e) => setName(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="bio-role" className="mb-1 block text-xs text-[#CBD5E1]">Role</label>
+          <label htmlFor="bio-role" className="mb-1 block text-xs text-[#E5E7F2]">Role</label>
           <input id="bio-role" value={role} onChange={(e) => setRole(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="bio-loc" className="mb-1 block text-xs text-[#CBD5E1]">Location</label>
+          <label htmlFor="bio-loc" className="mb-1 block text-xs text-[#E5E7F2]">Location</label>
           <input id="bio-loc" value={location} onChange={(e) => setLocation(e.target.value)} className="ot-input w-full" />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="bio-focus" className="mb-1 block text-xs text-[#CBD5E1]">Focus / Specialty</label>
+          <label htmlFor="bio-focus" className="mb-1 block text-xs text-[#E5E7F2]">Focus / Specialty</label>
           <input id="bio-focus" value={focus} onChange={(e) => setFocus(e.target.value)} className="ot-input w-full" />
         </div>
         <div>
-          <label htmlFor="bio-cta" className="mb-1 block text-xs text-[#CBD5E1]">Call to action</label>
+          <label htmlFor="bio-cta" className="mb-1 block text-xs text-[#E5E7F2]">Call to action</label>
           <input id="bio-cta" value={cta} onChange={(e) => setCta(e.target.value)} className="ot-input w-full" />
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function BioGeneratorTool() {
             type="button"
             onClick={() => setStyle(s)}
             className={`rounded-lg border px-3.5 py-1.5 text-xs font-medium capitalize ${
-              style === s ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]' : 'border-white/[0.08] bg-[#12131A] text-[#94A3B8]'
+              style === s ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]' : 'border-[#262230] bg-[#0B0A10] text-[#92909F]'
             }`}
           >
             {s}
@@ -81,10 +81,10 @@ export default function BioGeneratorTool() {
 
       <div className="space-y-3">
         {templates.map((tpl, idx) => (
-          <div key={idx} className="flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:flex-row sm:items-start">
+          <div key={idx} className="flex flex-col justify-between gap-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:flex-row sm:items-start">
             <div className="flex-1">
-              <p className="whitespace-pre-line text-sm leading-relaxed text-[#F8FAFC]">{tpl}</p>
-              <p className="mt-2 font-mono text-[11px] text-[#94A3B8] tabular-nums">{tpl.length} characters</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-[#F5F5F7]">{tpl}</p>
+              <p className="mt-2 font-mono text-[11px] text-[#92909F] tabular-nums">{tpl.length} characters</p>
             </div>
             <CopyButton value={tpl} />
           </div>

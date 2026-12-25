@@ -18,7 +18,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     descriptionEn: 'Compress, resize, crop, convert, rotate, pick colors, encode Base64, and create favicons.',
     descriptionKm: 'បង្រួម កែទំហំ កាត់ បំលែងប្រភេទ បង្វិល ចាប់ពណ៌ និងបង្កើត Favicon។',
     icon: 'Images',
-    accent: '#38BDF8',
+    accent: '#E5E7F2',
   },
   {
     id: 'text',
@@ -36,7 +36,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     descriptionEn: 'Format JSON/HTML, minify CSS/JS, encode Base64/URL, generate UUIDs, and test regex.',
     descriptionKm: 'រៀបចំ JSON/HTML បង្រួម CSS/JS បំលែង Base64/URL បង្កើត UUID និងតេស្ត Regex។',
     icon: 'Code2',
-    accent: '#38BDF8',
+    accent: '#E5E7F2',
   },
   {
     id: 'calculators',
@@ -54,7 +54,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     descriptionEn: 'Pick colors, convert HEX/RGB/HSL, build gradients, palettes, and check WCAG contrast.',
     descriptionKm: 'ជ្រើសពណ៌ បំលែង HEX/RGB/HSL បង្កើត Gradient ក្ដារពណ៌ និងពិនិត្យកម្រិតផ្ទុយ WCAG។',
     icon: 'Palette',
-    accent: '#38BDF8',
+    accent: '#E5E7F2',
   },
   {
     id: 'social',
@@ -72,7 +72,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     descriptionEn: 'USD/KHR converter, Khmer Unicode tools, QR codes, passwords, timers, and unit conversion.',
     descriptionKm: 'បំលែង USD/KHR ឧបករណ៍យូនីកូដខ្មែរ QR Code ពាក្យសម្ងាត់ នាឡិកាកំណត់ម៉ោង និងបំលែងខ្នាត។',
     icon: 'Languages',
-    accent: '#38BDF8',
+    accent: '#E5E7F2',
   },
   ...MEDIA_CATEGORIES,
 ];

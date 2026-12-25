@@ -229,8 +229,8 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
       />
 
       {inputUrl && (
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-3 space-y-2">
-          <div className="flex justify-between text-xs text-[#94A3B8]">
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-3 space-y-2">
+          <div className="flex justify-between text-xs text-[#92909F]">
             <span>{locale === 'km' ? 'វីដេអូដើម' : 'Source video'}</span>
             {durationSec > 0 && <span className="font-mono tabular-nums">{formatDuration(durationSec)}</span>}
           </div>
@@ -251,9 +251,9 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
       )}
 
       {file && mode !== 'mute' && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2 lg:grid-cols-3">
           {mode === 'mp4-to-mp3' && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span>MP3 Bitrate</span>
               <select value={bitrate} onChange={(e) => setBitrate(e.target.value)} className="ot-input h-10 w-full text-sm">
                 <option value="128k">128 kbps</option>
@@ -266,14 +266,14 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
 
           {mode === 'compress' && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="flex justify-between">
                   <span>{locale === 'km' ? 'កម្រិតគុណភាព (CRF)' : 'Compression (CRF)'}</span>
-                  <span className="font-mono text-[#38BDF8]">{crf}</span>
+                  <span className="font-mono -[#A78BFA]">{crf}</span>
                 </span>
                 <input type="range" min={18} max={38} value={crf} onChange={(e) => setCrf(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
               </label>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span>{locale === 'km' ? 'ទទឹងអតិបរមា' : 'Max width'}</span>
                 <select value={scaleWidth} onChange={(e) => setScaleWidth(e.target.value)} className="ot-input h-10 w-full text-sm">
                   <option value="orig">Original</option>
@@ -286,7 +286,7 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
           )}
 
           {mode === 'convert' && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span>{locale === 'km' ? 'ទម្រង់ទិន្នផល' : 'Target format'}</span>
               <select value={targetFormat} onChange={(e) => setTargetFormat(e.target.value as 'mp4' | 'webm' | 'mov')} className="ot-input h-10 w-full text-sm">
                 <option value="mp4">MP4 (H.264 / AAC)</option>
@@ -298,11 +298,11 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
 
           {(mode === 'trim' || mode === 'gif') && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span>{locale === 'km' ? 'ចាប់ផ្តើម (mm:ss)' : 'Start time (mm:ss)'}</span>
                 <input type="text" value={startTc} onChange={(e) => setStartTc(e.target.value)} className="ot-input h-10 w-full font-mono text-sm" />
               </label>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span>{locale === 'km' ? 'បញ្ចប់ (mm:ss)' : 'End time (mm:ss)'}</span>
                 <input type="text" value={endTc} onChange={(e) => setEndTc(e.target.value)} className="ot-input h-10 w-full font-mono text-sm" />
               </label>
@@ -311,14 +311,14 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
 
           {mode === 'gif' && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="flex justify-between">
                   <span>FPS</span>
-                  <span className="font-mono text-[#38BDF8]">{gifFps}</span>
+                  <span className="font-mono -[#A78BFA]">{gifFps}</span>
                 </span>
                 <input type="range" min={5} max={24} value={gifFps} onChange={(e) => setGifFps(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
               </label>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span>{locale === 'km' ? 'ទទឹង GIF' : 'GIF width (px)'}</span>
                 <select value={gifWidth} onChange={(e) => setGifWidth(Number(e.target.value))} className="ot-input h-10 w-full text-sm">
                   <option value={320}>320 px</option>
@@ -331,7 +331,7 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
           )}
 
           {mode === 'rotate' && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span>{locale === 'km' ? 'មុំបង្វិល' : 'Rotation'}</span>
               <select value={rotateOp} onChange={(e) => setRotateOp(e.target.value as '90' | '270' | '180' | 'hflip')} className="ot-input h-10 w-full text-sm">
                 <option value="90">90° Clockwise</option>
@@ -343,7 +343,7 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
           )}
 
           {mode === 'resize' && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span>{locale === 'km' ? 'ទទឹងថ្មី' : 'Target width'}</span>
               <select value={scaleWidth} onChange={(e) => setScaleWidth(e.target.value)} className="ot-input h-10 w-full text-sm">
                 <option value="1920">1920 px (1080p)</option>
@@ -357,15 +357,15 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
 
           {mode === 'speed' && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="flex justify-between">
                   <span>{locale === 'km' ? 'ល្បឿនវីដេអូ' : 'Speed'}</span>
-                  <span className="font-mono text-[#38BDF8]">{speed.toFixed(2)}×</span>
+                  <span className="font-mono -[#A78BFA]">{speed.toFixed(2)}×</span>
                 </span>
                 <input type="range" min={0.5} max={4} step={0.25} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
               </label>
-              <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#CBD5E1] cursor-pointer">
-                <input type="checkbox" checked={keepAudio} onChange={(e) => setKeepAudio(e.target.checked)} className="accent-[#38BDF8]" />
+              <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#E5E7F2] cursor-pointer">
+                <input type="checkbox" checked={keepAudio} onChange={(e) => setKeepAudio(e.target.checked)} className="accent-[#8B5CF6]" />
                 <span>{locale === 'km' ? 'រក្សាសំឡេង (Keep audio)' : 'Keep synced audio'}</span>
               </label>
             </>
@@ -399,7 +399,7 @@ export function VideoFfmpegTool({ toolId, mode, buttonLabelEn, buttonLabelKm }: 
       />
 
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-4 space-y-2">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-4 space-y-2">
           <p className="text-xs font-medium text-emerald-300">{locale === 'km' ? 'លទ្ធផល' : 'Output preview'}</p>
           {outputMime.startsWith('audio/') ? (
             <audio controls src={outputUrl} className="w-full" />

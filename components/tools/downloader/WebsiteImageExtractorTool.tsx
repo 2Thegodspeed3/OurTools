@@ -68,9 +68,9 @@ export default function WebsiteImageExtractorTool() {
       {error && <p className="text-sm text-rose-400">{error}</p>}
 
       {pageUrl && (
-        <p className="text-xs text-[#94A3B8]">
-          {locale === 'km' ? 'រកឃើញ' : 'Found'} <span className="font-mono text-[#F8FAFC]">{images.length}</span> {locale === 'km' ? 'រូបភាពពី' : 'images on'}{' '}
-          <span className="truncate text-[#38BDF8]">{pageUrl}</span>
+        <p className="text-xs text-[#92909F]">
+          {locale === 'km' ? 'រកឃើញ' : 'Found'} <span className="font-mono text-[#F5F5F7]">{images.length}</span> {locale === 'km' ? 'រូបភាពពី' : 'images on'}{' '}
+          <span className="truncate -[#A78BFA]">{pageUrl}</span>
         </p>
       )}
 
@@ -79,7 +79,7 @@ export default function WebsiteImageExtractorTool() {
           {images.map((img) => {
             const dlUrl = `/api/media/proxy?kind=image&url=${encodeURIComponent(img.url)}`;
             return (
-              <div key={img.url} className="flex flex-col rounded-xl border border-white/[0.08] bg-[#12131A] p-3 space-y-2">
+              <div key={img.url} className="flex flex-col rounded-xl border border-[#262230] bg-[#0B0A10] p-3 space-y-2">
                 <div className="flex h-36 items-center justify-center overflow-hidden rounded bg-black/40">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -90,14 +90,14 @@ export default function WebsiteImageExtractorTool() {
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#92909F]">
                   <span className="uppercase tracking-wide">{img.source}</span>
                   <div className="flex items-center gap-2">
-                    <a href={dlUrl} className="inline-flex items-center gap-1 font-medium text-[#38BDF8] hover:underline">
+                    <a href={dlUrl} className="inline-flex items-center gap-1 font-medium -[#A78BFA] hover:underline">
                       <Download className="h-3.5 w-3.5" />
                       <span>{locale === 'km' ? 'ទាញយក' : 'Save'}</span>
                     </a>
-                    <a href={img.url} target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] hover:text-white" title="Open">
+                    <a href={img.url} target="_blank" rel="noopener noreferrer" className="text-[#92909F] hover:text-white" title="Open">
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>

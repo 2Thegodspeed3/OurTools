@@ -41,7 +41,7 @@ export function PWAInstallButton({ variant = 'compact', className = '' }: PWAIns
         className={
           variant === 'card'
             ? `ot-btn-primary inline-flex items-center gap-2 ${className}`
-            : `inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 text-xs font-semibold text-[#F8FAFC] whitespace-nowrap transition-colors hover:bg-[#8B5CF6]/25 ${className}`
+            : `inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-3 text-xs font-semibold text-[#F5F5F7] whitespace-nowrap transition-all hover:bg-[#8B5CF6]/25 ${className}`
         }
       >
         <Download className="h-3.5 w-3.5" />
@@ -62,14 +62,14 @@ export function PWAInstallButton({ variant = 'compact', className = '' }: PWAIns
 
       {showGuide && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label={isKm ? 'ដំឡើង Toolio' : 'Install Toolio'}
         >
-          <div className="w-full max-w-sm rounded-2xl border border-white/[0.1] bg-[#191A23] p-5 shadow-2xl">
+          <div className="w-full max-w-sm rounded-2xl border border-[#262230] bg-[#111018]/95 p-5 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="text-base font-semibold text-[#F8FAFC]">
+              <h3 className="text-base font-semibold text-[#F5F5F7]">
                 {isIOS
                   ? isKm
                     ? 'ដំឡើង Toolio លើ iPhone / iPad'
@@ -82,19 +82,19 @@ export function PWAInstallButton({ variant = 'compact', className = '' }: PWAIns
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label="Close"
-                className="rounded-lg p-1 text-[#94A3B8] hover:bg-white/10 hover:text-[#F8FAFC]"
+                className="rounded-lg p-1 text-[#92909F] transition-colors hover:bg-[#171522] hover:text-[#F5F5F7]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {isIOS ? (
-              <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#CBD5E1]">
+              <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#E5E7F2]/90">
                 <li>
                   1.{' '}
                   {isKm ? 'ចុចប៊ូតុង ' : 'Tap the '}
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#F8FAFC]">
-                    <Share className="h-3.5 w-3.5 text-[#38BDF8]" />
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#F5F5F7]">
+                    <Share className="h-3.5 w-3.5 text-[#A78BFA]" />
                     {isKm ? 'Share' : 'Share'}
                   </span>
                   {isKm ? ' នៅលើ Safari។' : ' button in Safari.'}
@@ -107,7 +107,7 @@ export function PWAInstallButton({ variant = 'compact', className = '' }: PWAIns
                 </li>
               </ol>
             ) : (
-              <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#CBD5E1]">
+              <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#E5E7F2]/90">
                 <li>
                   1.{' '}
                   {isKm

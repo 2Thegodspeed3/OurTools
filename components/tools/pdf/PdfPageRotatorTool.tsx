@@ -89,9 +89,9 @@ export default function PdfPageRotatorTool() {
       />
 
       {file && totalPages > 0 && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">Rotation angle</label>
+            <label className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">Rotation angle</label>
             <div className="flex gap-2">
               {([90, 180, 270] as const).map((deg) => (
                 <button
@@ -100,8 +100,8 @@ export default function PdfPageRotatorTool() {
                   onClick={() => setAngle(deg)}
                   className={`flex-1 rounded-lg border py-2 font-mono text-xs font-medium transition-colors ${
                     angle === deg
-                      ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                      : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                      : 'border-[#262230] bg-[#111018] text-[#92909F] hover:text-[#F5F5F7]'
                   }`}
                 >
                   {deg}°
@@ -110,7 +110,7 @@ export default function PdfPageRotatorTool() {
             </div>
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
+            <label className="mb-1.5 block text-xs font-medium text-[#E5E7F2]">
               Pages ({totalPages} total)
             </label>
             <div className="flex gap-2">
@@ -119,8 +119,8 @@ export default function PdfPageRotatorTool() {
                 onClick={() => setMode('all')}
                 className={`rounded-lg border px-3 py-2 text-xs font-medium ${
                   mode === 'all'
-                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                    : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8]'
+                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                    : 'border-[#262230] bg-[#111018] text-[#92909F]'
                 }`}
               >
                 All pages
@@ -130,8 +130,8 @@ export default function PdfPageRotatorTool() {
                 onClick={() => setMode('range')}
                 className={`rounded-lg border px-3 py-2 text-xs font-medium ${
                   mode === 'range'
-                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]'
-                    : 'border-white/[0.08] bg-[#191A23] text-[#94A3B8]'
+                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F5F5F7]'
+                    : 'border-[#262230] bg-[#111018] text-[#92909F]'
                 }`}
               >
                 Selected
@@ -170,7 +170,7 @@ export default function PdfPageRotatorTool() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
           <div className="text-sm tabular-nums">
             <p className="font-semibold text-emerald-300">{t.tool.successReady}</p>
-            <p className="mt-0.5 text-xs text-[#CBD5E1]">{formatBytes(result.size)}</p>
+            <p className="mt-0.5 text-xs text-[#E5E7F2]">{formatBytes(result.size)}</p>
           </div>
           <button
             type="button"

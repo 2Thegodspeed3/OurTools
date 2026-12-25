@@ -85,7 +85,7 @@ export default function JsonValidatorTool() {
           <div className="space-y-1">
             <p className="font-semibold">{result.message}</p>
             {result.valid && (
-              <p className="font-mono text-xs text-[#CBD5E1] tabular-nums">
+              <p className="font-mono text-xs text-[#E5E7F2] tabular-nums">
                 Root: {result.rootType} · Keys: {result.keysCount} · Size: {result.bytes} bytes
               </p>
             )}

@@ -22,21 +22,21 @@ export default function CharacterCounterTool() {
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <p className="text-xs text-[#94A3B8]">With spaces</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#F8FAFC] tabular-nums">{stats.characters}</p>
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <p className="text-xs text-[#92909F]">With spaces</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F5F7] tabular-nums">{stats.characters}</p>
         </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <p className="text-xs text-[#94A3B8]">Without spaces</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#38BDF8] tabular-nums">{stats.charactersNoSpaces}</p>
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <p className="text-xs text-[#92909F]">Without spaces</p>
+          <p className="mt-1 font-mono text-2xl font-semibold -[#A78BFA] tabular-nums">{stats.charactersNoSpaces}</p>
         </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <p className="text-xs text-[#94A3B8]">Words</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#F8FAFC] tabular-nums">{stats.words}</p>
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <p className="text-xs text-[#92909F]">Words</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F5F7] tabular-nums">{stats.words}</p>
         </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <p className="text-xs text-[#94A3B8]">UTF-8 bytes</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#F8FAFC] tabular-nums">
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <p className="text-xs text-[#92909F]">UTF-8 bytes</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F5F7] tabular-nums">
             {new TextEncoder().encode(text).length}
           </p>
         </div>
@@ -51,8 +51,8 @@ export default function CharacterCounterTool() {
         className="ot-input w-full"
       />
 
-      <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-        <p className="text-xs font-medium text-[#CBD5E1]">Platform limits</p>
+      <div className="space-y-2.5 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+        <p className="text-xs font-medium text-[#E5E7F2]">Platform limits</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LIMITS.map((item) => {
             const pct = Math.min(100, (stats.characters / item.limit) * 100);
@@ -60,8 +60,8 @@ export default function CharacterCounterTool() {
             return (
               <div key={item.name} className="space-y-1.5">
                 <div className="flex justify-between text-xs tabular-nums">
-                  <span className="text-[#94A3B8]">{item.name}</span>
-                  <span className={over ? 'font-mono text-rose-400' : 'font-mono text-[#CBD5E1]'}>
+                  <span className="text-[#92909F]">{item.name}</span>
+                  <span className={over ? 'font-mono text-rose-400' : 'font-mono text-[#E5E7F2]'}>
                     {stats.characters} / {item.limit}
                   </span>
                 </div>

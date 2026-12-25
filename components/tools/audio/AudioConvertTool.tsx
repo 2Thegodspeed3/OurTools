@@ -251,8 +251,8 @@ export function AudioConvertTool({
       />
 
       {inputUrl && (
-        <div className="rounded-xl border border-white/[0.08] bg-[#12131A] p-4 space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="rounded-xl border border-[#262230] bg-[#0B0A10] p-4 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#92909F]">
             <span>{locale === 'km' ? 'សំឡេងដើម' : 'Original preview'}</span>
             {durationSec > 0 && <span className="font-mono tabular-nums">{formatDuration(durationSec)}</span>}
           </div>
@@ -272,9 +272,9 @@ export function AudioConvertTool({
       )}
 
       {file && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2 lg:grid-cols-3">
           {showBitrate && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span className="block font-medium">{locale === 'km' ? 'កម្រិត Bitrate' : 'MP3 Bitrate'}</span>
               <select value={bitrate} onChange={(e) => setBitrate(e.target.value)} className="ot-input h-10 w-full text-sm">
                 <option value="64k">64 kbps (Small voice)</option>
@@ -288,7 +288,7 @@ export function AudioConvertTool({
           )}
 
           {(mode === 'mp3-to-wav' || showBitrate) && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span className="block font-medium">{locale === 'km' ? 'អត្រា Sample Rate' : 'Sample Rate'}</span>
               <select value={sampleRate} onChange={(e) => setSampleRate(e.target.value)} className="ot-input h-10 w-full text-sm">
                 <option value="22050">22.05 kHz</option>
@@ -299,7 +299,7 @@ export function AudioConvertTool({
           )}
 
           {mode === 'compress' && (
-            <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#CBD5E1] cursor-pointer">
+            <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#E5E7F2] cursor-pointer">
               <input type="checkbox" checked={mono} onChange={(e) => setMono(e.target.checked)} className="accent-[#8B5CF6]" />
               <span>{locale === 'km' ? 'ប្តូរទៅ Mono (តូចជាងមុន)' : 'Convert to Mono (smaller size)'}</span>
             </label>
@@ -307,11 +307,11 @@ export function AudioConvertTool({
 
           {mode === 'trim' && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="block font-medium">{locale === 'km' ? 'ចាប់ផ្តើម (mm:ss)' : 'Start time (mm:ss)'}</span>
                 <input type="text" value={startTc} onChange={(e) => setStartTc(e.target.value)} className="ot-input h-10 w-full font-mono text-sm" />
               </label>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="block font-medium">{locale === 'km' ? 'បញ្ចប់ (mm:ss)' : 'End time (mm:ss)'}</span>
                 <input type="text" value={endTc} onChange={(e) => setEndTc(e.target.value)} className="ot-input h-10 w-full font-mono text-sm" />
               </label>
@@ -320,25 +320,25 @@ export function AudioConvertTool({
 
           {mode === 'volume' && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="flex justify-between font-medium">
                   <span>{locale === 'km' ? 'កម្រិតសំឡេង' : 'Volume level'}</span>
-                  <span className="font-mono text-[#38BDF8]">{volumePct}%</span>
+                  <span className="font-mono -[#A78BFA]">{volumePct}%</span>
                 </span>
                 <input type="range" min={25} max={300} step={5} value={volumePct} onChange={(e) => setVolumePct(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
               </label>
-              <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#CBD5E1] cursor-pointer">
-                <input type="checkbox" checked={limiter} onChange={(e) => setLimiter(e.target.checked)} className="accent-[#38BDF8]" />
+              <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#E5E7F2] cursor-pointer">
+                <input type="checkbox" checked={limiter} onChange={(e) => setLimiter(e.target.checked)} className="accent-[#8B5CF6]" />
                 <span>{locale === 'km' ? 'បើក Peak Limiter (ការពារបែកសំឡេង)' : 'Enable peak limiter (prevent clipping)'}</span>
               </label>
             </>
           )}
 
           {mode === 'speed' && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span className="flex justify-between font-medium">
                 <span>{locale === 'km' ? 'ល្បឿនចាក់' : 'Playback speed'}</span>
-                <span className="font-mono text-[#38BDF8]">{speed.toFixed(2)}×</span>
+                <span className="font-mono -[#A78BFA]">{speed.toFixed(2)}×</span>
               </span>
               <input type="range" min={0.5} max={2.0} step={0.05} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
             </label>
@@ -346,25 +346,25 @@ export function AudioConvertTool({
 
           {mode === 'fade' && (
             <>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="flex justify-between font-medium">
                   <span>{locale === 'km' ? 'Fade In (វិនាទី)' : 'Fade in (seconds)'}</span>
-                  <span className="font-mono text-[#38BDF8]">{fadeIn}s</span>
+                  <span className="font-mono -[#A78BFA]">{fadeIn}s</span>
                 </span>
                 <input type="range" min={0} max={10} step={0.5} value={fadeIn} onChange={(e) => setFadeIn(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
               </label>
-              <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+              <label className="space-y-1.5 text-xs text-[#E5E7F2]">
                 <span className="flex justify-between font-medium">
                   <span>{locale === 'km' ? 'Fade Out (វិនាទី)' : 'Fade out (seconds)'}</span>
-                  <span className="font-mono text-[#38BDF8]">{fadeOut}s</span>
+                  <span className="font-mono -[#A78BFA]">{fadeOut}s</span>
                 </span>
-                <input type="range" min={0} max={10} step={0.5} value={fadeOut} onChange={(e) => setFadeOut(Number(e.target.value))} className="w-full accent-[#38BDF8]" />
+                <input type="range" min={0} max={10} step={0.5} value={fadeOut} onChange={(e) => setFadeOut(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
               </label>
             </>
           )}
 
           {showOutFormat && (
-            <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+            <label className="space-y-1.5 text-xs text-[#E5E7F2]">
               <span className="block font-medium">{locale === 'km' ? 'ទម្រង់ទិន្នផល' : 'Output format'}</span>
               <select value={outFormat} onChange={(e) => setOutFormat(e.target.value as 'mp3' | 'wav')} className="ot-input h-10 w-full text-sm">
                 <option value="mp3">MP3 (192 kbps)</option>
@@ -406,7 +406,7 @@ export function AudioConvertTool({
       />
 
       {outputUrl && (
-        <div className="rounded-xl border border-emerald-500/20 bg-[#12131A] p-4 space-y-2">
+        <div className="rounded-xl border border-emerald-500/20 bg-[#0B0A10] p-4 space-y-2">
           <p className="text-xs font-medium text-emerald-300">{locale === 'km' ? 'លទ្ធផលសំឡេងថ្មី' : 'Processed audio preview'}</p>
           <audio controls src={outputUrl} className="w-full" />
         </div>

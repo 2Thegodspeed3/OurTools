@@ -12,7 +12,7 @@ export default function SvgToPngTool() {
   const [svgMarkup, setSvgMarkup] = useState('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><rect width="200" height="200" rx="40" fill="#8B5CF6"/><circle cx="100" cy="100" r="52" fill="#38BDF8"/></svg>');
   const [scale, setScale] = useState(2);
   const [transparent, setTransparent] = useState(true);
-  const [bgColor, setBgColor] = useState('#101116');
+  const [bgColor, setBgColor] = useState('#050507');
   const [outputUrl, setOutputUrl] = useState<string | null>(null);
   const [outputBlob, setOutputBlob] = useState<Blob | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -85,13 +85,13 @@ export default function SvgToPngTool() {
         onRemoveFile={() => setFiles([])}
       />
 
-      <label className="block space-y-1.5 text-xs text-[#CBD5E1]">
+      <label className="block space-y-1.5 text-xs text-[#E5E7F2]">
         <span>{locale === 'km' ? 'ឬបិទភ្ជាប់កូដ SVG' : 'Or paste SVG markup'}</span>
         <textarea value={svgMarkup} onChange={(e) => setSvgMarkup(e.target.value)} rows={5} className="ot-input w-full font-mono text-xs" />
       </label>
 
-      <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-3">
-        <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+      <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-3">
+        <label className="space-y-1.5 text-xs text-[#E5E7F2]">
           <span>{locale === 'km' ? 'មាត្រដ្ឋាន (Scale)' : 'Export scale'}</span>
           <select value={scale} onChange={(e) => setScale(Number(e.target.value))} className="ot-input h-10 w-full text-sm">
             <option value={1}>1×</option>
@@ -100,12 +100,12 @@ export default function SvgToPngTool() {
             <option value={4}>4×</option>
           </select>
         </label>
-        <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#CBD5E1] cursor-pointer">
+        <label className="flex items-center gap-2 self-end pb-2 text-xs text-[#E5E7F2] cursor-pointer">
           <input type="checkbox" checked={transparent} onChange={(e) => setTransparent(e.target.checked)} className="accent-[#8B5CF6]" />
           <span>{locale === 'km' ? 'ផ្ទៃខាងក្រោយថ្លា' : 'Transparent background'}</span>
         </label>
         {!transparent && (
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span>{locale === 'km' ? 'ពណ៌ផ្ទៃ' : 'Background'}</span>
             <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-10 w-full cursor-pointer rounded border border-white/10 bg-transparent" />
           </label>

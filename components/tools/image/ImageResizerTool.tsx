@@ -103,10 +103,10 @@ export default function ImageResizerTool() {
       />
 
       {srcUrl && (
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+        <div className="space-y-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#92909F]">
             <span className="font-mono tabular-nums">Original: {origW} × {origH} px</span>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-[#CBD5E1]">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[#E5E7F2]">
               <input
                 type="checkbox"
                 checked={lockRatio}
@@ -118,19 +118,19 @@ export default function ImageResizerTool() {
           </div>
           <div className="grid gap-4 sm:grid-cols-4">
             <div>
-              <label htmlFor="resize-w" className="mb-1 block text-xs text-[#CBD5E1]">Width (px)</label>
+              <label htmlFor="resize-w" className="mb-1 block text-xs text-[#E5E7F2]">Width (px)</label>
               <input id="resize-w" type="number" min="1" max="8000" value={width} onChange={(e) => updateWidth(Number(e.target.value))} className="ot-input w-full font-mono tabular-nums" />
             </div>
             <div>
-              <label htmlFor="resize-h" className="mb-1 block text-xs text-[#CBD5E1]">Height (px)</label>
+              <label htmlFor="resize-h" className="mb-1 block text-xs text-[#E5E7F2]">Height (px)</label>
               <input id="resize-h" type="number" min="1" max="8000" value={height} onChange={(e) => updateHeight(Number(e.target.value))} className="ot-input w-full font-mono tabular-nums" />
             </div>
             <div>
-              <label htmlFor="resize-pct" className="mb-1 block text-xs text-[#CBD5E1]">Scale (%)</label>
+              <label htmlFor="resize-pct" className="mb-1 block text-xs text-[#E5E7F2]">Scale (%)</label>
               <input id="resize-pct" type="number" min="5" max="400" value={percent} onChange={(e) => updatePercent(Number(e.target.value))} className="ot-input w-full font-mono tabular-nums" />
             </div>
             <div>
-              <label htmlFor="resize-fmt" className="mb-1 block text-xs text-[#CBD5E1]">Format</label>
+              <label htmlFor="resize-fmt" className="mb-1 block text-xs text-[#E5E7F2]">Format</label>
               <select id="resize-fmt" value={format} onChange={(e) => setFormat(e.target.value as 'image/png' | 'image/jpeg' | 'image/webp')} className="ot-input w-full">
                 <option value="image/png">PNG</option>
                 <option value="image/jpeg">JPEG</option>
@@ -166,7 +166,7 @@ export default function ImageResizerTool() {
               <span>{t.tool.download}</span>
             </button>
           </div>
-          <div className="overflow-hidden rounded-lg bg-[#0B0C10]">
+          <div className="overflow-hidden rounded-lg bg-[#0B0A10]">
             <img src={outputUrl} alt="Resized preview" className="mx-auto max-h-80 object-contain" />
           </div>
         </div>

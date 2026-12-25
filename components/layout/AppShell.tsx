@@ -19,7 +19,7 @@ function InnerShell({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>
-      <div className="flex min-h-screen flex-col bg-[#101116] text-[#F8FAFC]">
+      <div className="flex min-h-screen flex-col bg-[#050507] text-[#F5F5F7]">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

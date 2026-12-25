@@ -29,7 +29,7 @@ export default function RomanizedKhmerCleanerTool() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-x-6 gap-y-3 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 text-xs text-[#CBD5E1]">
+      <div className="flex flex-wrap gap-x-6 gap-y-3 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 text-xs text-[#E5E7F2]">
         <label className="inline-flex cursor-pointer items-center gap-2">
           <input type="checkbox" checked={collapseSpaces} onChange={(e) => setCollapseSpaces(e.target.checked)} className="h-4 w-4 accent-[#8B5CF6]" />
           <span>Collapse extra spaces</span>
@@ -54,12 +54,12 @@ export default function RomanizedKhmerCleanerTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label htmlFor="rk-in" className="mb-1.5 block text-xs text-[#CBD5E1]">{t.tool.input}</label>
+          <label htmlFor="rk-in" className="mb-1.5 block text-xs text-[#E5E7F2]">{t.tool.input}</label>
           <textarea id="rk-in" value={input} onChange={(e) => setInput(e.target.value)} rows={8} className="ot-input w-full" />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="rk-out" className="text-xs text-[#CBD5E1]">{t.tool.output}</label>
+            <label htmlFor="rk-out" className="text-xs text-[#E5E7F2]">{t.tool.output}</label>
             <div className="flex gap-2">
               <CopyButton value={output} disabled={!output} />
               <button type="button" onClick={() => setInput('')} className="ot-btn-secondary inline-flex items-center gap-1.5 text-xs">
@@ -71,7 +71,7 @@ export default function RomanizedKhmerCleanerTool() {
         </div>
       </div>
 
-      <p className="text-xs text-[#94A3B8]">
+      <p className="text-xs text-[#92909F]">
         Cleans spacing, smart quotes, zero-width characters, and punctuation strictly without inventing translations or changing your Romanized Khmer spelling.
       </p>
     </div>

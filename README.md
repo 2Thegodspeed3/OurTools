@@ -13,9 +13,9 @@
     <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
     <img src="https://img.shields.io/badge/Tools-102-8B5CF6?style=flat-square" alt="102 Tools" />
-    <img src="https://img.shields.io/badge/Languages-English_%26_Khmer-38BDF8?style=flat-square" alt="English and Khmer" />
+    <img src="https://img.shields.io/badge/Languages-English_%26_Khmer-A78BFA?style=flat-square" alt="English and Khmer" />
     <img src="https://img.shields.io/badge/PWA-Ready-10B981?style=flat-square" alt="PWA Ready" />
-    <img src="https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square" alt="MIT License" />
+    <img src="https://img.shields.io/badge/License-MIT-6F6C7D?style=flat-square" alt="MIT License" />
   </p>
 
   <p>
@@ -36,7 +36,7 @@
 - **102 Tools in 11 Categories** — From PDF merging and FFmpeg media conversion to developer formatters, calculators, social utilities, and Cambodia-specific tools.
 - **Full Bilingual Support (EN / KM)** — Built-in English and Khmer interface with **Noto Sans Khmer** typography and localized labels across the app.
 - **Installable PWA** — Includes Web App Manifest (`app/manifest.ts`), service worker (`public/sw.js`), standard and maskable icons, Apple touch icon, and an in-app install button.
-- **Fast & Responsive UI** — Heavy tool components are dynamically loaded on demand, styled on a crisp dark workspace (`#101116` / `#191A23` / `#8B5CF6` / `#38BDF8`) that works cleanly from `360px` phones to widescreen desktops.
+- **Fast & Responsive UI** — Heavy tool components are dynamically loaded on demand, styled on a midnight dark workspace (`#050507` / `#111018` / `#8B5CF6` / `#E5E7F2`) that works cleanly from `360px` phones to widescreen desktops.
 - **Local Workspace Features** — Favorites, recent tools history, settings, in-app changelog (`/changelog`), and global quick search.
 
 ---

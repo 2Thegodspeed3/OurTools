@@ -131,15 +131,15 @@ export default function ImagesToVideoTool() {
         }}
       />
       {files.length > 0 && (
-        <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4 sm:grid-cols-2">
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+        <div className="grid gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4 sm:grid-cols-2">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span className="flex justify-between">
               <span>{locale === 'km' ? 'រយៈពេលក្នុង ១ រូប' : 'Seconds per slide'}</span>
-              <span className="font-mono text-[#38BDF8]">{secondsPerSlide}s</span>
+              <span className="font-mono -[#A78BFA]">{secondsPerSlide}s</span>
             </span>
             <input type="range" min={1} max={10} step={0.5} value={secondsPerSlide} onChange={(e) => setSecondsPerSlide(Number(e.target.value))} className="w-full accent-[#8B5CF6]" />
           </label>
-          <label className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <label className="space-y-1.5 text-xs text-[#E5E7F2]">
             <span>{locale === 'km' ? 'ទំហំវីដេអូ' : 'Resolution'}</span>
             <select value={resolution} onChange={(e) => setResolution(e.target.value as '1280x720' | '1080x1080' | '720x1280')} className="ot-input h-10 w-full text-sm">
               <option value="1280x720">1280 × 720 (Landscape)</option>

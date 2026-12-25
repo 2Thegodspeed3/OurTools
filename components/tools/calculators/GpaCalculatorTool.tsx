@@ -52,9 +52,9 @@ export default function GpaCalculatorTool() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#12131A] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#262230] bg-[#0B0A10] p-4">
         <div className="flex items-center gap-3">
-          <label htmlFor="gpa-scale" className="text-xs font-medium text-[#CBD5E1]">Grading scale</label>
+          <label htmlFor="gpa-scale" className="text-xs font-medium text-[#E5E7F2]">Grading scale</label>
           <select
             id="gpa-scale"
             value={scale}
@@ -75,14 +75,14 @@ export default function GpaCalculatorTool() {
         </div>
 
         <div className="text-right tabular-nums">
-          <p className="text-[11px] text-[#94A3B8]">Cumulative GPA ({summary.totalCredits} credits)</p>
-          <p className="font-mono text-3xl font-bold text-[#38BDF8]">{summary.gpa.toFixed(2)}</p>
+          <p className="text-[11px] text-[#92909F]">Cumulative GPA ({summary.totalCredits} credits)</p>
+          <p className="font-mono text-3xl font-bold -[#A78BFA]">{summary.gpa.toFixed(2)}</p>
         </div>
       </div>
 
       <div className="space-y-2.5">
         {courses.map((course) => (
-          <div key={course.id} className="grid grid-cols-1 gap-2.5 rounded-lg border border-white/[0.08] bg-[#12131A] p-3 sm:grid-cols-12 sm:items-center">
+          <div key={course.id} className="grid grid-cols-1 gap-2.5 rounded-lg border border-[#262230] bg-[#0B0A10] p-3 sm:grid-cols-12 sm:items-center">
             <input
               type="text"
               value={course.name}
@@ -117,7 +117,7 @@ export default function GpaCalculatorTool() {
               type="button"
               onClick={() => setCourses((prev) => prev.filter((c) => c.id !== course.id))}
               aria-label={`Remove ${course.name || 'course'}`}
-              className="flex h-9 items-center justify-center rounded-lg text-[#94A3B8] hover:bg-white/5 hover:text-rose-400 sm:col-span-1"
+              className="flex h-9 items-center justify-center rounded-lg text-[#92909F] hover:bg-[#171522] hover:text-rose-400 sm:col-span-1"
             >
               <Trash2 className="h-4 w-4" />
             </button>
