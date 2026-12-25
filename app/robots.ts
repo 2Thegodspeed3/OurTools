@@ -1,25 +1,17 @@
 import type { MetadataRoute } from 'next';
-
-function getBaseUrl(): string {
-  if (process.env.APP_URL && process.env.APP_URL.startsWith('http')) {
-    return process.env.APP_URL.replace(/\/$/, '');
-  }
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return 'http://localhost:3000';
-}
+import { NON_INDEXABLE_ROUTES, getSiteUrl } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = getBaseUrl();
+  const baseUrl = getSiteUrl();
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: ['/', '/_next/static/', '/assets/'],
+        disallow: ['/api/', ...NON_INDEXABLE_ROUTES],
+      },
+    ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronRight, Globe, Heart, HelpCircle, ListOrdered, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Globe, Heart, HelpCircle, ListOrdered, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import {
   CATEGORY_BY_ID,
@@ -11,6 +11,7 @@ import {
   getToolDescription,
   getToolName,
 } from '@/lib/tools-registry';
+import { buildToolSeoGuide } from '@/lib/seo';
 import { useApp } from '@/components/providers/AppProvider';
 import { ToolIcon } from './ToolIcon';
 import { ToolCard } from './ToolCard';
@@ -26,7 +27,10 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
   const fav = isFavorite(tool.id);
   const category = CATEGORY_BY_ID[tool.category];
   const related = getRelatedTools(tool);
-  const instructions = locale === 'km' ? tool.instructionsKm ?? tool.instructionsEn : tool.instructionsEn;
+  const seoGuide = buildToolSeoGuide(tool);
+  const instructions = locale === 'km' ? seoGuide.stepsKm : seoGuide.stepsEn;
+  const overview = locale === 'km' ? seoGuide.overviewKm : seoGuide.overviewEn;
+  const highlights = locale === 'km' ? seoGuide.highlightsKm : seoGuide.highlightsEn;
   const faqs = locale === 'km' ? tool.faqsKm ?? tool.faqsEn : tool.faqsEn;
   const privacyNotice =
     locale === 'km'
@@ -107,44 +111,64 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
           <div className="ot-card min-w-0 overflow-hidden p-4 sm:p-7">{children}</div>
         </ErrorBoundary>
 
-        {(instructions?.length || faqs?.length) && (
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {instructions && instructions.length > 0 && (
-              <section className="ot-card min-w-0 p-5 sm:p-6">
-                <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F5F5F7]">
-                  <ListOrdered className="h-4 w-4 shrink-0 text-[#8B5CF6]" />
-                  <span>{locale === 'km' ? 'របៀបប្រើប្រាស់' : 'How to use'}</span>
-                </h2>
-                <ol className="list-inside list-decimal space-y-2 break-words text-sm leading-relaxed text-[#E5E7F2]/85">
-                  {instructions.map((step, idx) => (
-                    <li key={idx}>{step}</li>
-                  ))}
-                </ol>
-              </section>
-            )}
-            {faqs && faqs.length > 0 && (
-              <section className="ot-card min-w-0 p-5 sm:p-6">
-                <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F5F5F7]">
-                  <HelpCircle className="h-4 w-4 shrink-0 text-[#A78BFA]" />
-                  <span>{locale === 'km' ? 'សំណួរញឹកញាប់ (FAQ)' : 'Frequently asked questions'}</span>
-                </h2>
-                <div className="space-y-2.5">
-                  {faqs.map((faq, idx) => (
-                    <details
-                      key={idx}
-                      className="group rounded-lg border border-[#262230] bg-[#0B0A10] px-3.5 py-2.5 transition-colors hover:border-[#373147]"
-                    >
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-[#F5F5F7]">
-                        <span className="min-w-0 break-words">{faq.q}</span>
-                        <ChevronRight className="h-4 w-4 shrink-0 text-[#92909F] transition-transform group-open:rotate-90 group-open:text-[#A78BFA]" />
-                      </summary>
-                      <p className="mt-2 text-xs leading-relaxed text-[#92909F]">{faq.a}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <section className="ot-card min-w-0 p-5 sm:p-6">
+            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F5F5F7]">
+              <ListOrdered className="h-4 w-4 shrink-0 text-[#8B5CF6]" />
+              <span>{locale === 'km' ? 'របៀបប្រើប្រាស់' : 'How to use'}</span>
+            </h2>
+            <ol className="list-inside list-decimal space-y-2 break-words text-sm leading-relaxed text-[#E5E7F2]/85">
+              {instructions.map((step, idx) => (
+                <li key={idx}>{step}</li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="ot-card min-w-0 p-5 sm:p-6">
+            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F5F5F7]">
+              <Sparkles className="h-4 w-4 shrink-0 text-[#A78BFA]" />
+              <span>
+                {locale === 'km'
+                  ? `អំពី ${getToolName(tool, locale)}`
+                  : `About ${tool.nameEn}`}
+              </span>
+            </h2>
+            <p className="break-words text-sm leading-relaxed text-[#92909F]">{overview}</p>
+            <ul className="mt-4 space-y-1.5">
+              {highlights.map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2 text-xs leading-relaxed text-[#E5E7F2]/85"
+                >
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A78BFA]" />
+                  <span className="min-w-0 break-words">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        {faqs && faqs.length > 0 && (
+          <section className="ot-card mt-6 min-w-0 p-5 sm:p-6">
+            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-[#F5F5F7]">
+              <HelpCircle className="h-4 w-4 shrink-0 text-[#A78BFA]" />
+              <span>{locale === 'km' ? 'សំណួរញឹកញាប់ (FAQ)' : 'Frequently asked questions'}</span>
+            </h2>
+            <div className="space-y-2.5">
+              {faqs.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group rounded-lg border border-[#262230] bg-[#0B0A10] px-3.5 py-2.5 transition-colors hover:border-[#373147]"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-[#F5F5F7]">
+                    <span className="min-w-0 break-words">{faq.q}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#92909F] transition-transform group-open:rotate-90 group-open:text-[#A78BFA]" />
+                  </summary>
+                  <p className="mt-2 text-xs leading-relaxed text-[#92909F]">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         )}
 
         {related.length > 0 && (

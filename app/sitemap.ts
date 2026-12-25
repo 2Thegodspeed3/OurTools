@@ -1,46 +1,42 @@
 import type { MetadataRoute } from 'next';
 import { TOOLS } from '@/lib/tools-registry';
+import {
+  INDEXABLE_STATIC_ROUTES,
+  LATEST_RELEASE_DATE,
+  absoluteUrl,
+} from '@/lib/seo';
 
-function getBaseUrl(): string {
-  if (process.env.APP_URL && process.env.APP_URL.startsWith('http')) {
-    return process.env.APP_URL.replace(/\/$/, '');
-  }
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return 'http://localhost:3000';
-}
+const MAX_SITEMAP_URLS = 50000;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = getBaseUrl();
-  const staticRoutes = [
-    '',
-    '/tools',
-    '/categories',
-    '/favorites',
-    '/recent',
-    '/about',
-    '/changelog',
-    '/privacy',
-    '/settings',
-  ];
+  const seen = new Set<string>();
+  const entries: MetadataRoute.Sitemap = [];
 
-  const now = new Date();
-  return [
-    ...staticRoutes.map((route) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: route === '' ? 1 : 0.8,
-    })),
-    ...TOOLS.map((tool) => ({
-      url: `${baseUrl}/tools/${tool.slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
+  for (const route of INDEXABLE_STATIC_ROUTES) {
+    const url = absoluteUrl(route.path || '/');
+    if (seen.has(url)) continue;
+    seen.add(url);
+    entries.push({
+      url,
+      lastModified: LATEST_RELEASE_DATE,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    });
+  }
+
+  for (const tool of TOOLS) {
+    if (!tool.slug) continue;
+    const url = absoluteUrl(`/tools/${tool.slug}`);
+    if (seen.has(url)) continue;
+    seen.add(url);
+    entries.push({
+      url,
+      lastModified: LATEST_RELEASE_DATE,
+      changeFrequency: 'monthly',
       priority: tool.popular ? 0.9 : 0.7,
-    })),
-  ];
+    });
+    if (entries.length >= MAX_SITEMAP_URLS) break;
+  }
+
+  return entries;
 }

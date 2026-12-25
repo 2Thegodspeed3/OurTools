@@ -3,6 +3,16 @@ import { JetBrains_Mono, Noto_Sans_Khmer, Plus_Jakarta_Sans } from 'next/font/go
 import './globals.css';
 import { AppShell } from '@/components/layout/AppShell';
 import { Analytics } from '@vercel/analytics/next';
+import { JsonLd } from '@/components/common/JsonLd';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_TAGLINE,
+  absoluteUrl,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  getSiteUrl,
+} from '@/lib/seo';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -25,6 +35,10 @@ const khmer = Noto_Sans_Khmer({
   display: 'swap',
 });
 
+const DEFAULT_TITLE = 'Toolio — Everything you need. One place.';
+const DEFAULT_DESCRIPTION =
+  'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.';
+
 export const viewport: Viewport = {
   themeColor: '#050507',
   width: 'device-width',
@@ -32,13 +46,51 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Toolio — Everything you need. One place.',
-  description:
-    'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: DEFAULT_TITLE,
+    template: '%s',
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: 'utilities',
+  referrer: 'origin-when-cross-origin',
+  keywords: [
+    'online tools',
+    'free web tools',
+    'PDF tools',
+    'image tools',
+    'audio converter',
+    'video converter',
+    'developer tools',
+    'Khmer tools',
+    'Cambodia utilities',
+    'browser tools',
+    'Toolio',
+  ],
+  authors: [{ name: SITE_NAME, url: getSiteUrl() }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Toolio',
+    title: SITE_NAME,
   },
   icons: {
     icon: [
@@ -49,18 +101,27 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Toolio — Everything you need. One place.',
-    description:
-      'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: getSiteUrl(),
+    siteName: SITE_NAME,
     type: 'website',
-    images: ['/assets/aistudio/B22894B6-DEFC-4DF3-946C-844057270A49_efa3d9e5.png'],
+    locale: 'en_US',
+    alternateLocale: ['km_KH'],
+    images: [
+      {
+        url: absoluteUrl(DEFAULT_OG_IMAGE),
+        width: 1280,
+        height: 640,
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Toolio — Everything you need. One place.',
-    description:
-      'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
-    images: ['/assets/aistudio/B22894B6-DEFC-4DF3-946C-844057270A49_efa3d9e5.png'],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },
 };
 
@@ -73,6 +134,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
+        <JsonLd data={buildOrganizationJsonLd()} />
+        <JsonLd data={buildWebSiteJsonLd()} />
         <AppShell>{children}</AppShell>
         <Analytics />
       </body>
