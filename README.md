@@ -15,7 +15,7 @@
   <p>Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible. Inspired by <em>Ojas</em> (ओजस्) — vitality, strength, and clarity.</p>
 
   <p>
-    <a href="https://toolioproject.vercel.app"><strong>Live Website →</strong></a>
+    <a href="https://osjatool.vercel.app"><strong>Live Website →</strong></a>
   </p>
 
   <p>
@@ -46,7 +46,7 @@
 
 **OSJA** is a fast, privacy-first digital utility platform built with Next.js 15 and React 19. Designed to replace cluttered, ad-heavy websites with a single calm workspace, OSJA brings **102 genuinely functional tools across 11 categories** together in **English and Khmer** with zero mandatory accounts or subscriptions.
 
-- **Website**: [https://toolioproject.vercel.app](https://toolioproject.vercel.app)
+- **Website**: [https://osjatool.vercel.app](https://osjatool.vercel.app)
 
 ---
 
@@ -156,7 +156,7 @@ OSJA is ready for zero-config deployment on **Vercel** or any Node.js hosting pl
 1. Push your branch to GitHub.
 2. Connect the repository in **Vercel** (build command: `npm run build`, output: Next.js default).
 3. Configure any optional environment variables in your Vercel project settings.
-4. Set `NEXT_PUBLIC_SITE_URL` only if overriding the default canonical origin (`https://toolioproject.vercel.app`).
+4. Set `NEXT_PUBLIC_SITE_URL` only if overriding the default canonical origin (`https://osjatool.vercel.app`).
 
 ---
 

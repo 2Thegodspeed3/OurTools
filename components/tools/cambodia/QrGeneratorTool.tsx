@@ -7,7 +7,7 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function QrGeneratorTool() {
   const { toast } = useApp();
-  const [content, setContent] = useState('https://toolioproject.vercel.app');
+  const [content, setContent] = useState('https://osjatool.vercel.app');
   const [size, setSize] = useState(512);
   const [darkColor, setDarkColor] = useState('#050507');
   const [lightColor, setLightColor] = useState('#FFFFFF');

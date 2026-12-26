@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ToolCategoryId, ToolDefinition } from '@/types/tool';
 import { CATEGORY_BY_ID, TOOLS } from '@/lib/tools-registry';
 
-export const SITE_URL = 'https://toolioproject.vercel.app';
+export const SITE_URL = 'https://osjatool.vercel.app';
 export const SITE_NAME = 'OSJA';
 export const SITE_TAGLINE = 'Everything you need. One place.';
 export const DEFAULT_OG_IMAGE = '/assets/github-banner.png';
@@ -372,7 +372,7 @@ export function createPageMetadata({
           url: absoluteUrl(DEFAULT_OG_IMAGE),
           width: 1280,
           height: 640,
-          alt: `${title} — ${SITE_TAGLINE}`,
+          alt: title.includes(SITE_TAGLINE) ? title : `${title} — ${SITE_TAGLINE}`,
         },
       ],
     },

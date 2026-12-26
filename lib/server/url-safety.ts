@@ -52,7 +52,7 @@ export async function safeFetchPublic(
         redirect: 'manual',
         signal: controller.signal,
         headers: {
-          'User-Agent': 'OSJAMediaHelper/1.0 (+https://toolioproject.vercel.app)',
+          'User-Agent': 'OSJAMediaHelper/1.0 (+https://osjatool.vercel.app)',
           ...rest.headers,
         },
       });
