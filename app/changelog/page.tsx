@@ -4,11 +4,11 @@ import { JsonLd } from '@/components/common/JsonLd';
 import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Changelog — Updates & Release Notes | Toolio',
+  title: 'Changelog — Updates & Release Notes | OSJA',
   description:
-    'Release history, new tool additions, performance improvements, and bug fixes for the Toolio free online tools platform.',
+    'Release history, new tool additions, performance improvements, and bug fixes for the OSJA free online tools platform.',
   path: '/changelog',
-  keywords: ['Toolio changelog', 'Toolio release notes', 'Toolio updates'],
+  keywords: ['OSJA changelog', 'OSJA release notes', 'OSJA updates'],
 });
 
 export default function ChangelogPage() {

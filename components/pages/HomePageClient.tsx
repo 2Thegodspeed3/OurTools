@@ -49,14 +49,10 @@ export function HomePageClient() {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto max-w-3xl text-center"
           >
-            {/* Circular metallic T emblem centerpiece */}
+            {/* OSJA geometric emblem centerpiece */}
             <div className="mb-7 flex justify-center">
-              <div className="relative flex items-center justify-center rounded-full p-2.5 ring-1 ring-[#E5E7F2]/10">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.28)_0%,rgba(139,92,246,0.06)_48%,transparent_72%)]"
-                />
-                <BrandLogo size={88} glow priority />
+              <div className="relative flex items-center justify-center rounded-[28px] p-2 ring-1 ring-[#E5E7F2]/10 bg-[#0A0A0E]/80">
+                <BrandLogo size={84} glow priority />
               </div>
             </div>
 

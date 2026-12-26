@@ -25,7 +25,7 @@ export async function generateMetadata({
   const tool = TOOL_BY_SLUG[slug];
   if (!tool) {
     return {
-      title: 'Tool Not Found — Toolio',
+      title: 'Tool Not Found — OSJA',
       robots: { index: false, follow: false },
     };
   }

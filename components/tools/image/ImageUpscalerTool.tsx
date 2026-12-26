@@ -121,7 +121,7 @@ export default function ImageUpscalerTool() {
   };
 
   const file = files[0];
-  const outName = file ? `${stripExtension(file.name)}-${scale}x.png` : `toolio-upscaled.png`;
+  const outName = file ? `${stripExtension(file.name)}-${scale}x.png` : `osja-upscaled.png`;
 
   return (
     <div className="space-y-5">

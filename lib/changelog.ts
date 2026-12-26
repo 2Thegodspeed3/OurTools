@@ -22,6 +22,36 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: 'v2.3.0',
+    dateEn: 'December 25, 2026',
+    dateKm: '២៥ ធ្នូ ២០២៦',
+    titleEn: 'Introducing OSJA — New Brand Identity & Vector Logo System',
+    titleKm: 'សូមស្វាគមន៍មកកាន់ OSJA — អត្តសញ្ញាណ និងឡូហ្គោផ្លូវការថ្មី',
+    summaryEn:
+      'Rebranded the platform to OSJA (inspired by Ojas, meaning vitality and strength), featuring an original geometric vector logo, updated favicons, refined metadata, and preserved URLs across all 102 tools.',
+    summaryKm:
+      'បានប្តូរឈ្មោះវេទិកាជាផ្លូវការទៅជា OSJA ជាមួយឡូហ្គោវ៉ិចទ័រថ្មី រូបតំណាង favicon ថ្មី និងរក្សាទុកតំណ និងឧបករណ៍ទាំង ១០២ ឱ្យដំណើរការដូចដើម។',
+    items: [
+      {
+        tag: 'new',
+        textEn:
+          'Created the custom geometric OSJA emblem, balanced wordmark, light/dark SVG and PNG variations, multi-size favicons, Apple Touch Icon, and PWA icons.',
+        textKm:
+          'រចនាឡូហ្គោ OSJA ថ្មីប្រកបដោយសមាមាត្រច្បាស់លាស់ ព្រមទាំងឯកសារ SVG/PNG និងរូបតំណាង favicon/PWA គ្រប់ទំហំ។',
+        href: '/about',
+        linkLabelEn: 'About OSJA',
+        linkLabelKm: 'អំពី OSJA',
+      },
+      {
+        tag: 'improved',
+        textEn:
+          'Updated homepage positioning, bilingual UI copy, SEO structured data, social preview banners, and repository documentation while keeping all routes, preferences, and bookmarks intact.',
+        textKm:
+          'ធ្វើបច្ចុប្បន្នភាពខ្លឹមសារទំព័រដើម SEO និងឯកសារគម្រោងទាំងស្រុង ដោយរក្សាទុកទិន្នន័យ និងឧបករណ៍ទាំងអស់ឱ្យនៅដដែល។',
+      },
+    ],
+  },
+  {
     version: 'v2.2.0',
     dateEn: 'December 24, 2026',
     dateKm: '២៤ ធ្នូ ២០២៦',
@@ -139,19 +169,19 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     version: 'v2.0.0',
     dateEn: 'December 2026',
     dateKm: 'ធ្នូ ២០២៦',
-    titleEn: 'Toolio Rebrand & Experience Polish',
-    titleKm: 'ការផ្លាស់ប្តូរឈ្មោះទៅ Toolio និងកែលម្អបទពិសោធន៍',
+    titleEn: 'Platform Rebrand & Experience Polish',
+    titleKm: 'ការផ្លាស់ប្តូរឈ្មោះ និងកែលម្អបទពិសោធន៍',
     summaryEn:
-      'Updated the platform name to Toolio while keeping the clean dark interface, logo, bilingual typography, and direct Facebook contact link.',
+      'Streamlined the OSJA dark interface, bilingual typography, and direct Facebook contact link.',
     summaryKm:
-      'ធ្វើបច្ចុប្បន្នភាពឈ្មោះវេទិកាទៅជា Toolio ដោយរក្សាទុករូបរាងងងឹត ឡូហ្គោ ភាសាខ្មែរ/អង់គ្លេស និងតំណទំនាក់ទំនង Facebook។',
+      'កែលម្អរូបរាងងងឹតរបស់ OSJA ភាសាខ្មែរ/អង់គ្លេស និងតំណទំនាក់ទំនង Facebook។',
     items: [
       {
         tag: 'improved',
         textEn:
-          'Rebranded navigation, metadata, headers, and footer to Toolio with the custom avatar logo.',
+          'Refined navigation, metadata, headers, and footer for OSJA with custom brand assets.',
         textKm:
-          'ធ្វើបច្ចុប្បន្នភាពម៉ឺនុយ ព័ត៌មានទំព័រ និងបាតទំព័រទៅជា Toolio ជាមួយឡូហ្គោផ្លូវការ។',
+          'ធ្វើបច្ចុប្បន្នភាពម៉ឺនុយ ព័ត៌មានទំព័រ និងបាតទំព័រសម្រាប់ OSJA ជាមួយឡូហ្គោផ្លូវការ។',
       },
       {
         tag: 'improved',
@@ -160,8 +190,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         textKm:
           'រក្សាតំណទំនាក់ទំនង Facebook ផ្ទាល់នៅបាតទំព័រ និងទំព័រអំពី។',
         href: '/about',
-        linkLabelEn: 'About Toolio',
-        linkLabelKm: 'អំពី Toolio',
+        linkLabelEn: 'About OSJA',
+        linkLabelKm: 'អំពី OSJA',
       },
     ],
   },
@@ -169,7 +199,7 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     version: 'v1.0.0',
     dateEn: '2026',
     dateKm: '២០២៦',
-    titleEn: 'Initial Toolio Launch (60 Tools)',
+    titleEn: 'Initial Platform Launch (60 Tools)',
     titleKm: 'ការដាក់ឱ្យប្រើប្រាស់ដំបូង (៦០ ឧបករណ៍)',
     summaryEn:
       'Launched with 60 browser-based tools across 8 categories, full English and Khmer localization, command palette search, favorites, and recent tools.',

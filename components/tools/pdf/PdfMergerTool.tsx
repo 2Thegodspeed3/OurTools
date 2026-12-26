@@ -147,7 +147,7 @@ export default function PdfMergerTool() {
           </div>
           <button
             type="button"
-            onClick={() => downloadBlob(result.blob, 'toolio-merged.pdf')}
+            onClick={() => downloadBlob(result.blob, 'osja-merged.pdf')}
             className="ot-btn-primary inline-flex items-center gap-2"
           >
             <Download className="h-4 w-4" />

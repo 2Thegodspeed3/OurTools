@@ -3,13 +3,13 @@ import type { ToolCategoryId, ToolDefinition } from '@/types/tool';
 import { CATEGORY_BY_ID, TOOLS } from '@/lib/tools-registry';
 
 export const SITE_URL = 'https://toolioproject.vercel.app';
-export const SITE_NAME = 'Toolio';
+export const SITE_NAME = 'OSJA';
 export const SITE_TAGLINE = 'Everything you need. One place.';
 export const DEFAULT_OG_IMAGE = '/assets/github-banner.png';
 export const SITE_LOGO_PATH = '/pwa-512x512.png';
 export const CREATOR_FACEBOOK_URL =
   'https://www.facebook.com/share/1FNTASFSpL/?mibextid=wwXIfr';
-export const LATEST_RELEASE_DATE = new Date('2026-12-24T00:00:00.000Z');
+export const LATEST_RELEASE_DATE = new Date('2026-12-25T00:00:00.000Z');
 
 export const INDEXABLE_STATIC_ROUTES: Array<{
   path: string;
@@ -109,18 +109,18 @@ export function buildToolSeoDescription(tool: ToolDefinition): string {
   const normalized = base.endsWith('.') ? base : `${base}.`;
   const alreadyMentionsBrowser = /browser|local/i.test(base);
   const suffix = tool.requiresNetwork
-    ? ' Free to use with English & Khmer support on Toolio.'
+    ? ' Free to use with English & Khmer support on OSJA.'
     : alreadyMentionsBrowser
-      ? ' Free to use with no sign-up required on Toolio.'
+      ? ' Free to use with no sign-up required on OSJA.'
       : ' Runs privately in your browser with no sign-up required.';
   const combined = `${normalized}${suffix}`;
   if (combined.length <= 160) return combined;
 
   const shorterSuffix = tool.requiresNetwork
-    ? ' Free on Toolio in English & Khmer.'
+    ? ' Free on OSJA in English & Khmer.'
     : alreadyMentionsBrowser
-      ? ' Free, fast, and no sign-up on Toolio.'
-      : ' Free, fast, and runs locally on Toolio.';
+      ? ' Free, fast, and no sign-up on OSJA.'
+      : ' Free, fast, and runs locally on OSJA.';
   const shorter = `${normalized}${shorterSuffix}`;
   if (shorter.length <= 160) return shorter;
 
@@ -285,8 +285,8 @@ export function buildToolSeoGuide(tool: ToolDefinition): ToolSeoGuide {
 
   const categorySteps = defaultStepsByCategory[tool.category];
   return {
-    overviewEn: `${tool.nameEn} is part of Toolio's ${category.nameEn} collection. ${tool.descriptionEn} ${localEn}`,
-    overviewKm: `${tool.nameKm} ជាផ្នែកមួយនៃបណ្តុំ${category.nameKm}របស់ Toolio។ ${tool.descriptionKm} ${localKm}`,
+    overviewEn: `${tool.nameEn} is part of OSJA's ${category.nameEn} collection. ${tool.descriptionEn} ${localEn}`,
+    overviewKm: `${tool.nameKm} ជាផ្នែកមួយនៃបណ្តុំ${category.nameKm}របស់ OSJA។ ${tool.descriptionKm} ${localKm}`,
     stepsEn:
       tool.instructionsEn && tool.instructionsEn.length > 0
         ? tool.instructionsEn
@@ -408,7 +408,7 @@ export function buildWebSiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    alternateName: 'Toolio Online Tools',
+    alternateName: 'OSJA Online Tools',
     url: siteUrl,
     description:
       'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',

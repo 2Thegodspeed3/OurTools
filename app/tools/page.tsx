@@ -8,9 +8,9 @@ import {
   createPageMetadata,
 } from '@/lib/seo';
 
-const TITLE = 'All 102 Free Online Tools — Search & Filter | Toolio';
+const TITLE = 'All 102 Free Online Tools — Search & Filter | OSJA';
 const DESCRIPTION =
-  'Search, filter, and sort all 102 free browser-based tools on Toolio covering PDFs, images, audio, video, text, developer code, calculators, and Cambodia utilities.';
+  'Search, filter, and sort all 102 free browser-based tools on OSJA covering PDFs, images, audio, video, text, developer code, calculators, and Cambodia utilities.';
 
 export const metadata: Metadata = createPageMetadata({
   title: TITLE,
@@ -22,7 +22,7 @@ export const metadata: Metadata = createPageMetadata({
     'PDF converter',
     'image editor online',
     'FFmpeg browser tools',
-    'Toolio catalog',
+    'OSJA catalog',
   ],
 });
 
@@ -31,7 +31,7 @@ export default function AllToolsPage() {
     <>
       <JsonLd
         data={buildCollectionPageJsonLd({
-          name: 'All Toolio Tools',
+          name: 'All OSJA Tools',
           description: DESCRIPTION,
           path: '/tools',
         })}

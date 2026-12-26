@@ -164,13 +164,13 @@ export default function ImagesToVideoTool() {
         elapsedMs={elapsedMs}
         inputSize={files.reduce((s, f) => s + f.size, 0) || null}
         outputSize={outputBlob?.size}
-        outputName="toolio-slideshow.mp4"
+        outputName="osja-slideshow.mp4"
         onCancel={() => {
           abortRef.current?.abort();
           cancelFFmpeg();
         }}
         onReset={resetOutput}
-        onDownload={() => outputBlob && downloadBlob(outputBlob, 'toolio-slideshow.mp4')}
+        onDownload={() => outputBlob && downloadBlob(outputBlob, 'osja-slideshow.mp4')}
       />
       {outputUrl && <video controls src={outputUrl} className="mx-auto max-h-[340px] w-full rounded-lg bg-black" />}
     </div>

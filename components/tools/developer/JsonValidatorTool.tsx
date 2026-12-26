@@ -23,7 +23,7 @@ function countKeys(value: unknown): number {
 
 export default function JsonValidatorTool() {
   const { t } = useApp();
-  const [input, setInput] = useState('{\n  "platform": "Toolio",\n  "free": true\n}');
+  const [input, setInput] = useState('{\n  "platform": "OSJA",\n  "free": true\n}');
   const [result, setResult] = useState<ValidationResult | null>(null);
 
   const validate = () => {

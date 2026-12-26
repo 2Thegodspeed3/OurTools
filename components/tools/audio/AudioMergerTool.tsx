@@ -116,7 +116,7 @@ export default function AudioMergerTool() {
   };
 
   const totalInput = files.reduce((sum, f) => sum + f.size, 0);
-  const outName = `toolio-merged.${outFormat}`;
+  const outName = `osja-merged.${outFormat}`;
 
   return (
     <div className="space-y-5">

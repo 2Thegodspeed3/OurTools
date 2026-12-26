@@ -20,7 +20,7 @@ function sortKeysDeep(value: unknown): unknown {
 
 export default function JsonFormatterTool() {
   const { t, toast } = useApp();
-  const [input, setInput] = useState('{"name":"Toolio","tools":60,"languages":["en","km"],"free":true}');
+  const [input, setInput] = useState('{"name":"OSJA","tools":102,"languages":["en","km"],"free":true}');
   const [output, setOutput] = useState('');
   const [indent, setIndent] = useState<number>(2);
   const [error, setError] = useState<string | null>(null);

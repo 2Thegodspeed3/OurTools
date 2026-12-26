@@ -7,12 +7,12 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Toolio — 102 Free Online Tools in English & Khmer',
+  title: 'OSJA — Everything you need. One place.',
   description:
-    'Free, privacy-first online tools for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
+    'Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible in English and Khmer.',
   path: '/',
   keywords: [
-    'Toolio',
+    'OSJA',
     'free online tools',
     '102 online tools',
     'PDF merger',

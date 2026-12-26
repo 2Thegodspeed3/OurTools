@@ -1,6 +1,6 @@
-# Contributing to Toolio
+# Contributing to OSJA
 
-Thank you for helping improve **Toolio**. Whether you are fixing a layout bug, refining a Khmer translation, or adding a new utility, this guide keeps contributions clean and consistent.
+Thank you for helping improve **OSJA**. Whether you are fixing a layout bug, refining a Khmer translation, or adding a new utility, this guide keeps contributions clean and consistent.
 
 ## Development Setup
 

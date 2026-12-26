@@ -10,7 +10,7 @@ export default function ImageWatermarkTool() {
   const { locale, toast } = useApp();
   const [files, setFiles] = useState<File[]>([]);
   const [imgUrl, setImgUrl] = useState<string | null>(null);
-  const [text, setText] = useState('© Toolio');
+  const [text, setText] = useState('© OSJA');
   const [color, setColor] = useState('#ffffff');
   const [opacity, setOpacity] = useState(55);
   const [fontSize, setFontSize] = useState(42);

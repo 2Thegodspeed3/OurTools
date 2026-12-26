@@ -75,8 +75,8 @@ export function SettingsPageClient() {
               </h2>
               <p className="mt-1 text-sm text-[#92909F]">
                 {locale === 'km'
-                  ? 'បន្ថែម Toolio ទៅអេក្រង់ដើម ដើម្បីបើកប្រើពេញអេក្រង់ដូចកម្មវិធីពិត។'
-                  : 'Install Toolio on your home screen for a full-screen app experience with fast launch.'}
+                  ? 'បន្ថែម OSJA ទៅអេក្រង់ដើម ដើម្បីបើកប្រើពេញអេក្រង់ដូចកម្មវិធីពិត។'
+                  : 'Install OSJA on your home screen for a full-screen app experience with fast launch.'}
               </p>
             </div>
             <PWAInstallButton variant="card" className="shrink-0" />

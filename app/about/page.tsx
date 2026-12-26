@@ -9,11 +9,11 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'About Toolio — Free Privacy-First Online Tools',
+  title: 'About OSJA — Free Privacy-First Online Tools',
   description:
-    'Learn why Toolio was built: 102 free, fast, privacy-first browser tools in English and Khmer with no account or paywall required.',
+    'Learn why OSJA was built: 102 free, fast, privacy-first browser tools in English and Khmer with no account or paywall required.',
   path: '/about',
-  keywords: ['about Toolio', 'privacy-first online tools', 'free Khmer tools'],
+  keywords: ['about OSJA', 'privacy-first online tools', 'free Khmer tools'],
 });
 
 export default function AboutPage() {
@@ -23,7 +23,7 @@ export default function AboutPage() {
     name: `About ${SITE_NAME}`,
     url: absoluteUrl('/about'),
     description:
-      'Mission, principles, and contact information for the Toolio free browser-based utility suite.',
+      'Mission, principles, and contact information for the OSJA free browser-based utility suite.',
     inLanguage: ['en', 'km'],
   };
 

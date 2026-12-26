@@ -7,7 +7,7 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function UrlEncoderTool() {
   const { t } = useApp();
-  const [input, setInput] = useState('https://toolio.app/tools?q=khmer unicode&lang=km');
+  const [input, setInput] = useState('https://toolioproject.vercel.app/tools?q=khmer unicode&lang=km');
   const [output, setOutput] = useState('');
   const [error, setError] = useState<string | null>(null);
 

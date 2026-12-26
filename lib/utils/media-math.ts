@@ -51,7 +51,7 @@ export function formatElapsedMs(ms: number): string {
   return `${m}m ${rem}s`;
 }
 
-export function sanitizeDownloadFilename(name: string, fallback = 'toolio-media'): string {
+export function sanitizeDownloadFilename(name: string, fallback = 'osja-media'): string {
   const cleaned = name
     .trim()
     .replace(/[\x00-\x1F\x7F<>:"/\\|?*]+/g, '-')
@@ -81,7 +81,7 @@ export function extractFilenameFromUrl(urlString: string, contentDisposition?: s
   } catch {
     // Fallback below
   }
-  return 'toolio-media';
+  return 'osja-media';
 }
 
 export function isPublicIp(ip: string): boolean {

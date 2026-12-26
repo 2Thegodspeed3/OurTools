@@ -67,7 +67,7 @@ export default function SvgToPngTool() {
     }
   };
 
-  const outName = files[0] ? `${stripExtension(files[0].name)}-${scale}x.png` : `toolio-svg-${scale}x.png`;
+  const outName = files[0] ? `${stripExtension(files[0].name)}-${scale}x.png` : `osja-svg-${scale}x.png`;
 
   return (
     <div className="space-y-5">

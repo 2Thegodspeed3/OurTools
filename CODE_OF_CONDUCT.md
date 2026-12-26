@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We are committed to making participation in **Toolio** a respectful, welcoming, and harassment-free experience for everyone, regardless of background, experience level, identity, or language.
+We are committed to making participation in **OSJA** a respectful, welcoming, and harassment-free experience for everyone, regardless of background, experience level, identity, or language.
 
 ## Expected Behavior
 
@@ -10,7 +10,7 @@ We are committed to making participation in **Toolio** a respectful, welcoming, 
 - Offer constructive feedback focused on improving the project.
 - Respect differing viewpoints and experiences.
 - Accept responsibility and apologize when mistakes happen.
-- Focus on what helps the community and users of Toolio.
+- Focus on what helps the community and users of OSJA.
 
 ## Unacceptable Behavior
 

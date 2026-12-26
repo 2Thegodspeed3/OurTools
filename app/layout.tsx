@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Noto_Sans_Khmer, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { AppShell } from '@/components/layout/AppShell';
 import { Analytics } from '@vercel/analytics/next';
@@ -14,30 +14,30 @@ import {
   getSiteUrl,
 } from '@/lib/seo';
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 700',
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetbrains = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '400 600',
   variable: '--font-jetbrains',
   display: 'swap',
 });
 
-const khmer = Noto_Sans_Khmer({
-  subsets: ['khmer'],
-  weight: ['400', '500', '600', '700'],
+const khmer = localFont({
+  src: './fonts/noto-sans-khmer.woff2',
+  weight: '400 700',
   variable: '--font-khmer',
   display: 'swap',
 });
 
-const DEFAULT_TITLE = 'Toolio — Everything you need. One place.';
+const DEFAULT_TITLE = 'OSJA — Everything you need. One place.';
 const DEFAULT_DESCRIPTION =
-  'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.';
+  'Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible. Free and privacy-first in English and Khmer.';
 
 export const viewport: Viewport = {
   themeColor: '#050507',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     'Khmer tools',
     'Cambodia utilities',
     'browser tools',
-    'Toolio',
+    'OSJA',
   ],
   authors: [{ name: SITE_NAME, url: getSiteUrl() }],
   creator: SITE_NAME,
@@ -94,11 +94,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-144x144.png', sizes: '144x144', type: 'image/png' },
+      { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/pwa-192x192.png',
-    apple: '/apple-touch-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     title: DEFAULT_TITLE,

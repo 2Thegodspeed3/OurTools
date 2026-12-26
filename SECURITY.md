@@ -2,7 +2,7 @@
 
 ## Privacy-First Architecture
 
-Toolio is designed so that most utilities process files and text directly inside the user's browser using client-side JavaScript and WebAssembly. Server-side endpoints are limited to the media helper routes under `app/api/media/` (`inspect`, `extract-images`, `proxy`) and optional configured features.
+OSJA is designed so that most utilities process files and text directly inside the user's browser using client-side JavaScript and WebAssembly. Server-side endpoints are limited to the media helper routes under `app/api/media/` (`inspect`, `extract-images`, `proxy`) and optional configured features.
 
 ## Supported Versions
 

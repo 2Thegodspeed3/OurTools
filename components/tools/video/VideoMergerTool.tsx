@@ -178,13 +178,13 @@ export default function VideoMergerTool() {
         elapsedMs={elapsedMs}
         inputSize={files.reduce((s, f) => s + f.size, 0) || null}
         outputSize={outputBlob?.size}
-        outputName="toolio-merged.mp4"
+        outputName="osja-merged.mp4"
         onCancel={() => {
           abortRef.current?.abort();
           cancelFFmpeg();
         }}
         onReset={resetOutput}
-        onDownload={() => outputBlob && downloadBlob(outputBlob, 'toolio-merged.mp4')}
+        onDownload={() => outputBlob && downloadBlob(outputBlob, 'osja-merged.mp4')}
       />
       {outputUrl && <video controls src={outputUrl} className="mx-auto max-h-[340px] w-full rounded-lg bg-black" />}
     </div>

@@ -3,8 +3,8 @@ import { RecentPageClient } from '@/components/pages/RecentPageClient';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Recent Tools & History — Toolio',
-  description: 'Your locally saved recently used tools and processing history on Toolio.',
+  title: 'Recent Tools & History — OSJA',
+  description: 'Your locally saved recently used tools and processing history on OSJA.',
   path: '/recent',
   noIndex: true,
 });

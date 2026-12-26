@@ -8,7 +8,7 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function HtmlFormatterTool() {
   const { t, toast } = useApp();
-  const [input, setInput] = useState('<div class="card"><h1>Hello</h1><p>Welcome to <strong>Toolio</strong>.</p></div>');
+  const [input, setInput] = useState('<div class="card"><h1>Hello</h1><p>Welcome to <strong>OSJA</strong>.</p></div>');
   const [output, setOutput] = useState('');
   const [tabWidth, setTabWidth] = useState(2);
   const [processing, setProcessing] = useState(false);

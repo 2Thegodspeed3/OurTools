@@ -58,7 +58,7 @@ export default function ImageCollageMakerTool() {
   const handleDownload = () => {
     canvasRef.current?.toBlob((blob) => {
       if (!blob) return;
-      downloadBlob(blob, 'toolio-collage.png');
+      downloadBlob(blob, 'osja-collage.png');
       toast(locale === 'km' ? 'បានទាញយក Collage!' : 'Collage downloaded!', 'success');
     }, 'image/png');
   };

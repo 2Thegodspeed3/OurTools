@@ -1,5 +1,5 @@
 export const en = {
-  brand: 'Toolio',
+  brand: 'OSJA',
   tagline: 'Everything you need. One place.',
   nav: {
     allTools: 'All Tools',
@@ -14,7 +14,8 @@ export const en = {
   },
   hero: {
     heading: 'Everything you need. One place.',
-    subtitle: 'Powerful free online tools to simplify your everyday work.',
+    subtitle:
+      'Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible.',
     searchPlaceholder: 'Search for a tool…',
     browseAll: 'Browse all 102 tools',
     exploreCategories: 'Explore categories',
@@ -91,11 +92,11 @@ export const en = {
     clearAll: 'Clear history',
   },
   about: {
-    title: 'About Toolio',
+    title: 'About OSJA',
     subtitle: 'One fast, private, bilingual platform replacing dozens of cluttered utility websites.',
-    missionTitle: 'Why we built Toolio',
+    missionTitle: 'Why we built OSJA',
     missionBody:
-      'Students, teachers, developers, designers, creators, and small businesses in Cambodia and worldwide spend too much time jumping between ad-heavy sites or paying subscriptions for simple file conversions and calculators. Toolio brings 102 genuinely functional tools under one clean roof.',
+      'Students, teachers, developers, designers, creators, and small businesses in Cambodia and worldwide spend too much time jumping between ad-heavy sites or paying subscriptions for simple file conversions and calculators. OSJA brings 102 genuinely functional tools under one clean roof.',
     principlesTitle: 'Core principles',
     p1Title: 'Free without barriers',
     p1Body: 'No mandatory account creation, no subscription paywalls, and no hidden daily quotas.',
@@ -112,7 +113,7 @@ export const en = {
   },
   changelog: {
     title: 'Changelog',
-    subtitle: 'Updates, new tools, performance upgrades, and fixes shipped to Toolio.',
+    subtitle: 'Updates, new tools, performance upgrades, and fixes shipped to OSJA.',
     latest: 'Latest',
     filterAll: 'All updates',
     tags: {
@@ -149,7 +150,7 @@ export const en = {
       },
       {
         heading: 'External network behavior',
-        body: 'Toolio does not embed tracking scripts or ad networks. Reference exchange rates are stored locally and clearly marked as manual/reference values rather than live bank quotes.',
+        body: 'OSJA does not embed tracking scripts or ad networks. Reference exchange rates are stored locally and clearly marked as manual/reference values rather than live bank quotes.',
       },
     ],
   },
@@ -184,7 +185,7 @@ export const en = {
     product: 'Platform',
     categories: 'Categories',
     legal: 'Info',
-    rights: '© 2026 Toolio. Free to use, no account required.',
+    rights: '© 2026 OSJA. Free to use, no account required.',
     contactFacebook: 'Contact on Facebook',
   },
 } as const;

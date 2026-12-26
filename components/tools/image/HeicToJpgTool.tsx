@@ -77,7 +77,7 @@ export default function HeicToJpgTool() {
 
   const file = files[0];
   const ext = outFormat === 'image/png' ? 'png' : 'jpg';
-  const outName = file ? `${stripExtension(file.name)}.${ext}` : `toolio-photo.${ext}`;
+  const outName = file ? `${stripExtension(file.name)}.${ext}` : `osja-photo.${ext}`;
 
   return (
     <div className="space-y-5">

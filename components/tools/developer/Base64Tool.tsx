@@ -8,7 +8,7 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function Base64Tool() {
   const { t } = useApp();
-  const [input, setInput] = useState('Hello Toolio · សួស្តី!');
+  const [input, setInput] = useState('Hello OSJA · សួស្តី!');
   const [output, setOutput] = useState('');
   const [error, setError] = useState<string | null>(null);
 

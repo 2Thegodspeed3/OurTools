@@ -186,7 +186,7 @@ export default function Mp3ToMp4Tool() {
   };
 
   const audioFile = audioFiles[0];
-  const outName = audioFile ? `${stripExtension(audioFile.name)}.mp4` : 'toolio-video.mp4';
+  const outName = audioFile ? `${stripExtension(audioFile.name)}.mp4` : 'osja-video.mp4';
 
   return (
     <div className="space-y-5">

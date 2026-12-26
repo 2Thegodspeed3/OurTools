@@ -3,10 +3,10 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Toolio — Free Online Tools',
-    short_name: 'Toolio',
+    name: 'OSJA — Free Online Tools',
+    short_name: 'OSJA',
     description:
-      'Privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, and Cambodia utilities.',
+      'Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible in English and Khmer.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

@@ -7,9 +7,9 @@ import {
   createPageMetadata,
 } from '@/lib/seo';
 
-const TITLE = 'Tool Categories — 11 Collections & 102 Tools | Toolio';
+const TITLE = 'Tool Categories — 11 Collections & 102 Tools | OSJA';
 const DESCRIPTION =
-  'Browse Toolio tools by category: PDF, Image, Audio, Video, Media Downloader, Text, Developer, Calculators, Design, Social Media, and Cambodia utilities.';
+  'Browse OSJA tools by category: PDF, Image, Audio, Video, Media Downloader, Text, Developer, Calculators, Design, Social Media, and Cambodia utilities.';
 
 export const metadata: Metadata = createPageMetadata({
   title: TITLE,
@@ -31,7 +31,7 @@ export default function CategoriesPage() {
     <>
       <JsonLd
         data={buildCollectionPageJsonLd({
-          name: 'Toolio Categories',
+          name: 'OSJA Categories',
           description: DESCRIPTION,
           path: '/categories',
         })}

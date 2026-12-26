@@ -168,7 +168,7 @@ export default function ImagesToPdfTool() {
           </div>
           <button
             type="button"
-            onClick={() => downloadBlob(result.blob, 'toolio-images.pdf')}
+            onClick={() => downloadBlob(result.blob, 'osja-images.pdf')}
             className="ot-btn-primary inline-flex items-center gap-2"
           >
             <Download className="h-4 w-4" />

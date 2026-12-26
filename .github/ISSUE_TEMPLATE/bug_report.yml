@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a broken tool, layout overflow, or unexpected error in Toolio.
+description: Report a broken tool, layout overflow, or unexpected error in OSJA.
 title: "[Bug]: "
 labels: ["bug"]
 body:

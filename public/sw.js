@@ -1,7 +1,9 @@
-const CACHE_NAME = 'toolio-shell-v1';
+const CACHE_NAME = 'osja-shell-v1';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
+  '/favicon.svg',
+  '/favicon.ico',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png',

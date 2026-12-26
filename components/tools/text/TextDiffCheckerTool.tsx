@@ -7,8 +7,8 @@ import { useApp } from '@/components/providers/AppProvider';
 
 export default function TextDiffCheckerTool() {
   const { t } = useApp();
-  const [textA, setTextA] = useState('Hello Toolio\nVersion 1\nLocal processing');
-  const [textB, setTextB] = useState('Hello Toolio\nVersion 2\nLocal processing\nEnglish & Khmer');
+  const [textA, setTextA] = useState('Hello OSJA\nVersion 1\nLocal processing');
+  const [textB, setTextB] = useState('Hello OSJA\nVersion 2\nLocal processing\nEnglish & Khmer');
 
   const diff = useMemo(() => computeLineDiff(textA, textB), [textA, textB]);
   const added = diff.filter((d) => d.type === 'added').length;

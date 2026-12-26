@@ -1,5 +1,6 @@
 {
-  "name": "ai-studio-applet",
+  "name": "osja",
+  "description": "A collection of useful digital tools designed to simplify everyday tasks.",
   "version": "0.1.0",
   "private": true,
   "scripts": {

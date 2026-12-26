@@ -6,7 +6,7 @@ import { CopyButton } from '@/components/common/CopyButton';
 import { analyzeKhmerText } from '@/lib/utils/text-math';
 import { useApp } from '@/components/providers/AppProvider';
 
-const SAMPLE_KHMER = 'សួស្តីកម្ពុជា! Toolio ជួយសម្រួលការងារប្រចាំថ្ងៃរបស់អ្នក ឆ្នាំ២០២៦។';
+const SAMPLE_KHMER = 'សួស្តីកម្ពុជា! OSJA ជួយសម្រួលការងារប្រចាំថ្ងៃរបស់អ្នក ឆ្នាំ២០២៦។';
 
 export default function KhmerTextCounterTool() {
   const { t } = useApp();

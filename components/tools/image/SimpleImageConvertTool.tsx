@@ -115,7 +115,7 @@ export function SimpleImageConvertTool({
   };
 
   const file = files[0];
-  const outName = file ? `${stripExtension(file.name)}.${outputExt}` : `toolio-image.${outputExt}`;
+  const outName = file ? `${stripExtension(file.name)}.${outputExt}` : `osja-image.${outputExt}`;
 
   return (
     <div className="space-y-5">

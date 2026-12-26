@@ -65,18 +65,18 @@ export function PWAInstallButton({ variant = 'compact', className = '' }: PWAIns
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label={isKm ? 'ដំឡើង Toolio' : 'Install Toolio'}
+          aria-label={isKm ? 'ដំឡើង OSJA' : 'Install OSJA'}
         >
           <div className="w-full max-w-sm rounded-2xl border border-[#262230] bg-[#111018]/95 p-5 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-base font-semibold text-[#F5F5F7]">
                 {isIOS
                   ? isKm
-                    ? 'ដំឡើង Toolio លើ iPhone / iPad'
-                    : 'Install Toolio on iPhone / iPad'
+                    ? 'ដំឡើង OSJA លើ iPhone / iPad'
+                    : 'Install OSJA on iPhone / iPad'
                   : isKm
-                    ? 'ដំឡើង Toolio លើ Android / Desktop'
-                    : 'Install Toolio on Android / Desktop'}
+                    ? 'ដំឡើង OSJA លើ Android / Desktop'
+                    : 'Install OSJA on Android / Desktop'}
               </h3>
               <button
                 type="button"

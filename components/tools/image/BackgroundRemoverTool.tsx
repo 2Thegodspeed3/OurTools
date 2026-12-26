@@ -274,7 +274,7 @@ export default function BackgroundRemoverTool() {
   };
 
   const file = files[0];
-  const outName = file ? `${stripExtension(file.name)}-no-bg.png` : 'toolio-cutout.png';
+  const outName = file ? `${stripExtension(file.name)}-no-bg.png` : 'osja-cutout.png';
 
   return (
     <div className="space-y-5">
