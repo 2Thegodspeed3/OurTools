@@ -13,7 +13,6 @@ import {
 } from '@/lib/tools-registry';
 import { useApp } from '@/components/providers/AppProvider';
 import { ToolIcon } from '@/components/common/ToolIcon';
-import { preloadTool } from '@/components/tools/ToolLoader';
 
 export function CommandPalette() {
   const router = useRouter();
@@ -176,11 +175,9 @@ export function CommandPalette() {
                           type="button"
                           onMouseEnter={() => {
                             setActiveIndex(index);
-                            preloadTool(tool.id);
                             router.prefetch(`/tools/${tool.slug}`);
                           }}
                           onFocus={() => {
-                            preloadTool(tool.id);
                             router.prefetch(`/tools/${tool.slug}`);
                           }}
                           onClick={() => openTool(tool.slug)}

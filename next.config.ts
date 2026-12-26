@@ -25,8 +25,8 @@ const nextConfig: NextConfig = {
     webpackMemoryOptimizations: true,
   },
   onDemandEntries: {
-    maxInactiveAge: 25 * 1000,
-    pagesBufferLength: 2,
+    maxInactiveAge: 120 * 1000,
+    pagesBufferLength: 4,
   },
   async headers() {
     return [

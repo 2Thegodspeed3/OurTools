@@ -7,7 +7,6 @@ import { Heart } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { CATEGORY_BY_ID, getCategoryName, getToolDescription, getToolName } from '@/lib/tools-registry';
 import { useApp } from '@/components/providers/AppProvider';
-import { preloadTool } from '@/components/tools/ToolLoader';
 import { ToolIcon } from './ToolIcon';
 
 interface ToolCardProps {
@@ -24,9 +23,8 @@ export const ToolCard = memo(function ToolCard({ tool }: ToolCardProps) {
   const href = `/tools/${tool.slug}`;
 
   const handleIntent = useCallback(() => {
-    preloadTool(tool.id);
     router.prefetch(href);
-  }, [tool.id, router, href]);
+  }, [router, href]);
 
   return (
     <article
